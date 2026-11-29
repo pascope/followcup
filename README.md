@@ -9,9 +9,9 @@ FollowCUP confronta le fonti ufficiali italiane sulla spesa pubblica, usando il 
 
 Questo repository contiene solo la **demo statica**, pensata per GitHub Pages: niente server dal vivo, solo 3 casi reali già verificati e precaricati (uno per ciascun esito possibile). Non richiede installazione, basta aprire il link sopra.
 
-![Schermata iniziale di FollowCUP](screenshot-hero.jpg)
+![Schermata iniziale di FollowCUP](screenshot-hero.png)
 
-![I tre esiti possibili](screenshot-esempi.jpg)
+![I tre esiti possibili](screenshot-esempi.png)
 
 ![Demo in azione: dal caso reale al verdetto](followcup-demo.gif)
 
