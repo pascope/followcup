@@ -411,9 +411,11 @@
   .dettaglio-osservato{margin:0 0 14px;}
 
   /* ---------- Demo statica (GitHub Pages, nessun backend dal vivo) ---------- */
-  .demo-hint{font-size:14px; color:var(--muted); line-height:1.6; margin:20px 0 14px; text-align:center;}
-  .demo-chips{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; text-align:left;}
-  .demo-chip{display:flex; align-items:center; gap:10px; text-align:left; border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--surface); color:var(--ink); padding:12px 16px; cursor:pointer; font-family:'Inter',sans-serif; transition:border-color var(--dur-instant) var(--ease-out), transform var(--dur-instant) var(--ease-out);}
+  .esempi-demo{padding-top:64px; padding-bottom:64px; text-align:center;}
+  .esempi-demo h2{margin-bottom:10px;}
+  .demo-hint{font-size:14px; color:var(--muted); line-height:1.6; margin:0 auto 28px; max-width:560px;}
+  .demo-chips{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; max-width:1200px; margin:0 auto; text-align:left;}
+  .demo-chip{display:flex; align-items:center; gap:10px; text-align:left; border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--surface); color:var(--ink); padding:14px 18px; cursor:pointer; font-family:'Inter',sans-serif; transition:border-color var(--dur-instant) var(--ease-out), transform var(--dur-instant) var(--ease-out);}
   .demo-chip:hover, .demo-chip:focus-visible{border-color:var(--ink); transform:translateY(-1px);}
   .demo-chip:focus-visible{outline:2px solid var(--ink); outline-offset:2px;}
   .demo-chip-testo{display:flex; flex-direction:column; gap:2px; min-width:0;}
@@ -447,7 +449,7 @@
 
 <div class="console-bar" role="presentation" aria-hidden="true">
   <span class="console-wordmark">FollowCUP</span>
-  <span class="console-section" id="console-section">00 · intro</span>
+  <span class="console-section" id="console-section">00 · verifica</span>
 </div>
 <div class="scroll-meter" aria-hidden="true"><span class="scroll-meter-fill" id="scroll-meter-fill"></span></div>
 
@@ -485,7 +487,6 @@
             <button class="btn btn-primary" id="run-cup" style="margin-top:16px;">Confronta le fonti</button>
           </div>
           <p class="status-line" id="cup-status" role="status" aria-live="polite"></p>
-          <div id="demo-esempi"></div>
           <div id="cup-risultato"></div>
         </div>
 
@@ -508,6 +509,14 @@
   </div>
  </div>
 </header>
+
+<div class="section-seam" aria-hidden="true"></div>
+
+<section class="esempi-demo px" id="esempi-demo" hidden>
+  <h2>Prova un caso reale</h2>
+  <p class="demo-hint">Demo statica: niente server dal vivo, solo casi reali già verificati. Clicca un caso per vedere il confronto tra le fonti qui sopra.</p>
+  <div class="demo-chips" id="demo-chips-griglia"></div>
+</section>
 
 <div class="section-seam" aria-hidden="true"></div>
 
@@ -714,10 +723,11 @@ if (!REDUCE_MOTION) {
 const consoleSectionEl = document.getElementById("console-section");
 if (consoleSectionEl) {
   const CONSOLE_SEZIONI = [
-    { sel: "#top", label: "00 · intro" },
-    { sel: ".numeri", label: "01 · numeri" },
-    { sel: ".spiega-unificata", label: "02 · verdetto" },
-    { sel: "#fonti", label: "03 · fonti" },
+    { sel: "#top", label: "00 · verifica" },
+    { sel: "#esempi-demo", label: "01 · esempi" },
+    { sel: ".numeri", label: "02 · numeri" },
+    { sel: ".spiega-unificata", label: "03 · verdetto" },
+    { sel: "#fonti", label: "04 · fonti" },
   ];
   const sectionIo = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -800,7 +810,7 @@ if (!REDUCE_MOTION) {
     });
   }, { threshold: 0.15, rootMargin: "0px 0px -10% 0px" });
 
-  document.querySelectorAll(".numeri, .spiega-unificata, .verdetto-panel").forEach((el) => {
+  document.querySelectorAll(".numeri, .esempi-demo, .spiega-unificata, .verdetto-panel").forEach((el) => {
     el.classList.add("reveal");
     io.observe(el);
   });
@@ -830,7 +840,7 @@ if (!REDUCE_MOTION) {
 }
 
 /* ---------- Numeri chiave (live o demo, sempre con fonte) ---------- */
-function renderNumeri(righe, { mostraDataOsservazione } = {}){
+function renderNumeri(righe){
   const grid = document.getElementById("numeri-grid");
   const fontiBox = document.getElementById("fonti-list");
 
@@ -853,13 +863,13 @@ function renderNumeri(righe, { mostraDataOsservazione } = {}){
       if (f.dataset) dettaglio.push(`dataset ${escapeHtml(f.dataset)}`);
       if (f.canale) dettaglio.push(`canale ${escapeHtml(f.canale)}`);
       dettaglio.push(`licenza ${escapeHtml(f.licenza || "non dichiarata")}`);
-      // Niente "osservato X giorni fa" per i dati live: il campo è timbrato
-      // all'istante della richiesta API, non alla data di aggiornamento reale
-      // del dataset (indici bulk, snapshot periodici) — mostrarlo implicava
-      // una freschezza quotidiana che non esiste. Vedi HANDOFF.md.
-      // In modalità demo invece la data ha senso: è lo scatto fisso con cui
-      // è stata generata questa pagina statica, non cambia da sola.
-      if (mostraDataOsservazione && f.osservato_il) dettaglio.push(`osservato il ${formattaDataIt(f.osservato_il)}`);
+      // Niente "osservato X giorni fa": il campo è timbrato all'istante della
+      // richiesta API, non alla data di aggiornamento reale del dataset
+      // (indici bulk, snapshot periodici) — mostrarlo implicava una
+      // freschezza quotidiana che non esiste, vero anche per lo snapshot
+      // demo (stesso campo, stessa limitazione). La data vera e verificabile
+      // è quella del "canale" quando dichiarata (es. MOP), e la data di
+      // generazione della pagina demo mostrata sopra i numeri. Vedi HANDOFF.md.
       return `<div class="fonte-card">
         <p class="fonte-titolare">${escapeHtml(f.titolare || "n.d.")}</p>
         <details class="fonte-dettagli"><summary>dettagli tecnici</summary><p>${dettaglio.join(" · ")}</p></details>
@@ -883,8 +893,8 @@ async function caricaNumeriDemo(){
     const r = await fetch("demo-data/numeri.json", { cache: "no-store" });
     if (!r.ok) throw new Error("numeri.json non disponibile");
     const dati = await r.json();
-    const nota = `<p class="demo-numeri-nota">Dati reali, non stimati: scatto fisso del dataset completo, aggiornato al ${escapeHtml(formattaDataIt(dati.osservato_il))}. Demo statica: senza un server dal vivo questi numeri non cambiano da soli; il tool completo in locale li aggiorna davvero.</p>`;
-    renderNumeri(dati.righe || [], { mostraDataOsservazione: true });
+    const nota = `<p class="demo-numeri-nota">Dati reali del ${escapeHtml(formattaDataIt(dati.osservato_il))}, non stimati. Restano fissi qui: si aggiornano da soli solo nel tool completo in locale.</p>`;
+    renderNumeri(dati.righe || []);
     grid.insertAdjacentHTML("afterend", nota);
   } catch (e) {
     grid.innerHTML = `<p style="color:var(--muted); font-size:14px; grid-column:1/-1;">Demo statica, senza un server dal vivo: i numeri aggiornati si vedono solo con il tool completo in locale.</p>`;
@@ -1557,18 +1567,21 @@ document.getElementById("run-elenco").addEventListener("click", async () => {
   }
 
   const indice = await caricaIndiceDemo();
-  const cont = document.getElementById("demo-esempi");
-  if (cont && indice.length) {
-    cont.innerHTML = `<p class="demo-hint">Questa è una demo statica: niente server dal vivo, solo casi reali già verificati. Prova uno di questi:</p>
-      <div class="demo-chips">${indice.map((e) => {
-        const badge = VERDETTO_BADGE[(e.verdetto || {}).livello] || "";
-        return `<button type="button" class="demo-chip" data-cup="${escapeHtml(e.cup)}">${badge}<span class="demo-chip-testo"><span class="demo-chip-titolo">${escapeHtml(e.titolo || e.cup)}</span><span class="demo-chip-ente">${escapeHtml(e.ente || "")}</span></span></button>`;
-      }).join("")}</div>`;
-    cont.querySelectorAll(".demo-chip").forEach((btn) => {
+  const sezione = document.getElementById("esempi-demo");
+  const griglia = document.getElementById("demo-chips-griglia");
+  if (sezione && griglia && indice.length) {
+    sezione.hidden = false;
+    griglia.innerHTML = indice.map((e) => {
+      const badge = VERDETTO_BADGE[(e.verdetto || {}).livello] || "";
+      return `<button type="button" class="demo-chip" data-cup="${escapeHtml(e.cup)}">${badge}<span class="demo-chip-testo"><span class="demo-chip-titolo">${escapeHtml(e.titolo || e.cup)}</span><span class="demo-chip-ente">${escapeHtml(e.ente || "")}</span></span></button>`;
+    }).join("");
+    griglia.querySelectorAll(".demo-chip").forEach((btn) => {
       btn.addEventListener("click", () => {
         const cup = btn.dataset.cup;
         cupInputEl.value = cup;
         eseguiVerificaCup(cup);
+        const frame = document.querySelector(".terminal-frame");
+        if (frame) frame.scrollIntoView({ behavior: REDUCE_MOTION ? "auto" : "smooth", block: "start" });
       });
     });
   }

@@ -3,7 +3,7 @@
   "righe": [
     {
       "val": 12124230,
-      "label": "CUP censiti",
+      "label": "CUP censiti (catalogo nazionale)",
       "fonte": {
         "titolare": "OpenCUP (DIPE) · opendata complessivo",
         "dataset": "tutti i CUP italiani (catalogo completo)",

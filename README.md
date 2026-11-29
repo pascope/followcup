@@ -1,10 +1,17 @@
 # FollowCUP
 
+[![Demo online](https://img.shields.io/badge/demo-online-orange)](https://pianocottura.github.io/followcup/)
+[![Licenza MIT](https://img.shields.io/badge/licenza-MIT-informational)](LICENSE)
+
 **Demo online:** https://pianocottura.github.io/followcup/
 
 FollowCUP confronta le fonti ufficiali italiane sulla spesa pubblica, usando il **CUP** (Codice Unico di Progetto) come chiave di lettura: OpenCUP/PNRR, gare ANAC, monitoraggio MOP (Ragioneria Generale dello Stato), SILOS (Camera dei Deputati) e Italia Domani/ReGiS. Dal confronto incrociato nasce un verdetto: le fonti raccontano la stessa storia, o no?
 
 Questo repository contiene solo la **demo statica**, pensata per GitHub Pages: niente server dal vivo, solo 7 casi reali già verificati e precaricati. Non richiede installazione, basta aprire il link sopra.
+
+![Schermata iniziale di FollowCUP](screenshot-hero.jpg)
+
+![Casi di esempio a griglia](screenshot-esempi.jpg)
 
 ## Come leggere il verdetto
 
