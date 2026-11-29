@@ -51,3 +51,7 @@ Questo è un progetto personale, non un servizio ufficiale di nessuna pubblica a
 ## Licenza
 
 Il codice di questa demo è distribuito con licenza [MIT](LICENSE). I dati nella cartella `demo-data/` restano soggetti alle licenze delle rispettive fonti originali (indicate in pagina).
+
+## Autore
+
+Progetto personale di [@pascope](https://github.com/pascope).
