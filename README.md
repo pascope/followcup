@@ -11,7 +11,24 @@ Questo repository contiene solo la **demo statica**, pensata per GitHub Pages: n
 
 ![Schermata iniziale di FollowCUP](screenshot-hero.jpg)
 
-![Casi di esempio a griglia](screenshot-esempi.jpg)
+![I tre esiti possibili](screenshot-esempi.jpg)
+
+![Demo in azione: dal caso reale al verdetto](followcup-demo.gif)
+
+## Come funziona
+
+1. **Inserisci un CUP** (o scegli uno dei 3 casi reali già pronti nella demo).
+2. FollowCUP interroga ogni fonte singolarmente e mostra il risultato **fonte per fonte**, senza nasconderlo dentro un unico numero.
+3. Dal confronto tra le fonti nasce un **verdetto**: coerenti, da verificare, o dati insufficienti.
+4. Quando la fonte lo dichiara, il progetto viene anche **collocato su una mappa** (indicativa, non in scala), insieme al link per scaricare il dossier completo (testo, PDF, Word).
+
+## Le fonti confrontate
+
+- **OpenCUP / PNRR** — anagrafica ufficiale dei progetti con Codice Unico di Progetto.
+- **ANAC** — gare e appalti pubblici.
+- **MOP (Ragioneria Generale dello Stato)** — monitoraggio delle opere pubbliche.
+- **SILOS (Camera dei Deputati, Servizio Studi)** — opere e lotti strategici monitorati.
+- **Italia Domani / ReGiS** — monitoraggio dedicato ai progetti PNRR.
 
 ## Come leggere il verdetto
 
