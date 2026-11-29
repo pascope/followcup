@@ -1,0 +1,124 @@
+{
+  "query": {
+    "cup": "B35I10005280009"
+  },
+  "osservato_il": "2026-11-29T13:28:56Z",
+  "verdetto": {
+    "livello": "ok",
+    "label": "Fonti coerenti",
+    "segnali": 1
+  },
+  "fonti": {
+    "pnrr": {
+      "stato": "assente",
+      "conteggio": 0,
+      "nota": "CUP non trovato nell'estratto PNRR di OpenCUP: nessun legame con i programmi PNRR (esito legittimo)."
+    },
+    "anac": {
+      "stato": "assente",
+      "conteggio": 0,
+      "cig": null,
+      "nota": "CUP non trovato nel dataset ANAC CUP→CIG: nessuna gara BDNCP collegata (esito legittimo).",
+      "copertura_mesi": []
+    },
+    "mop": {
+      "stato": "assente",
+      "conteggio": 0,
+      "nota": "Nessuna opera MOP per questo CUP (monitoraggio assente o CUP fuori perimetro).",
+      "fonte": {
+        "titolare": "Ragioneria Generale dello Stato — BDAP",
+        "dataset": "Progetti Opere Pubbliche MOP (snapshot locale)",
+        "canale": "snapshot locale (dump bulk BDAP, rigenerato periodicamente)",
+        "licenza": "CC BY",
+        "osservato_il": "2026-11-29T13:28:55Z"
+      }
+    },
+    "silos": {
+      "stato": "assente",
+      "conteggio": 0,
+      "nota": "CUP non tra le opere/lotti monitorate da SILOS (il sistema copre un elenco chiuso di opere strategiche su un universo di centinaia di migliaia di CUP: l'assenza è l'esito normale, non un'anomalia)."
+    },
+    "regis": {
+      "stato": "assente",
+      "conteggio": 0,
+      "nota": "CUP non presente nel dataset ReGiS «Progetti del PNRR» (Italia Domani): non è necessariamente una contraddizione rispetto a OpenCUP, i due dataset misurano popolazioni diverse di progetti."
+    },
+    "opencoesione": {
+      "stato": "ok",
+      "conteggio": 1,
+      "finanziamento_pubblico_euro": 3375.0,
+      "pagamenti_euro": 3375.0,
+      "stati": [
+        "Concluso"
+      ],
+      "cicli_programmazione": [
+        "Ciclo di programmazione 2007-2013"
+      ],
+      "fonte": {
+        "titolare": "OpenCoesione · Dipartimento per le Politiche di Coesione",
+        "url": "https://opencoesione.gov.it",
+        "endpoint": "https://opencoesione.gov.it/it/api/progetti/",
+        "licenza": "CC BY-SA"
+      },
+      "progetti": [
+        {
+          "cup": "B35I10005280009",
+          "titolo": "\"INFORP \"\"Innovazione e Formazione Professionale\"\"\" (indennita)  - CATCR 7 - 1 - Manfredonia (FG)",
+          "stato": "Concluso",
+          "tema": "Occupazione e lavoro",
+          "natura": "ACQUISTO O REALIZZAZIONE DI SERVIZI",
+          "ciclo_programmazione": "Ciclo di programmazione 2007-2013",
+          "finanziamento_pubblico_euro": 3375.0,
+          "pagamenti_euro": 3375.0,
+          "percentuale_avanzamento": "100%",
+          "territori": [
+            "manfredonia-comune"
+          ],
+          "fonte": "https://opencoesione.gov.it/it/api/progetti/1pufs2300571/?format=json"
+        }
+      ]
+    },
+    "opencup": {
+      "stato": "ok",
+      "titolare": "REGIONE PUGLIA",
+      "stato_progetto": "ATTIVO",
+      "natura": "Corsi di formazione",
+      "area_intervento": "AREE PRODUTTIVE",
+      "settore_intervento": "ISTRUZIONE, FORMAZIONE E SOSTEGNI PER IL MERCATO DEL LAVORO",
+      "anno_decisione": 2010,
+      "costo_progetto_euro": 3375.0,
+      "finanziamento_progetto_euro": 3375.0,
+      "fonte": {
+        "titolare": "OpenCUP (DIPE)",
+        "dataset": "catalogo completo OpenCUP (opendata complessivo)",
+        "licenza": "CC BY",
+        "osservato_il": "2026-11-29T13:28:55Z"
+      }
+    },
+    "localizzazione": {
+      "stato": "non_disponibile",
+      "nota": "Comune del progetto non dichiarato per questo CUP in OpenCUP.",
+      "costo_progetto_euro": 3375.0,
+      "finanziamento_progetto_euro": 3375.0
+    },
+    "idrogeo": {
+      "stato": "non_disponibile",
+      "nota": "Comune del progetto non determinabile (nessun comune o più comuni distinti tra le fonti collegate al CUP)."
+    }
+  },
+  "segnali": [
+    {
+      "codice": "monitorato_opencoesione",
+      "livello": "ok",
+      "label": "Il CUP è presente su OpenCoesione (1 progetto/i), nessun pagamento registrato finora.",
+      "uso": "watchdog"
+    }
+  ],
+  "cautele": "I segnali richiedono verifica e non provano anomalie: differenze di importo possono essere legittime (lotti, stralci, più gare per un CUP, copertura parziale del PNRR). Le coperture locali (ANAC: mesi dichiarati; MOP: snapshot se presente) limitano i confronti.",
+  "fonte": {
+    "titolare": "Watchdog CUP, verifica incrociata",
+    "canale": "confronto locale PNRR (OpenCUP) + ANAC (BDNCP) + MOP (BDAP) + SILOS (Camera dei Deputati) + ReGiS (Italia Domani, validazione del dato PNRR)",
+    "licenza": "dati originali CC BY / CC BY 4.0 (SILOS senza licenza formale)",
+    "osservato_il": "2026-11-29T13:28:56Z"
+  }
+}

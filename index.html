@@ -1,0 +1,1548 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FollowCUP · Il CUP è solo l'inizio</title>
+<meta name="description" content="Incolla un CUP o carica un elenco: confrontiamo PNRR, gare ANAC, MOP e SILOS e ti diciamo se la storia che raccontano è coerente." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#13120F;
+    --ink:#EDE9DD;
+    --surface:#1C1A15;
+    --muted:#A39E8F;
+    --border:rgba(243,241,234,0.12);
+    --accent:#FF4D1C;
+    --accent-soft:#2E1B10;
+    --accent-text:#FFA06B;
+    --ok:#5FD98A;
+    --ok-soft:#15261C;
+    --danger:#FF6F61;
+    --danger-soft:#2B1512;
+    --neutral:#B9B4A0;
+    --neutral-soft:#201F1A;
+    --parziale:#D4C9A8;
+    --parziale-soft:#26231A;
+    --footer-ink:#1C1A15;
+    --footer-muted:#8B8777;
+    --radius-sm:10px;
+    --radius-lg:14px;
+    --ease-out:cubic-bezier(.16,1,.3,1);
+    --ease-spring:cubic-bezier(.34,1.56,.64,1);
+    --dur-instant:120ms;
+    --dur-fast:200ms;
+    --dur-base:320ms;
+    --dur-slow:560ms;
+    --dur-micro:70ms;
+  }
+  *{box-sizing:border-box;}
+  .visually-hidden{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
+  html{scroll-behavior:smooth; scrollbar-color:var(--border) var(--surface);}
+  body{margin:0; padding-top:36px; background:var(--cream); color:var(--ink); font-family:'Inter',system-ui,sans-serif; -webkit-font-smoothing:antialiased;}
+  body::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background-image:
+      radial-gradient(circle, rgba(243,241,234,0.38) 1.3px, transparent 1.8px),
+      radial-gradient(circle, rgba(255,77,28,0.18) 1.3px, transparent 1.8px),
+      linear-gradient(rgba(255,77,28,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,77,28,0.05) 1px, transparent 1px);
+    background-size:28px 28px, 72px 72px, 64px 64px, 64px 64px;
+    transform:translateY(calc(var(--scroll-y, 0) * -0.15px)); will-change:transform;}
+  @media (prefers-reduced-motion: no-preference){
+    body::before{animation:gridDrift 72s linear infinite; animation-play-state:var(--grid-play, running);}
+  }
+  @keyframes gridDrift{from{background-position:0 0, 0 0, 0 0, 0 0;} to{background-position:28px 56px, 72px 144px, 0 0, 0 0;}}
+
+  /* ---------- Barra console fissa ---------- */
+  .console-bar{position:fixed; top:0; left:0; right:0; height:36px; z-index:50; display:flex; justify-content:space-between; align-items:center; padding:0 20px; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); background:rgba(19,18,15,0.85); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-bottom:1px solid var(--border);}
+  .console-bar .console-wordmark{color:var(--ink); font-weight:600;}
+  .console-section{transition:opacity 150ms var(--ease-out);}
+  .console-section.fade{opacity:0;}
+  .scroll-meter{position:fixed; top:36px; left:0; right:0; height:2px; background:transparent; z-index:49; pointer-events:none;}
+  .scroll-meter-fill{display:block; height:100%; width:100%; background:var(--accent); transform-origin:left; transform:scaleX(0);}
+  @supports (animation-timeline: scroll()){
+    @media (prefers-reduced-motion: no-preference){
+      .scroll-meter-fill{animation:scrollGrow linear; animation-timeline:scroll(root);}
+    }
+  }
+  @keyframes scrollGrow{to{transform:scaleX(1);}}
+  @media (prefers-reduced-motion: reduce){ .scroll-meter{display:none;} }
+
+  /* ---------- Giunture diagonali tra sezioni ---------- */
+  .section-seam{height:44px; background-image:repeating-linear-gradient(135deg, rgba(255,77,28,0.14) 0 2px, transparent 2px 16px); background-position:calc(var(--scroll-y, 0) * 0.1px) 0; border-bottom:1px solid var(--border);}
+  ::selection{background:var(--accent); color:var(--cream);}
+  a{color:var(--ink); text-decoration:none;}
+  a.inline-link{text-decoration:underline; text-underline-offset:2px;}
+  a.inline-link:focus-visible, .dropzone:focus-visible{outline:2px solid var(--ink); outline-offset:3px;}
+  a.inline-link:hover{color:var(--accent-text);}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif; margin:0;}
+  .px{padding-left:48px; padding-right:48px;}
+  @media (max-width:640px){ .px{padding-left:20px; padding-right:20px;} }
+  section, header, footer{border-bottom:1px solid var(--border);}
+
+  /* ---------- Hero + strumento (stessa schermata) ---------- */
+  .hero{position:relative; padding-top:64px; padding-bottom:72px; text-align:center; border-bottom-color:rgba(243,241,234,0.05);}
+  .hero-inner{max-width:1200px; margin:0 auto;}
+  .hero-title-wrap{position:relative;}
+  .hero-typewriter{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; font-family:'JetBrains Mono',monospace; font-weight:600; font-size:clamp(1.05rem,2.1vw,1.5rem); letter-spacing:0.05em; text-transform:uppercase; color:var(--accent-text); opacity:1; pointer-events:none; white-space:pre-wrap; padding:0 16px; margin:0;}
+  .hero-typewriter.done{opacity:0; transition:opacity 220ms var(--ease-out);}
+  .hero h1 .hero-line-2{display:block; font-size:0.48em; font-weight:600; color:var(--muted); letter-spacing:-0.005em; margin-top:0.25em;}
+  .hero h1{font-weight:700; line-height:1.1; letter-spacing:-0.015em; font-size:clamp(2.75rem,5.5vw,5.5rem); margin:0 auto;
+    -webkit-mask-image:radial-gradient(circle, black 1px, transparent 1.5px); -webkit-mask-size:1.5px 1.5px;
+    mask-image:radial-gradient(circle, black 1px, transparent 1.5px); mask-size:1.5px 1.5px;}
+  @media (prefers-reduced-motion: no-preference){
+    .hero h1{animation:dotResolve 900ms var(--ease-out) 380ms both;}
+  }
+  @keyframes dotResolve{
+    0%{-webkit-mask-size:22px 22px; mask-size:22px 22px; filter:blur(4px);}
+    70%{-webkit-mask-size:5px 5px; mask-size:5px 5px; filter:blur(1px);}
+    100%{-webkit-mask-size:1.5px 1.5px; mask-size:1.5px 1.5px; filter:blur(0);}
+  }
+  .hero p.sub{max-width:680px; margin:22px auto 0; font-size:18px; line-height:1.6; color:var(--muted);}
+  .hero-tool{text-align:center; max-width:620px; margin:0 auto;}
+  .terminal-frame{margin-top:44px; max-width:680px; margin-left:auto; margin-right:auto; border:1px solid var(--border); border-radius:14px; background:var(--surface); overflow:hidden; box-shadow:0 24px 60px -24px rgba(0,0,0,0.6);}
+  .terminal-bar{display:flex; align-items:center; gap:10px; padding:11px 16px; background:var(--neutral-soft); border-bottom:1px solid var(--border);}
+  .terminal-dots{display:inline-flex; gap:6px;}
+  .terminal-dots span{width:9px; height:9px; border-radius:50%; background:var(--border); display:inline-block;}
+  .terminal-dots span:nth-child(1){background:var(--danger);}
+  .terminal-dots span:nth-child(2){background:var(--accent-text);}
+  .terminal-dots span:nth-child(3){background:var(--ok);}
+  .terminal-label{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); letter-spacing:0.03em;}
+  .terminal-body{position:relative; padding:32px 28px 28px;}
+  .terminal-body.flicker::after{content:""; position:absolute; inset:0; background:var(--ink); opacity:0; pointer-events:none; animation:flickerFlash 180ms var(--ease-out);}
+  @keyframes flickerFlash{0%{opacity:0.05;} 100%{opacity:0;}}
+  @media (prefers-reduced-motion: reduce){ .terminal-body.flicker::after{display:none;} }
+
+  .btn{display:inline-flex; align-items:center; gap:8px; border:none; border-radius:999px; padding:14px 26px; font-family:'Inter',sans-serif; font-size:16px; font-weight:600; cursor:pointer; transition:transform var(--dur-instant) var(--ease-out), box-shadow var(--dur-instant) var(--ease-out);}
+  .btn-primary{background:var(--accent); color:var(--cream); transition:transform var(--dur-instant) var(--ease-spring), box-shadow var(--dur-instant) var(--ease-out);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,0.45);}
+  .btn-primary:focus-visible{outline:2px solid var(--ink); outline-offset:3px;}
+  .btn-primary:disabled{opacity:0.6; cursor:default; transform:none; box-shadow:none;}
+  .btn-ghost{background:transparent; color:var(--ink); border:1px solid var(--border);}
+  .btn-ghost:hover{border-color:var(--ink);}
+  .btn-ghost:focus-visible{outline:2px solid var(--ink); outline-offset:3px;}
+
+  /* ---------- Numeri ---------- */
+  .numeri{padding:64px 48px;}
+  .numeri-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:36px; max-width:1320px; margin:0 auto;}
+  .numero{min-width:0; text-align:center; position:relative;}
+  @media (min-width:760px){
+    .numero:not(:first-child)::before{content:""; position:absolute; left:-18px; top:14%; bottom:14%; width:1px; background:var(--border);}
+  }
+  .numero .val{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(1.75rem,3.6vw,2.75rem); letter-spacing:-0.01em; line-height:1; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .numero:first-child .val{color:var(--accent-text);}
+  .numero .lbl{font-family:'JetBrains Mono',monospace; font-weight:600; font-size:14px; color:var(--ink); margin-top:10px; letter-spacing:0.03em; line-height:1.5;}
+  .numero .lbl small{display:block; font-size:12px; color:var(--muted); margin-top:4px; text-transform:none; letter-spacing:0;}
+  .skel-bar{display:inline-block; width:70%; background:var(--neutral-soft); border-radius:6px;}
+  .numero .val.skel-bar{height:clamp(1.75rem,3.6vw,2.75rem); width:80%;}
+  .numero .lbl.skel-bar-sm{height:14px; width:60%; margin-top:10px;}
+  @media (prefers-reduced-motion: no-preference){
+    .numero.skel .skel-bar{animation:skelPulse 1.1s ease-in-out infinite;}
+  }
+  @keyframes skelPulse{0%,100%{opacity:1;} 50%{opacity:.5;}}
+  .numeri-nota{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(15px,2.2vw,20px); margin:40px 0 0; color:var(--muted); max-width:640px;}
+
+  /* ---------- Sezioni spiegazione ---------- */
+  .spiega{padding:64px 48px;}
+  .spiega h2{font-size:clamp(2.25rem,3.5vw,3.25rem); font-weight:600; max-width:1240px; margin:0 auto 48px;}
+  .spiega-unificata{padding-top:128px; border-bottom-color:rgba(243,241,234,0.05);}
+  .spiega-unificata h2{text-align:center;}
+
+  .spiega-container{max-width:1400px; margin:0 auto;}
+
+  .verdetto-panel{max-width:1300px; margin:0 auto; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:clamp(40px,5vw,72px) clamp(24px,5vw,64px);}
+  .verdetto-panel-divider{height:1px; background:var(--border); margin:48px 0;}
+  .verdetto-zona-kicker{font-family:'JetBrains Mono',monospace; font-size:16px; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); text-align:center; margin:0 0 32px;}
+
+  .blocchi-spiega{display:flex; flex-direction:column; gap:40px;}
+  .blocchi-spiega-compatta{gap:28px;}
+  .blocchi-spiega-compatta .blocco-spiega h3{font-size:clamp(1.05rem,1.3vw,1.2rem);}
+  .blocchi-spiega-compatta .blocco-spiega p{font-size:clamp(0.9rem,1vw,1rem);}
+  .blocco-spiega{text-align:left; padding-top:20px; position:relative;}
+  .blocco-spiega::before{content:""; position:absolute; top:0; left:0; width:100%; height:2px; background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform var(--dur-slow) var(--ease-out);}
+  .blocco-spiega.in::before{transform:scaleX(1);}
+  .blocco-spiega h3{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(1.25rem,1.6vw,1.5rem); margin:0 0 10px;}
+  .blocco-spiega p{font-size:clamp(1rem,1.1vw,1.125rem); color:var(--muted); line-height:1.6; margin:0;}
+  .blocco-spiega p strong{color:var(--ink); font-weight:600;}
+  @media (min-width:1000px){
+    .blocchi-spiega{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(32px,4vw,64px); max-width:1240px; margin:0 auto; align-items:start;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .blocco-spiega::before{transition:none; transform:scaleX(1);}
+  }
+
+  .verdetto-fascia-muta{display:flex; flex-wrap:wrap; gap:12px; justify-content:center;}
+  .verdetto-fascia-muta .badge-click{opacity:0; transform:translateY(10px); transition:opacity var(--dur-base) var(--ease-out) var(--d,0ms), transform var(--dur-base) var(--ease-out) var(--d,0ms);}
+  .verdetto-panel.in .verdetto-fascia-muta .badge-click{opacity:1; transform:translateY(0);}
+  .verdetto-fascia-muta .badge-click:nth-child(1){--d:0ms;}
+  .verdetto-fascia-muta .badge-click:nth-child(2){--d:60ms;}
+  .verdetto-fascia-muta .badge-click:nth-child(3){--d:120ms;}
+  .verdetto-fascia-muta .badge-click:nth-child(4){--d:180ms;}
+  .verdetto-fascia-muta .badge-click:nth-child(5){--d:240ms;}
+  @media (min-width:760px){
+    .verdetto-fascia-muta .badge-click[data-idx]::before{content:attr(data-idx) " "; color:var(--muted); font-weight:400;}
+  }
+  .verdetto-detail{margin:0 auto 0; max-width:720px; font-size:clamp(1.05rem,1.3vw,1.25rem); color:var(--muted); line-height:1.6; text-align:center; max-height:0; opacity:0; overflow:hidden; transition:max-height var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out), margin-top var(--dur-fast) var(--ease-out);}
+  .verdetto-detail.open{max-height:200px; opacity:1; margin-top:20px;}
+  @media (prefers-reduced-motion: reduce){
+    .verdetto-fascia-muta .badge-click{opacity:1; transform:none; transition:none;}
+  }
+
+  /* ---------- Esempi ---------- */
+
+  /* ---------- Toggle e form ---------- */
+  .tool-toggle{display:inline-flex; gap:4px; background:var(--neutral-soft); border-radius:999px; padding:5px; margin-bottom:28px; position:relative;}
+  .tool-tab{border:none; background:transparent; border-radius:999px; padding:13px 24px; font-family:'Inter',sans-serif; font-size:clamp(0.9rem,1vw,1.05rem); font-weight:600; color:var(--muted); cursor:pointer; transition:color var(--dur-instant) var(--ease-out); position:relative; z-index:1;}
+  .tool-tab:hover{color:var(--ink);}
+  .tool-tab:focus-visible{outline:2px solid var(--ink); outline-offset:2px;}
+  .tool-tab.active{color:var(--cream);}
+  .tool-tab-indicator{position:absolute; top:5px; bottom:5px; left:5px; border-radius:999px; background:var(--ink); transition:transform var(--dur-base) var(--ease-out), width var(--dur-base) var(--ease-out);}
+  @media (prefers-reduced-motion: reduce){ .tool-tab-indicator{transition:none;} }
+  .tool-pane{display:none;}
+  .tool-pane.active{display:block;}
+  @media (prefers-reduced-motion: no-preference){
+    .tool-pane.active{animation:terminalRedraw var(--dur-base) var(--ease-out) both;}
+  }
+  @keyframes terminalRedraw{
+    0%{opacity:0; clip-path:inset(0 0 100% 0); transform:translateY(6px);}
+    100%{opacity:1; clip-path:inset(0 0 0% 0); transform:translateY(0);}
+  }
+  .pane-intro{font-size:15px; color:var(--muted); max-width:560px; margin:0 auto 20px; line-height:1.6; text-align:center;}
+
+  .field{display:block; max-width:480px; margin:0 auto;}
+  .field span{display:block; font-size:14px; color:var(--muted); margin-bottom:8px; text-align:left;}
+  .field input[type=text]{width:100%; padding:14px 16px; border:1px solid var(--border); border-radius:10px; font-family:'JetBrains Mono',monospace; font-size:15px; text-transform:uppercase; background:var(--surface); color:var(--ink); text-align:left; caret-color:var(--accent);}
+  .field input[type=text]:focus{outline:2px solid var(--ink); outline-offset:1px; border-color:var(--ink);}
+  .field-terminal .terminal-input-row{position:relative; display:flex; align-items:center;}
+  .field-terminal input[type=text]{padding-left:34px;}
+  .terminal-prompt{position:absolute; left:16px; font-family:'JetBrains Mono',monospace; font-size:15px; color:var(--muted); pointer-events:none;}
+  .terminal-cursor{position:absolute; left:34px; width:2px; height:18px; background:var(--accent); opacity:0; pointer-events:none; transition:opacity 80ms linear;}
+  .terminal-cursor.show{opacity:1; animation:cursorBlink 1s step-end infinite;}
+  @keyframes cursorBlink{0%,50%{opacity:1;} 50.01%,100%{opacity:0;}}
+  @media (prefers-reduced-motion: reduce){ .terminal-cursor.show{animation:none; opacity:1;} }
+  .tool-row{display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end; margin-bottom:8px; justify-content:center;}
+  .status-line{font-size:14px; color:var(--muted); min-height:20px; margin:14px 0 0;}
+  .status-line.err{color:var(--danger);}
+  @media (prefers-reduced-motion: no-preference){
+    .status-line.update{animation:statusIn var(--dur-fast) var(--ease-out) both;}
+  }
+  @keyframes statusIn{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);}}
+
+  .dropzone{display:block; max-width:480px; margin:0 auto; border:1.5px dashed var(--border); border-radius:14px; padding:28px; text-align:center; cursor:pointer; transition:border-color var(--dur-instant) var(--ease-out), background var(--dur-instant) var(--ease-out), transform var(--dur-instant) var(--ease-out);}
+  .dropzone:hover, .dropzone.dragover{border-color:var(--ink); background:rgba(255,255,255,0.03);}
+  .dropzone.dragover{transform:scale(1.01);}
+  @media (prefers-reduced-motion: reduce){ .dropzone.dragover{transform:none;} }
+  .dropzone .dz-title{display:block; font-weight:600; margin-bottom:4px;}
+  .dropzone .dz-hint{display:block; font-size:13px; color:var(--muted);}
+  .dropzone .dz-file{display:block; margin-top:10px; font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--ink);}
+
+  .badge{display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:999px; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; white-space:nowrap;}
+  .badge-ok{background:var(--ok-soft); color:var(--ok);}
+  .badge-warn{background:var(--accent-soft); color:var(--accent-text);}
+  .badge-danger{background:var(--danger-soft); color:var(--danger);}
+  .badge-neutral{background:var(--parziale-soft); color:var(--parziale);}
+  .badge-ghost{background:transparent; border:1px solid var(--border); color:var(--muted);}
+  .badge-click{border:none; font:inherit; font-family:'JetBrains Mono',monospace; cursor:pointer; transition:opacity var(--dur-instant) var(--ease-out); font-size:clamp(1.05rem,1.4vw,1.3rem); padding:14px 22px; white-space:nowrap;}
+  .badge-click:hover{opacity:0.75;}
+  .badge-click:focus-visible{outline:2px solid var(--ink); outline-offset:2px;}
+  .badge-click.active{outline:2px solid var(--ink); outline-offset:2px;}
+  .badge-ok.badge-click.active{outline-color:var(--ok);}
+  .badge-warn.badge-click.active{outline-color:var(--accent-text);}
+  .badge-danger.badge-click.active{outline-color:var(--danger);}
+  .badge-click.badge-ghost{border:1px solid var(--border);}
+  .badge-click.dim{opacity:0.45;}
+
+  .card{border:1px solid var(--border); border-radius:14px; padding:28px; margin-top:28px; max-width:760px; background:var(--surface);}
+  .card-verdetto{position:relative; border-color:var(--ink); overflow:hidden;}
+  .card-verdetto::before{content:""; position:absolute; top:0; left:0; width:100%; height:3px; background:var(--neutral);}
+  .card-verdetto[data-verdetto="ok"]::before{background:var(--ok);}
+  .card-verdetto[data-verdetto="attenzione"]::before{background:var(--accent);}
+  .card-verdetto[data-verdetto="verifica"]::before{background:var(--danger);}
+  .card-fonti{background:transparent;}
+  @media (prefers-reduced-motion: no-preference){
+    .card-anim{animation:cardIn var(--dur-base) var(--ease-out) both;}
+    .card-anim.card-anim-delay{animation-delay:.08s;}
+    .card-anim.card-anim-delay-2{animation-delay:.16s;}
+    .card-verdetto.card-anim{animation-timing-function:var(--ease-spring);}
+    .riga-fonte{opacity:0; transform:translateY(6px); animation:rigaIn var(--dur-fast) var(--ease-out) both;}
+    .riga-fonte td:first-child{transition:transform var(--dur-instant) var(--ease-out);}
+    .riga-fonte{transition:background var(--dur-instant) var(--ease-out);}
+    .riga-fonte:hover{background:rgba(255,255,255,0.03);}
+    .riga-fonte:hover td:first-child{transform:translateX(2px);}
+    .riga-fonte:hover .badge{filter:brightness(1.08);}
+    .card-verdetto.verdetto-attivo .badge{animation:badgePop var(--dur-base) var(--ease-spring) both;}
+    .card-verdetto.verdetto-attivo::before{animation:barPop var(--dur-base) var(--ease-spring) both;}
+  }
+  @keyframes cardIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+  @keyframes rigaIn{to{opacity:1; transform:translateY(0);}}
+  @keyframes badgePop{0%{transform:scale(1) rotate(0deg);} 35%{transform:scale(1.16) rotate(-3deg);} 65%{transform:scale(1.08) rotate(3deg);} 100%{transform:scale(1) rotate(0deg);}}
+  @keyframes barPop{0%{opacity:.4;} 100%{opacity:1;}}
+  .risultato-out{opacity:0; transform:translateY(-4px); transition:opacity 150ms var(--ease-out), transform 150ms var(--ease-out);}
+  @media (prefers-reduced-motion: reduce){ .risultato-out{transition:none;} }
+
+  /* ---------- Reveal on scroll + hero in entrata ---------- */
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  .hero h1.reveal{transform:translateY(18px) scale(.98);}
+  .hero h1.reveal.in{transform:translateY(0) scale(1);}
+  .hero p.sub.reveal{transition-duration:var(--dur-base);}
+  .card .card-label{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin:0 0 14px;}
+  .card h2{font-size:20px; font-weight:600; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .card ul{margin:14px 0 0; padding-left:20px; font-size:16px; line-height:1.7;}
+  .cautela-dettaglio{margin-top:14px;}
+  .cautela-dettaglio summary{font-size:14px; color:var(--muted); cursor:pointer; font-weight:600; list-style:none; display:flex; align-items:center; gap:6px; transition:color var(--dur-instant) var(--ease-out);}
+  .cautela-dettaglio summary::-webkit-details-marker{display:none;}
+  .cautela-dettaglio summary::before{content:"+"; font-family:'JetBrains Mono',monospace; display:inline-block; width:14px; transition:transform var(--dur-instant) var(--ease-out);}
+  .cautela-dettaglio[open] summary::before{transform:rotate(45deg);}
+  @media (prefers-reduced-motion: reduce){ .cautela-dettaglio summary::before{transition:none;} }
+  .cautela-dettaglio summary:hover{color:var(--ink);}
+  .cautela-dettaglio p.cautela{overflow:hidden; transition:max-height var(--dur-fast) var(--ease-out);}
+  .card p.cautela{font-size:15px; line-height:1.6; color:var(--muted); margin-top:8px;}
+  .metodo-dettaglio{margin-top:28px; text-align:left; max-width:900px; margin-left:auto; margin-right:auto;}
+  .metodo-criteri ul{margin:10px 0 0; padding-left:20px; line-height:1.7;}
+  .metodo-criteri li{margin-bottom:8px;}
+  .metodo-criteri li:last-child{margin-bottom:0;}
+  .card p.osservato, .dettaglio-osservato{font-size:12px; color:var(--muted);}
+  .card p.osservato{margin-top:14px;}
+
+  /* ---------- Mappa (localizzazione del CUP) ---------- */
+  /* Sagoma Italia: @svg-country-maps/italy (CC BY 4.0, derivato da MapSVG),
+     20 regioni come path separati, viewBox 0 0 610 793. Il suo sistema di
+     coordinate corrisponde (verificato) al bounding box geografico lon
+     6.6-18.5 / lat 35.5-47.1 usato da proiettaCoordinate(): stesso box,
+     stessa proporzione, i pin cadono nel punto giusto senza calibrazione
+     separata. Per questo .mappa-radar usa l'aspect-ratio del viewBox, non
+     un rapporto arbitrario. */
+  .mappa-radar{position:relative; width:100%; max-width:420px; margin:2px auto 16px; aspect-ratio:610/793; border:1px solid rgba(255,77,28,0.35); border-radius:12px; overflow:hidden; box-shadow:inset 0 0 0 1px rgba(0,0,0,0.3);
+    background:
+      radial-gradient(circle, rgba(243,241,234,0.14) 1.2px, transparent 1.6px) 0 0/22px 22px,
+      var(--neutral-soft);}
+  .mappa-italia-svg{position:absolute; inset:0; width:100%; height:100%;}
+  .mappa-italia-regione{fill:rgba(255,77,28,0.16); stroke:rgba(255,77,28,0.45); stroke-width:1.2; stroke-linejoin:round; vector-effect:non-scaling-stroke;}
+  .mappa-radar-nota{position:absolute; left:14px; bottom:30px; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); opacity:0.9; background:rgba(19,18,15,0.6); padding:2px 6px; border-radius:4px;}
+  .mappa-radar-credito{position:absolute; left:14px; bottom:10px; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); opacity:0.6; background:rgba(19,18,15,0.6); padding:2px 6px; border-radius:4px;}
+  .mappa-pin{position:absolute; width:20px; height:20px; margin:0; padding:0; border-radius:50%; border:3px solid var(--neutral-soft); cursor:pointer; transform:translate(-50%,-50%); box-shadow:0 0 0 1px rgba(0,0,0,0.4), 0 2px 10px rgba(0,0,0,0.55); transition:transform var(--dur-instant) var(--ease-out), filter var(--dur-instant) var(--ease-out);}
+  .mappa-pin:hover, .mappa-pin:focus-visible{transform:translate(-50%,-50%) scale(1.3); filter:brightness(1.2);}
+  .mappa-pin:focus-visible{outline:2px solid var(--ink); outline-offset:2px;}
+  /* Stesso mapping colore-per-stato di .mappa-pin e .legenda-dot: un solo blocco di regole. */
+  .mappa-pin[data-lv="ok"], .legenda-dot[data-lv="ok"]{background:var(--ok);}
+  .mappa-pin[data-lv="attenzione"], .legenda-dot[data-lv="attenzione"]{background:var(--accent);}
+  .mappa-pin[data-lv="verifica"], .legenda-dot[data-lv="verifica"]{background:var(--danger);}
+  .mappa-pin[data-lv="parziale"], .legenda-dot[data-lv="parziale"]{background:var(--parziale);}
+  .mappa-pin[data-lv="non_valutabile"], .legenda-dot[data-lv="non_valutabile"]{background:var(--cream); border-color:var(--muted);}
+  .mappa-pin.multi-comune{border-style:dashed;}
+  .mappa-pin-count{position:absolute; top:-8px; right:-10px; min-width:18px; height:18px; padding:0 3px; border-radius:999px; background:var(--cream); border:1px solid var(--border); font-family:'JetBrains Mono',monospace; font-size:12px; line-height:16px; text-align:center; color:var(--ink); pointer-events:none;}
+  .legenda-mappa{display:flex; flex-wrap:wrap; gap:6px 16px; margin:12px 0 10px; font-size:12px; color:var(--muted);}
+  .legenda-voce{display:inline-flex; align-items:center; gap:6px; white-space:nowrap;}
+  .legenda-dot{display:inline-block; width:11px; height:11px; border-radius:50%; border:2px solid var(--neutral-soft); flex:none;}
+  .legenda-dot-multi{border-style:dashed; background:transparent;}
+  @media (prefers-reduced-motion: no-preference){
+    .mappa-pin-singolo{animation:pinDrop var(--dur-slow) var(--ease-spring) both;}
+    .mappa-pin-batch{opacity:0; animation:pinBatchIn var(--dur-fast) var(--ease-out) var(--pd,0ms) both;}
+  }
+  @keyframes pinDrop{from{transform:translate(-50%,-220%) scale(0.5); opacity:0;} to{transform:translate(-50%,-50%) scale(1); opacity:1;}}
+  @keyframes pinBatchIn{from{opacity:0; transform:translate(-50%,-80%);} to{opacity:1; transform:translate(-50%,-50%);}}
+  .mappa-legenda{font-size:15px; color:var(--ink); line-height:1.7; margin:0;}
+  .mappa-legenda strong{font-weight:600;}
+  .mappa-legenda .mappa-badges{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+  .mappa-nota-esclusi{font-size:13px; color:var(--muted); margin:0 0 14px; line-height:1.6;}
+  .mappa-note{border-left:2px solid var(--border); padding:2px 0 2px 12px; margin:12px 0 14px;}
+  .mappa-note-label{font-size:12px; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin:0 0 4px;}
+  /* Dentro .mappa-note il margine di .mappa-nota-esclusi è più stretto (12px invece di 14): qui è testo secondario della nota, non l'ultimo paragrafo della card. */
+  .mappa-note .mappa-nota-esclusi{margin:0 0 4px;}
+  .mappa-note .mappa-nota-esclusi:last-child{margin-bottom:0;}
+  .mappa-elenco summary{margin-top:4px;}
+  .mappa-elenco ul{list-style:none; padding:0; margin:10px 0 0; font-size:13px; color:var(--muted); line-height:1.8;}
+  .mappa-elenco ul li strong{color:var(--ink);}
+  .riga-sintesi.evidenziata{background:rgba(255,77,28,0.09); outline:1px solid var(--accent); outline-offset:-1px;}
+  .mappa-panel{border:1px solid var(--border); border-radius:14px; padding:24px; margin:0 0 20px; max-width:900px; background:var(--surface);}
+  .mappa-panel .card-label{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin:0 0 14px;}
+  @media (prefers-reduced-motion: reduce){
+    .mappa-pin-singolo, .mappa-pin-batch{animation:none; opacity:1;}
+  }
+
+  table{border-collapse:collapse; width:100%; font-size:14px;}
+  th, td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); white-space:nowrap;}
+  th{font-family:'JetBrains Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); font-weight:600;}
+  .card-fonti td:last-child{white-space:normal; max-width:420px;}
+  .table-wrap{overflow-x:auto; max-width:900px; position:relative;}
+  .table-wrap.scrollable:not(.at-end){-webkit-mask-image:linear-gradient(to right, black calc(100% - 24px), transparent); mask-image:linear-gradient(to right, black calc(100% - 24px), transparent);}
+
+  /* ---------- Barra "hero" dei verdetti del batch (sostituisce la vecchia kpi-row) ---------- */
+  .hero-bar{display:flex; width:100%; max-width:680px; border:1px solid var(--border); border-radius:10px; overflow:hidden; margin:4px 0 10px;}
+  .hero-seg{flex:0 1 var(--w,0%); min-width:76px; border:none; border-right:1px solid var(--cream); cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:10px 8px; font-family:'JetBrains Mono',monospace; text-align:center; transition:flex-basis 650ms var(--ease-out), filter var(--dur-instant) var(--ease-out);}
+  .hero-seg:last-child{border-right:none;}
+  .hero-seg:hover{filter:brightness(1.18);}
+  .hero-seg:focus-visible{outline:2px solid var(--ink); outline-offset:-2px;}
+  .hero-seg[aria-pressed="true"]{outline:2px solid var(--ink); outline-offset:-3px;}
+  .hero-seg .hero-seg-count{font-weight:700; font-size:16px; line-height:1;}
+  .hero-seg .hero-seg-label{font-size:12px; text-transform:uppercase; letter-spacing:0.03em; opacity:0.85; line-height:1.2;}
+  .hero-seg[data-lv="ok"]{background:var(--ok-soft); color:var(--ok);}
+  .hero-seg[data-lv="attenzione"]{background:var(--accent-soft); color:var(--accent-text);}
+  .hero-seg[data-lv="verifica"]{background:var(--danger-soft); color:var(--danger);}
+  .hero-seg[data-lv="parziale"]{background:var(--parziale-soft); color:var(--parziale);}
+  .hero-seg[data-lv="non_valutabile"]{background:transparent; color:var(--muted);}
+  @media (prefers-reduced-motion: reduce){ .hero-seg{transition:none;} }
+
+  /* ---------- Riga batch espandibile ---------- */
+  .riga-toggle-btn{display:flex; align-items:center; gap:8px; background:none; border:none; padding:0; font:inherit; color:inherit; cursor:pointer; text-align:left;}
+  .riga-toggle-btn:focus-visible{outline:2px solid var(--ink); outline-offset:2px;}
+  .riga-toggle{font-family:'JetBrains Mono',monospace; display:inline-block; width:12px; color:var(--muted); transition:transform var(--dur-instant) var(--ease-out);}
+  .riga-toggle-btn[aria-expanded="true"] .riga-toggle{transform:rotate(45deg);}
+  @media (prefers-reduced-motion: reduce){ .riga-toggle{transition:none;} }
+  .riga-dettaglio td{white-space:normal; background:rgba(255,255,255,0.02);}
+  .dettaglio-pannello{padding:16px 12px 14px; max-width:560px;}
+  .dettaglio-bar{display:flex; height:6px; border-radius:999px; overflow:hidden; margin-bottom:12px;}
+  .dettaglio-bar .seg{flex:1; background:var(--neutral-soft);}
+  .dettaglio-bar .seg.st-ok{background:var(--ok);}
+  .dettaglio-bar .seg.st-assente{background:var(--neutral-soft);}
+  .dettaglio-bar .seg.st-errore{background:var(--danger);}
+  .dettaglio-stati{display:flex; gap:16px; margin-bottom:12px; flex-wrap:wrap;}
+  .stato-riga{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); display:inline-flex; align-items:center; gap:6px;}
+  .stato-icon{font-size:13px;}
+  .stato-icon.ok{color:var(--ok);}
+  .stato-icon.assente{color:var(--muted);}
+  .stato-icon.errore{color:var(--danger);}
+  .stato-icon.nd{color:var(--muted); opacity:0.5;}
+  .dettaglio-testo{font-size:14px; color:var(--ink); margin:0 0 8px; font-weight:600;}
+  .dettaglio-nota{font-size:13px; color:var(--muted); line-height:1.6; margin:0 0 12px;}
+  .dettaglio-osservato{margin:0 0 14px;}
+
+  /* ---------- Demo statica (GitHub Pages, nessun backend dal vivo) ---------- */
+  .demo-hint{font-size:14px; color:var(--muted); line-height:1.6; margin:16px 0 12px; max-width:480px;}
+  .demo-chips{display:flex; flex-direction:column; gap:8px; max-width:480px;}
+  .demo-chip{display:flex; align-items:center; gap:10px; text-align:left; border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--surface); color:var(--ink); padding:10px 14px; cursor:pointer; font-family:'Inter',sans-serif; transition:border-color var(--dur-instant) var(--ease-out);}
+  .demo-chip:hover, .demo-chip:focus-visible{border-color:var(--ink);}
+  .demo-chip:focus-visible{outline:2px solid var(--ink); outline-offset:2px;}
+  .demo-chip-testo{display:flex; flex-direction:column; gap:2px; min-width:0;}
+  .demo-chip-titolo{font-size:14px; font-weight:600;}
+  .demo-chip-ente{font-size:12px; color:var(--muted);}
+  .demo-elenco-off{font-size:14px; color:var(--muted); line-height:1.6; max-width:480px;}
+
+  .downloads{display:flex; gap:12px; margin-top:20px; flex-wrap:wrap;}
+  .progress-outer{width:100%; max-width:420px; height:6px; border-radius:999px; background:var(--neutral-soft); overflow:hidden; margin-top:18px;}
+  .progress-inner{height:100%; background:var(--accent); transition:width var(--dur-slow) var(--ease-out);}
+  @media (prefers-reduced-motion: reduce){ .progress-inner{transition:none;} }
+
+  /* ---------- Footer ---------- */
+  .footer{background:var(--footer-ink); color:var(--ink); padding:64px 48px 44px; border-bottom:none; border-top:1px solid var(--border);}
+  .footer-inner{max-width:1400px; margin:0 auto;}
+  .footer-kicker{font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--footer-muted); display:block; margin-bottom:24px;}
+  #fonti-list{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:10px; overflow:hidden;}
+  .fonte-card{background:var(--footer-ink); padding:18px 20px; transition:box-shadow var(--dur-fast) var(--ease-out);}
+  .fonte-card:hover{box-shadow:0 8px 24px -12px rgba(0,0,0,0.5);}
+  @media (prefers-reduced-motion: reduce){ .fonte-card{transition:none;} }
+  .fonte-card .fonte-titolare{font-size:14px; font-weight:600; color:var(--ink); margin:0 0 10px;}
+  .fonte-dettagli summary{font-size:12px; color:var(--footer-muted); cursor:pointer; list-style:none; display:flex; align-items:center; gap:4px;}
+  .fonte-dettagli summary::-webkit-details-marker{display:none;}
+  .fonte-dettagli summary::before{content:"+"; font-family:'JetBrains Mono',monospace; display:inline-block; width:10px;}
+  .fonte-dettagli[open] summary::before{content:"−";}
+  .fonte-dettagli p{font-size:12px; color:var(--footer-muted); margin:8px 0 0; line-height:1.6;}
+  .footer-note{font-size:13px; color:var(--footer-muted); margin-top:28px; max-width:620px; line-height:1.6;}
+</style>
+</head>
+<body>
+
+<div class="console-bar" role="presentation" aria-hidden="true">
+  <span class="console-wordmark">FollowCUP</span>
+  <span class="console-section" id="console-section">00 · hero</span>
+</div>
+<div class="scroll-meter" aria-hidden="true"><span class="scroll-meter-fill" id="scroll-meter-fill"></span></div>
+
+<header class="hero px" id="top">
+ <div class="hero-inner">
+  <div class="hero-title-wrap">
+    <p class="hero-typewriter" id="hero-typewriter" aria-hidden="true"></p>
+    <h1 data-type-text="Il CUP è solo l'inizio. Il resto della storia lo raccontiamo noi."><span class="hero-line-1">Il CUP è solo l'inizio.</span><span class="hero-line-2">Il resto della storia lo raccontiamo noi.</span></h1>
+  </div>
+  <p class="sub">Confrontiamo le fonti ufficiali e ne ricaviamo un verdetto: dove raccontano la stessa storia, e dove no.</p>
+
+  <div class="terminal-frame">
+    <div class="terminal-bar">
+      <span class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="terminal-label">followcup - verifica</span>
+    </div>
+    <div class="terminal-body">
+      <div class="hero-tool">
+        <div class="tool-toggle" role="tablist" aria-label="Modalità di verifica">
+          <span class="tool-tab-indicator" id="tool-tab-indicator" aria-hidden="true"></span>
+          <button class="tool-tab active" id="tab-singolo" data-pane="singolo" role="tab" aria-selected="true" aria-controls="pane-singolo">Un CUP</button>
+          <button class="tool-tab" id="tab-elenco" data-pane="elenco" role="tab" aria-selected="false" aria-controls="pane-elenco">Più CUP insieme</button>
+        </div>
+
+        <div class="tool-pane active" id="pane-singolo" data-pane="singolo" role="tabpanel" aria-labelledby="tab-singolo">
+          <label class="field field-terminal">
+            <span>Codice CUP (15 caratteri alfanumerici)</span>
+            <span class="terminal-input-row">
+              <span class="terminal-prompt" aria-hidden="true">$</span>
+              <input type="text" id="cup-input" placeholder="es. J48C14000270006" maxlength="15" aria-describedby="cup-status" />
+              <span class="terminal-cursor" id="cup-cursor" aria-hidden="true"></span>
+            </span>
+          </label>
+          <div class="tool-row">
+            <button class="btn btn-primary" id="run-cup" style="margin-top:16px;">Confronta le fonti</button>
+          </div>
+          <p class="status-line" id="cup-status" role="status" aria-live="polite"></p>
+          <div id="demo-esempi"></div>
+          <div id="cup-risultato"></div>
+        </div>
+
+        <div class="tool-pane" id="pane-elenco" data-pane="elenco" role="tabpanel" aria-labelledby="tab-elenco">
+          <p class="pane-intro">Hai una lista di CUP, non uno solo? Stessa domanda, al plurale: quanti sono coerenti, quanti vanno controllati, e quali per primi.</p>
+          <a class="dropzone" id="dropzone" href="javascript:void(0)" role="button">
+            <input type="file" id="file-elenco" accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.txt" hidden />
+            <span class="dz-title">Trascina qui l'elenco CUP</span>
+            <span class="dz-hint">oppure clicca per selezionarlo · .xlsx .xls .csv .txt · una colonna "CUP" o la prima colonna · max 400 CUP</span>
+            <span class="dz-file" id="dz-file"></span>
+          </a>
+          <div class="tool-row">
+            <button class="btn btn-primary" id="run-elenco" style="margin-top:16px;">Confronta le fonti per tutti</button>
+          </div>
+          <p class="status-line" id="elenco-status" role="status" aria-live="polite"></p>
+          <div id="elenco-risultato"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+ </div>
+</header>
+
+<div class="section-seam" aria-hidden="true"></div>
+
+<section class="numeri px">
+  <h2 class="visually-hidden">Numeri in sintesi</h2>
+  <div class="numeri-grid" id="numeri-grid">
+    <div class="numero skel"><div class="val skel-bar"></div><div class="lbl skel-bar skel-bar-sm"></div></div>
+    <div class="numero skel"><div class="val skel-bar"></div><div class="lbl skel-bar skel-bar-sm"></div></div>
+    <div class="numero skel"><div class="val skel-bar"></div><div class="lbl skel-bar skel-bar-sm"></div></div>
+    <div class="numero skel"><div class="val skel-bar"></div><div class="lbl skel-bar skel-bar-sm"></div></div>
+    <div class="numero skel"><div class="val skel-bar"></div><div class="lbl skel-bar skel-bar-sm"></div></div>
+  </div>
+</section>
+
+<div class="section-seam" aria-hidden="true"></div>
+
+<section class="spiega spiega-unificata px">
+ <div class="spiega-container">
+  <h2>Come leggiamo il verdetto</h2>
+  <div class="verdetto-panel">
+
+    <div class="verdetto-zona verdetto-zona-esiti">
+      <p class="verdetto-zona-kicker">Quattro esiti possibili</p>
+      <div class="verdetto-fascia-muta">
+        <button type="button" class="badge badge-ok badge-click" data-idx="01" data-desc="Le fonti raccontano la stessa storia: stesso importo, stessa gara, stesso stato dei lavori." aria-pressed="false" aria-describedby="verdetto-detail">coerente</button>
+        <button type="button" class="badge badge-warn badge-click" data-idx="02" data-desc="Qualcosa non torna del tutto: da controllare, non necessariamente un errore." aria-pressed="false" aria-describedby="verdetto-detail">attenzione</button>
+        <button type="button" class="badge badge-neutral badge-click" data-idx="03" data-desc="Dati insufficienti in alcune fonti per un giudizio completo." aria-pressed="false" aria-describedby="verdetto-detail">parziale</button>
+        <button type="button" class="badge badge-ghost badge-click" data-idx="04" data-desc="Nessuna fonte disponibile per questo CUP in questo momento." aria-pressed="false" aria-describedby="verdetto-detail">non valutabile</button>
+      </div>
+      <p class="verdetto-detail" id="verdetto-detail"></p>
+    </div>
+
+    <div class="verdetto-panel-divider" aria-hidden="true"></div>
+
+    <div class="verdetto-zona verdetto-zona-metodo">
+      <p class="verdetto-zona-kicker">Il metodo, fonte per fonte</p>
+      <div class="blocchi-spiega blocchi-spiega-compatta">
+        <div class="blocco-spiega">
+          <h3>Il finanziamento dichiarato</h3>
+          <p>Confrontiamo l'importo registrato su <strong>OpenCUP/PNRR</strong> con le gare pubblicate da <strong>ANAC</strong>: devono corrispondere, o avere una spiegazione (lotti, stralci).</p>
+        </div>
+        <div class="blocco-spiega">
+          <h3>Lo stato dei lavori</h3>
+          <p>Verifichiamo l'avanzamento certificato dalla Ragioneria Generale dello Stato (<strong>MOP</strong>) e, quando previsto, dal monitoraggio della Camera dei Deputati (<strong>SILOS</strong>).</p>
+        </div>
+        <div class="blocco-spiega">
+          <h3>La coerenza con il PNRR</h3>
+          <p>Per i progetti del <strong>PNRR</strong>, confrontiamo anche con Italia Domani (<strong>ReGiS</strong>): se una fonte dice una cosa e un'altra il contrario, te lo segnaliamo.</p>
+        </div>
+      </div>
+      <details class="cautela-dettaglio metodo-dettaglio">
+        <summary>I criteri esatti, per chi vuole vedere come funziona</summary>
+        <div class="cautela metodo-criteri">
+          <p>Sono regole scritte a mano, decise osservando come sono fatte davvero le fonti: non un algoritmo statistico, non un'intelligenza artificiale.</p>
+          <ul>
+            <li><strong>Gare ANAC sotto il 50% del finanziamento PNRR dichiarato, o sopra il 125%</strong>: segnaliamo "da verificare", mai un errore certo — può trattarsi di lotti, stralci o più gare collegate allo stesso CUP.</li>
+            <li><strong>MOP assente</strong>: lo segnaliamo solo se il progetto è già noto da PNRR o ANAC, perché il MOP si dichiara comprensivo e dovrebbe includerlo quasi sempre.</li>
+            <li><strong>SILOS e OpenCoesione assenti</strong>: non li segnaliamo mai — coprono solo un sottoinsieme di opere (strategiche, o con pagamenti già tracciati), quindi la loro assenza è l'esito normale per la maggior parte dei CUP.</li>
+            <li><strong>ReGiS (Italia Domani) contro OpenCUP</strong>: se ReGiS include il progetto e OpenCUP no, lo segnaliamo (OpenCUP dovrebbe essere il catalogo completo). Il contrario è normale (OpenCUP conserva anche progetti storici o stralciati) e non genera segnali. Quando entrambe le fonti ci sono, confrontiamo anche lo stato dichiarato (attivo o concluso).</li>
+          </ul>
+          <p>Ogni segnale dice sempre "da verificare", mai "è sbagliato": una differenza può avere una spiegazione legittima che solo un controllo umano può confermare.</p>
+        </div>
+      </details>
+    </div>
+
+  </div>
+ </div>
+</section>
+
+<div class="section-seam" aria-hidden="true"></div>
+
+<footer class="footer px" id="fonti">
+ <div class="footer-inner">
+  <span class="footer-kicker">Fonti e licenze</span>
+  <div id="fonti-list">
+    <p class="fonte-riga">Caricamento delle attribuzioni in corso…</p>
+  </div>
+  <p class="footer-note">Nessun dato inventato: ogni numero di questa pagina riporta la fonte originale e la data di osservazione. Dataset in sola lettura, scaricati e indicizzati in locale: nessuna chiamata alle banche dati esterne in tempo reale.</p>
+ </div>
+</footer>
+
+<script>
+const API = "";
+
+// Demo statica (es. GitHub Pages, nessun backend dal vivo): invece di
+// chiamare l'API, legge i dati precalcolati per un piccolo elenco di CUP
+// reali già verificati (PIATTAFORMA/TOOLS/frontend/demo-data/). In locale,
+// con il backend acceso, il comportamento resta quello di sempre: questo
+// controllo viene fatto una sola volta e la modalità demo scatta solo se
+// il backend non risponde affatto. Dichiarato presto nel file perché
+// caricaNumeri() (più sotto, ma eseguito subito) ne ha già bisogno.
+let _backendLive = null;
+async function backendDisponibile(){
+  if (_backendLive !== null) return _backendLive;
+  try {
+    const r = await fetch(`${API}/api/health`, { cache: "no-store" });
+    const data = await r.json();
+    _backendLive = !!(r.ok && data && data.status === "ok");
+  } catch {
+    _backendLive = false;
+  }
+  return _backendLive;
+}
+
+let _demoIndice = null;
+async function caricaIndiceDemo(){
+  if (_demoIndice !== null) return _demoIndice;
+  try {
+    const r = await fetch("demo-data/indice.json", { cache: "no-store" });
+    _demoIndice = r.ok ? await r.json() : [];
+  } catch {
+    _demoIndice = [];
+  }
+  return _demoIndice;
+}
+
+if (location.protocol === "file:") {
+  document.body.insertAdjacentHTML("afterbegin",
+    `<div style="background:#2E1B10;color:#FFA06B;padding:16px 48px;font-family:'Inter',sans-serif;font-size:14px;">
+      Questa pagina va aperta dal server (es. <code style="color:#FF4D1C;">http://localhost:8000/visualizzatore.html</code>), non come file locale: altrimenti la verifica dei CUP non può funzionare.
+    </div>`);
+}
+
+function escapeHtml(str){
+  return String(str ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function fmtNum(v){ return v == null ? "n.d." : new Intl.NumberFormat("it-IT").format(v); }
+function fmtEuro(v){
+  if (v == null) return "n.d.";
+  const big = Math.abs(v) >= 1e6;
+  return new Intl.NumberFormat("it-IT", { style:"currency", currency:"EUR", notation: big ? "compact" : "standard", maximumFractionDigits: big ? 1 : 0 }).format(v);
+}
+function fmtData(iso){
+  if (!iso) return "n.d.";
+  return String(iso).slice(0,10);
+}
+
+/* ---------- Transizione fluida tra un risultato e il successivo (niente salto secco) ---------- */
+function sostituisciConFade(container, scrivi){
+  if (!container || REDUCE_MOTION || container.children.length === 0) { scrivi(); return; }
+  container.classList.add("risultato-out");
+  setTimeout(() => {
+    container.classList.remove("risultato-out");
+    scrivi();
+  }, 150);
+}
+
+/* ---------- Indicatore di scroll orizzontale sulle tabelle ---------- */
+function aggiornaScrollHint(wrap){
+  const scrollabile = wrap.scrollWidth > wrap.clientWidth + 1;
+  wrap.classList.toggle("scrollable", scrollabile);
+  wrap.classList.toggle("at-end", !scrollabile || wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 1);
+}
+new MutationObserver((mutations) => {
+  mutations.forEach((m) => m.addedNodes.forEach((node) => {
+    if (node.nodeType !== 1) return;
+    const wraps = node.matches?.(".table-wrap") ? [node] : node.querySelectorAll?.(".table-wrap") || [];
+    wraps.forEach((wrap) => {
+      aggiornaScrollHint(wrap);
+      wrap.addEventListener("scroll", () => aggiornaScrollHint(wrap));
+      window.addEventListener("resize", () => aggiornaScrollHint(wrap));
+    });
+  }));
+}).observe(document.body, { childList: true, subtree: true });
+
+/* ---------- Motion: reveal-on-scroll, hero in entrata, count-up numeri ---------- */
+const REDUCE_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Griglia di sfondo: in pausa quando la scheda non è visibile ---------- */
+document.addEventListener("visibilitychange", () => {
+  document.body.style.setProperty("--grid-play", document.hidden ? "paused" : "running");
+});
+
+/* ---------- Parallasse: griglia di sfondo + elementi discreti a velocità diverse ---------- */
+if (!REDUCE_MOTION) {
+  const scrollMeterNativo = window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()");
+  const scrollMeterFill = scrollMeterNativo ? null : document.getElementById("scroll-meter-fill");
+  function aggiornaParallax(){
+    document.documentElement.style.setProperty("--scroll-y", window.scrollY);
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    document.querySelectorAll("[data-parallax]").forEach((el) => {
+      const rate = parseFloat(el.dataset.parallax) || 0;
+      if (!rate) return;
+      const rect = el.getBoundingClientRect();
+      const progress = (rect.top + rect.height / 2 - vh / 2) / vh;
+      el.style.transform = `translateY(${(progress * rate).toFixed(1)}px)`;
+    });
+    if (scrollMeterFill) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      scrollMeterFill.style.transform = `scaleX(${pct.toFixed(3)})`;
+    }
+  }
+  let rafParallax = null;
+  window.addEventListener("scroll", () => {
+    if (rafParallax) return;
+    rafParallax = requestAnimationFrame(() => { aggiornaParallax(); rafParallax = null; });
+  }, { passive: true });
+  window.addEventListener("resize", aggiornaParallax);
+  aggiornaParallax();
+}
+
+/* ---------- Barra console: indicatore di sezione mentre si scrolla ---------- */
+const consoleSectionEl = document.getElementById("console-section");
+if (consoleSectionEl) {
+  const CONSOLE_SEZIONI = [
+    { sel: "#top", label: "00 · hero" },
+    { sel: ".numeri", label: "01 · numeri" },
+    { sel: ".spiega-unificata", label: "02 · verdetto" },
+    { sel: "#fonti", label: "03 · fonti" },
+  ];
+  const sectionIo = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const match = CONSOLE_SEZIONI.find((s) => document.querySelector(s.sel) === entry.target);
+      if (!match || consoleSectionEl.textContent === match.label) return;
+      if (REDUCE_MOTION) { consoleSectionEl.textContent = match.label; return; }
+      consoleSectionEl.classList.add("fade");
+      setTimeout(() => {
+        consoleSectionEl.textContent = match.label;
+        consoleSectionEl.classList.remove("fade");
+      }, 150);
+    });
+  }, { threshold: 0, rootMargin: "-40% 0px -40% 0px" });
+  CONSOLE_SEZIONI.forEach((s) => {
+    const el = document.querySelector(s.sel);
+    if (el) sectionIo.observe(el);
+  });
+}
+
+/* ---------- Hero: effetto "digitazione" prima del resolve a puntini ---------- */
+const heroTypewriterEl = document.getElementById("hero-typewriter");
+if (heroTypewriterEl) {
+  if (REDUCE_MOTION) {
+    heroTypewriterEl.remove();
+  } else {
+    const heroH1El = document.querySelector("header.hero h1");
+    const testoHero = heroH1El?.dataset.typeText || heroH1El?.textContent.trim() || "";
+    const caratteri = testoHero.toUpperCase().split("");
+    const durataTotale = 360;
+    const stepMs = Math.max(8, durataTotale / caratteri.length);
+    let i = 0;
+    const typeTimer = setInterval(() => {
+      i++;
+      heroTypewriterEl.textContent = caratteri.slice(0, i).join("");
+      if (i >= caratteri.length) {
+        clearInterval(typeTimer);
+        heroTypewriterEl.classList.add("done");
+      }
+    }, stepMs);
+  }
+}
+let numeriRighe = null;
+let numeriVisibile = false;
+let numeriAnimati = false;
+
+function animaNumeri(){
+  if (numeriAnimati || !numeriRighe) return;
+  numeriAnimati = true;
+  document.querySelectorAll("#numeri-grid .numero .val").forEach((el, i) => {
+    const finale = Number(el.dataset.final);
+    if (!Number.isFinite(finale)) return;
+    const durata = 900;
+    const partenza = performance.now() + i * 60;
+    function frame(t){
+      if (t < partenza) { requestAnimationFrame(frame); return; }
+      const p = Math.min(1, (t - partenza) / durata);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmtNum(Math.round(finale * eased));
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  });
+}
+function avviaCountUpSeVisibile(){
+  if (REDUCE_MOTION) { numeriAnimati = true; return; }
+  if (numeriVisibile) animaNumeri();
+}
+
+if (!REDUCE_MOTION) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("in");
+      if (entry.target.classList.contains("numeri")) {
+        numeriVisibile = true;
+        avviaCountUpSeVisibile();
+      }
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -10% 0px" });
+
+  document.querySelectorAll(".numeri, .spiega-unificata, .verdetto-panel").forEach((el) => {
+    el.classList.add("reveal");
+    io.observe(el);
+  });
+  document.querySelectorAll(".spiega-unificata .blocco-spiega").forEach((el, i) => {
+    el.classList.add("reveal");
+    el.style.transitionDelay = (i * 80) + "ms";
+    io.observe(el);
+  });
+
+  const heroSeq = [
+    { sel: "header.hero h1", delay: 380 },
+    { sel: "header.hero p.sub", delay: 500 },
+    { sel: "header.hero .terminal-frame", delay: 640 },
+  ];
+  heroSeq.forEach(({ sel, delay }) => {
+    const el = document.querySelector(sel);
+    if (!el) return;
+    el.classList.add("reveal");
+    el.style.transitionDelay = delay + "ms";
+  });
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    heroSeq.forEach(({ sel }) => {
+      const el = document.querySelector(sel);
+      if (el) el.classList.add("in");
+    });
+  }));
+}
+
+/* ---------- Numeri chiave (live, con fonte) ---------- */
+async function caricaNumeri(){
+  const grid = document.getElementById("numeri-grid");
+  const fontiBox = document.getElementById("fonti-list");
+  if (!(await backendDisponibile())) {
+    grid.innerHTML = `<p style="color:var(--muted); font-size:14px; grid-column:1/-1;">Demo statica, senza un server dal vivo: i numeri aggiornati si vedono solo con il tool completo in locale.</p>`;
+    fontiBox.innerHTML = `<p class="fonte-riga">Demo statica: le attribuzioni delle fonti si vedono nel dettaglio di ogni caso di esempio qui sopra.</p>`;
+    return;
+  }
+  const fetchJson = async (path) => {
+    try {
+      const r = await fetch(`${API}${path}`, { cache: "no-store" });
+      if (!r.ok) return null;
+      return await r.json();
+    } catch (e) { return null; }
+  };
+  const [opencup, pnrr, anac, mop, silos] = await Promise.all([
+    fetchJson("/api/opencup/stato"), fetchJson("/api/pnrr/stato"), fetchJson("/api/anac/stato"),
+    fetchJson("/api/bdap/mop/stato"), fetchJson("/api/silos/stato"),
+  ]);
+
+  const righe = [];
+  if (opencup && opencup.righe != null) righe.push({ val: opencup.righe, label: "CUP censiti", fonte: opencup.fonte });
+  if (pnrr && pnrr.righe != null) righe.push({ val: pnrr.righe, label: "progetti PNRR", fonte: pnrr.fonte });
+  if (anac && anac.gare && anac.gare.indice_righe != null) {
+    righe.push({ val: anac.gare.indice_righe, label: "gare indicizzate", fonte: anac.fonte });
+  } else if (anac && anac.cup_cig && anac.cup_cig.indice && anac.cup_cig.indice.righe != null) {
+    righe.push({ val: anac.cup_cig.indice.righe, label: "legami CUP/CIG indicizzati", fonte: anac.fonte });
+  }
+  if (mop && mop.opere != null) righe.push({ val: mop.opere, label: "opere monitorate", fonte: mop.fonte });
+  if (silos && silos.righe != null) righe.push({ val: silos.righe, label: "opere/lotti monitorati", fonte: silos.fonte });
+
+  if (righe.length) {
+    grid.innerHTML = righe.map((r, i) => `
+      <div class="numero" data-parallax="${i % 2 === 0 ? 16 : 28}">
+        <div class="val" data-final="${r.val}">${REDUCE_MOTION ? fmtNum(r.val) : "0"}</div>
+        <div class="lbl">${escapeHtml(r.label)}</div>
+      </div>`).join("");
+    numeriRighe = righe;
+    avviaCountUpSeVisibile();
+  } else {
+    grid.innerHTML = `<p style="color:var(--muted); font-size:14px;">Numeri non disponibili in questo momento.</p>`;
+  }
+
+  const fontiUniche = righe.map((r) => r.fonte).filter(Boolean);
+  if (fontiUniche.length) {
+    fontiBox.innerHTML = fontiUniche.map((f) => {
+      const dettaglio = [];
+      if (f.dataset) dettaglio.push(`dataset ${escapeHtml(f.dataset)}`);
+      if (f.canale) dettaglio.push(`canale ${escapeHtml(f.canale)}`);
+      dettaglio.push(`licenza ${escapeHtml(f.licenza || "non dichiarata")}`);
+      // Niente "osservato X giorni fa": il campo è timbrato all'istante della
+      // richiesta API, non alla data di aggiornamento reale del dataset
+      // (indici bulk, snapshot periodici) — mostrarlo implicava una
+      // freschezza quotidiana che non esiste. Vedi HANDOFF.md.
+      return `<div class="fonte-card">
+        <p class="fonte-titolare">${escapeHtml(f.titolare || "n.d.")}</p>
+        <details class="fonte-dettagli"><summary>dettagli tecnici</summary><p>${dettaglio.join(" · ")}</p></details>
+      </div>`;
+    }).join("");
+  } else {
+    fontiBox.innerHTML = `<p class="fonte-riga">Attribuzioni non disponibili in questo momento.</p>`;
+  }
+}
+caricaNumeri();
+
+/* ---------- Badge cliccabili "Cosa significa il verdetto" ---------- */
+const verdettoDetail = document.getElementById("verdetto-detail");
+document.querySelectorAll(".badge-click").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const giaAperto = btn.classList.contains("active");
+    document.querySelectorAll(".badge-click").forEach((b) => { b.classList.remove("active", "dim"); b.setAttribute("aria-pressed", "false"); });
+    if (giaAperto) {
+      verdettoDetail.classList.remove("open");
+      verdettoDetail.textContent = "";
+    } else {
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
+      verdettoDetail.textContent = btn.dataset.desc;
+      verdettoDetail.classList.add("open");
+      if (!REDUCE_MOTION) {
+        document.querySelectorAll(".badge-click").forEach((b) => { if (b !== btn) b.classList.add("dim"); });
+      }
+    }
+  });
+});
+
+/* ---------- Apertura animata "Perché?" ---------- */
+document.addEventListener("click", (e) => {
+  const summary = e.target.closest(".cautela-dettaglio > summary");
+  if (!summary) return;
+  const details = summary.parentElement;
+  const content = details.querySelector("p.cautela");
+  if (!content || REDUCE_MOTION) return;
+  e.preventDefault();
+  if (details.open) {
+    content.style.maxHeight = content.scrollHeight + "px";
+    requestAnimationFrame(() => { content.style.maxHeight = "0px"; });
+    content.addEventListener("transitionend", function onEnd(){
+      details.open = false;
+      content.style.maxHeight = "";
+      content.removeEventListener("transitionend", onEnd);
+    }, { once:true });
+  } else {
+    details.open = true;
+    const h = content.scrollHeight;
+    content.style.maxHeight = "0px";
+    requestAnimationFrame(() => { content.style.maxHeight = h + "px"; });
+    content.addEventListener("transitionend", function onEnd(){
+      content.style.maxHeight = "";
+      content.removeEventListener("transitionend", onEnd);
+    }, { once:true });
+  }
+});
+
+/* ---------- Toggle strumento ---------- */
+const toolIndicator = document.getElementById("tool-tab-indicator");
+function posizionaIndicatore(tab, instant){
+  if (!toolIndicator || !tab) return;
+  if (instant) toolIndicator.style.transition = "none";
+  toolIndicator.style.width = tab.offsetWidth + "px";
+  toolIndicator.style.transform = `translateX(${tab.offsetLeft - 5}px)`;
+  if (instant) {
+    void toolIndicator.offsetWidth;
+    toolIndicator.style.transition = "";
+  }
+}
+document.querySelectorAll(".tool-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tool-tab").forEach((t) => { t.classList.remove("active"); t.setAttribute("aria-selected", "false"); });
+    document.querySelectorAll(".tool-pane").forEach((p) => p.classList.remove("active"));
+    tab.classList.add("active");
+    tab.setAttribute("aria-selected", "true");
+    document.querySelector(`.tool-pane[data-pane="${tab.dataset.pane}"]`).classList.add("active");
+    posizionaIndicatore(tab);
+    if (!REDUCE_MOTION) {
+      const corpo = document.querySelector(".terminal-body");
+      if (corpo) {
+        corpo.classList.remove("flicker");
+        void corpo.offsetWidth;
+        corpo.classList.add("flicker");
+      }
+    }
+  });
+});
+posizionaIndicatore(document.querySelector(".tool-tab.active"), true);
+window.addEventListener("resize", () => posizionaIndicatore(document.querySelector(".tool-tab.active"), true));
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => posizionaIndicatore(document.querySelector(".tool-tab.active"), true));
+}
+
+/* ---------- Terminale: cursore lampeggiante quando il campo CUP è vuoto ---------- */
+const cupInputEl = document.getElementById("cup-input");
+const cupCursorEl = document.getElementById("cup-cursor");
+function sincronizzaCursoreCup(){
+  if (!cupInputEl || !cupCursorEl) return;
+  cupCursorEl.classList.toggle("show", cupInputEl.value.length === 0);
+}
+if (cupInputEl) {
+  sincronizzaCursoreCup();
+  cupInputEl.addEventListener("input", sincronizzaCursoreCup);
+  cupInputEl.addEventListener("focus", sincronizzaCursoreCup);
+  cupInputEl.addEventListener("blur", sincronizzaCursoreCup);
+}
+
+/* ---------- Mappa: localizzazione del/dei CUP (comune, non indirizzo esatto) ---------- */
+/* Riquadro "blueprint" indicativo, non una mappa in scala: niente confini reali
+   (nessun asset geografico da verificare a licenza), solo una proiezione lineare
+   semplice lon/lat sul bounding box dell'Italia, per avere una posizione relativa
+   onesta (nord in alto, sud in basso) senza promettere precisione che non c'è. */
+const ITALIA_BBOX = { lonMin: 6.6, lonMax: 18.5, latMin: 35.5, latMax: 47.1 };
+function proiettaCoordinate(lon, lat){
+  const x = (lon - ITALIA_BBOX.lonMin) / (ITALIA_BBOX.lonMax - ITALIA_BBOX.lonMin) * 100;
+  const y = (ITALIA_BBOX.latMax - lat) / (ITALIA_BBOX.latMax - ITALIA_BBOX.latMin) * 100;
+  const clampa = (v) => Math.min(99, Math.max(1, v));
+  return { left: clampa(x).toFixed(1) + "%", top: clampa(y).toFixed(1) + "%" };
+}
+const ITALIA_SVG_PATHS = `<path class="mappa-italia-regione" data-regione="abruzzo" d="m 374.3,304 1.4,6.3 2.2,5.5 6.3,11.2 7,7.7 8.2,6.2 0.9,2.3 3.7,3.5 0.3,1.4 5.6,3.7 5.2,1.8 0.2,4.8 3.4,2.4 0,0 -1.2,1.9 0.9,0.8 -2.8,2 -2.3,2.8 -0.8,3.1 -2.4,1.7 -1.7,3.7 -4.8,5.1 -2,-0.4 0.8,-0.6 -1.1,-4.3 -1.1,-1.1 -2.4,-1.6 -1.1,1.3 -0.6,-0.2 -1,-2.2 -1.2,0.1 -0.9,-1.3 -2.9,2.4 -1.4,2.2 -2.2,0.1 -0.4,0.9 1.2,3.5 1.5,0.9 -0.4,1 -0.8,-0.1 -0.2,-1 -0.7,1.2 -2,0.1 -0.6,2.6 -0.8,-2.1 -1.2,0.1 -0.9,2.4 -1.3,0.1 -0.3,1.5 -1.9,-1 -2.1,0.5 0,0 -2.5,-3.3 -2,0.2 -2.4,-1.4 -1,0.7 -1.3,-0.4 -1.8,-3.3 -1.3,0.7 -1.1,-1.2 -1.8,-0.5 -1.1,2.1 -4,1.4 -1.5,-0.9 -0.7,-1.8 -1.8,-0.4 -1.5,-1.4 -1.7,-0.7 -1.4,1.4 -1,-3.6 1.3,-2.3 -1,-1.4 -1,0.2 -2,-2.3 -0.9,0.4 -7.7,-4.5 -2,-0.7 0,1.2 -2.4,-0.6 -1.4,-2.2 0.1,-4.9 0.8,0.4 2.1,-1.8 0.1,-2.4 1.7,-0.1 6.6,3.5 1.2,-0.8 1.7,0.6 1.1,-2.2 1.5,-0.3 -0.5,-0.7 1.8,-0.3 -1.9,-1.2 -0.3,-1.6 -2.4,-0.8 -2.6,-2.5 -0.7,-3.3 -3.7,-2.5 2.1,-2.3 -4,-3.7 3.2,-2.4 -0.1,-2.4 -1,-1.9 1,-0.6 0.8,-2.8 2.8,1 0.6,-0.7 1.4,0 0.6,1 1.5,-0.8 2.3,0.3 1.4,-1.2 0.8,-3.4 -2,-0.6 -1.1,-1.4 0.5,-1.7 0,0 0,0 0,0 0,0 0,0 1.7,0.5 1.9,-1.3 0.6,0.5 0.6,-2.4 2.4,-0.4 0.3,-2.5 1.3,-1.5 0.2,-1.4 2.1,1.1 2.4,-1.1 0.7,0.9 1.4,-0.2 2,-0.9 0.5,-2.2 0.7,-0.4 2.8,-0.2 2.1,-1.4 5,-1.1 0,0 z"/>
+      <path class="mappa-italia-regione" data-regione="aosta-valley" d="m 49.1,82.5 0.6,1.2 3.8,-0.5 0.9,1.5 1.3,0.5 0.6,1.9 1.6,-1.1 2.5,1.6 1.2,-0.7 2.1,0.7 0,0 0.7,4.1 -0.7,5 1.7,3.1 1.6,0.6 0.4,1.2 -1.7,2.8 1.8,3.7 -1.2,0.2 -0.7,3 -1,-0.7 -2.6,0.2 -4.9,3.5 -0.7,-0.6 -2.3,0.4 -2,-1.3 -1.4,0.7 -0.1,-0.9 -2,-1.2 -2.1,1.1 -1.9,-0.5 -1.2,0.4 -0.9,1.6 -3.5,2.8 -1,-0.7 -1.9,0.9 -2.8,0.1 -2.4,3 -3.1,-1.1 -0.9,0.7 -0.4,-2.9 -1.8,3.6 0,0 -2.7,-0.4 0.3,-1.6 -2.8,-0.8 -0.2,-5.1 -0.9,-1 1.2,-3.8 -1.7,-1.1 -2.6,0.2 -0.5,-1.4 -2.5,-0.9 -2.5,-2.9 0.4,-1.2 -0.8,-3 1,-4.1 1.2,-0.3 1,0.6 0.7,-1.2 1.8,0.6 1.5,-0.5 0.5,-1 2.3,-0.8 0.3,-2.1 2.1,-1.7 3.2,4.8 2.6,-1.6 1.9,1.5 1.2,-2.1 2.1,-0.1 1.8,-2.4 4.7,1.8 4.5,-2.8 0,-1 1.4,-1.1 2.2,0.4 0.3,-2.1 z"/>
+      <path class="mappa-italia-regione" data-regione="apulia" d="m 481.7,369.2 3.9,0.8 4.9,3.7 -0.7,1.5 1.3,2.4 -0.1,1.6 -0.4,2 -1.4,1.4 -4.7,3.2 -0.3,1.1 -8.4,5.2 0.1,5.7 2.5,4.7 3.5,2.5 9.4,4.3 3,2.3 8.1,3 8.4,5.1 9.9,3.2 1.7,1.4 1.8,0.1 0.5,0.8 0.9,-0.4 0.2,0.7 4.2,1.8 6.8,2.2 9.6,6.3 3.6,4.4 2,0.9 4.6,4.3 11.8,4.7 6.2,4.3 5.6,0.7 1.1,1.9 -0.5,0.8 3.6,0.1 -0.3,1.1 1.6,1.9 -0.5,2 2.2,2.8 2.4,2.2 5.9,3.3 9.4,10.1 2,4.5 -0.2,1.8 1.6,3.6 1.4,0.9 -0.5,0.5 0.6,1.6 -1.7,1.6 -0.5,2.4 -2,1.4 -1.4,3.2 -0.9,4.6 0,6 -1.1,1.6 -1.2,0.3 -3.8,-3 -5.1,-1.1 -6.4,-5.2 -2.7,-4.7 1.2,-0.5 -0.2,-1.9 -2.1,-1.1 1.5,-1.1 0.4,-2.5 -4.6,-5.7 0.3,-1.9 -1,-2.2 -2.5,-2.1 -9.1,-1.3 -8.8,0.7 -3.1,-2.3 -2.7,-0.3 -8.7,-5 -1.1,0 0.3,-0.9 1.9,-0.8 0.2,-1.5 -1.4,-1.6 -2.3,0.1 -0.6,-1.6 -2.9,-1.1 -3.8,0.6 -3.5,1.9 -3.6,3.2 -2.1,3.5 0,0 -0.8,-1.9 -1.8,-1.5 -0.4,-1.6 -1.8,-1.1 -1.7,0.4 -0.9,-0.9 1,-2.1 -1.2,-0.9 0.4,-0.8 -1,-1 0.4,-2.9 0.6,-0.5 -0.9,-2.1 0.9,-3.6 -1.2,-1.4 1,-0.5 -2.9,-2.2 -0.5,0.8 -1.2,-0.7 -0.2,-1 -1,0.6 -1.7,-0.7 -0.1,1.7 -0.8,-1.3 -1,0.3 0.1,1.9 -2,-2.5 -3.5,4 -1.5,-0.4 -0.8,-1.7 -6.6,-6 -2.9,-6.5 -2,-0.7 -2.1,2 -1.6,-1.5 -5.6,-2.4 -0.6,-1.1 1.5,0.3 1.8,-2 -0.3,-1.6 0.6,-1 -1.8,-1.5 -0.6,0.4 -0.6,-2.4 -1.3,-0.3 -0.2,-1 -1.7,-0.3 -2.3,-1.6 -1.4,0.8 -0.8,-0.3 0.2,0.8 -1.7,0.4 0.1,0.9 -1.7,0.9 -1.5,-1.1 -2.5,0.9 -4.7,-0.8 -1.9,0.4 -1.4,1.2 0.3,1.2 0,0 -3.6,-1.8 -1.6,0.1 -2.1,-1.8 -1.7,1.3 -2.8,-1.2 -1.1,0.9 -2,-1.4 -0.7,-1.9 -1.6,-0.8 0.8,-2 2,-1.2 -0.8,-2.4 1.6,-1 -1.3,-1.4 -1.6,0.3 -1,-1.5 -3.4,0.1 -0.2,-2.2 -3,-1.1 -0.6,-2.6 0.8,-1.2 1.1,-0.2 -0.5,-1.2 0.8,-0.8 -0.2,-0.8 -2.9,-0.8 -1.8,-2.8 0,0 -2,-2.3 -1.6,-0.7 0.7,-5.6 -0.9,-0.8 1.2,-1.5 3.2,1.5 1.3,-2.4 2.1,-0.9 0,-0.8 0.8,0.8 0.7,-1.5 2.1,-1 -1.9,-0.8 -1,-1.5 0.7,-0.5 -1,-1.2 1,-1.6 -0.8,-2.9 2.1,-3.1 -0.2,-3.3 0,0 10.4,0.6 1.2,1 3.2,0.1 9.9,-1.9 3.4,0.9 4.1,-0.2 12.7,-2.3 z"/>
+      <path class="mappa-italia-regione" data-regione="basilicata" d="m 457.4,430.1 -0.3,-1.2 1.3,-1.2 1.9,-0.4 4.7,0.8 2.5,-0.9 1.4,1.1 1.7,-0.9 -0.2,-0.9 1.7,-0.4 -0.2,-0.8 0.8,0.3 1.4,-0.8 2.3,1.6 1.7,0.3 0.2,1 1.3,0.3 0.6,2.4 0.6,-0.4 1.8,1.5 -0.6,1 0.3,1.6 -1.8,2 -1.5,-0.3 0.6,1.1 5.6,2.4 1.6,1.5 2.1,-2 2,0.7 2.9,6.5 6.6,6 0.8,1.7 1.5,0.4 3.5,-4 2,2.5 -0.1,-1.9 1,-0.3 0.8,1.3 0.1,-1.7 1.7,0.7 1,-0.6 0.2,1 1.2,0.7 0.5,-0.7 2.9,2.2 -1,0.5 1.2,1.4 -0.9,3.6 0.9,2 -0.6,0.5 -0.4,2.9 1,1 -0.4,0.8 1.2,0.9 -1,2.1 0.9,0.9 1.7,-0.4 1.8,1.1 0.4,1.6 1.7,1.5 0.8,1.9 0,0 -3.9,5.6 -4.8,10.4 -2.3,1.7 0,0 -2.7,-0.9 -3.1,1 -3.1,-1 -1.9,0.4 -0.7,-1.1 -0.6,1.5 0.2,2.8 -1,2.2 0.3,2 -3,5.4 1.1,1.1 -0.4,1.3 -2.1,-2.4 -2,-0.2 -2.9,0.7 0,1.8 -2.8,-1.3 -1,1.1 -4.8,0.3 -1.6,-1.7 0.4,-0.6 -0.8,-1.6 1.2,-2.2 -1.2,-0.3 -1.5,0.8 -0.7,-1 -1.9,-0.3 -1.4,1.2 -0.6,-0.9 -0.9,0.5 -0.9,-0.9 -1.7,0.2 -2.4,2.5 -0.9,2.6 0,0 -1.8,-3.5 -2.1,-1.9 -0.1,-1.5 -1.7,-1 0,0 1.7,-1 -1.3,-1.4 1.2,-0.3 1.6,-2.1 -0.3,-2.9 1.6,-1.6 -0.1,-1 3.5,-1.5 -0.5,-1.2 0.9,-0.8 0,-1.4 -0.6,-1.1 -2.9,-0.8 -0.1,-1.3 -1.6,-1.5 -0.1,-2.6 -2.1,-0.8 -1.6,-2.1 -2.1,-1 -0.5,-1.7 -2.2,-1.7 0.7,-1.1 -1.4,-3.2 0.7,-0.8 -4.3,-2.6 0.7,-2 1.6,-1 0.1,-0.8 -5.9,-3.9 0.2,-4.8 -0.8,-0.1 0.2,-1.2 -2.1,-1.3 2.1,-0.1 0.1,-2.1 -1,-0.5 0.4,-0.7 4.8,1.1 0.6,-0.3 -0.2,-1.2 3,-1.3 2.3,-5.9 z"/>
+      <path class="mappa-italia-regione" data-regione="calabria" d="m 468.3,506 0.9,-2.6 2.4,-2.5 1.7,-0.2 0.9,0.9 0.9,-0.5 0.6,0.9 1.4,-1.2 1.9,0.3 0.7,1 1.5,-0.8 1.2,0.3 -1.2,2.2 0.8,1.6 -0.4,0.6 1.6,1.7 4.8,-0.3 1,-1.1 2.8,1.3 0,-1.8 2.9,-0.7 2,0.2 2.1,2.4 0.4,-1.3 -1.1,-1.1 3,-5.4 -0.3,-2 1,-2.2 -0.2,-2.8 0.6,-1.5 0.7,1.1 1.9,-0.4 3.1,1 3.1,-1 2.7,0.9 0,0 -1.9,2.4 -0.3,2.6 1.4,5.8 -4.6,5.8 -2.5,4.6 0,2.9 2,2.3 -0.6,3.5 5.1,3 8,0.1 4.7,5.3 4.7,2.9 3.5,0.9 0.8,2.1 2.1,2.1 3.9,1.4 -2.4,5.9 -0.2,3.7 2.2,3.2 -2,6.5 1.4,1.9 -0.3,0.9 0.7,1.1 3.1,1.4 -2.2,2 0.2,2.8 -3.8,4 -0.3,-1.1 -1.4,-0.5 -2.1,0.8 -2.1,-2.2 -4.7,0.7 -5.7,2.1 -8.8,5.4 -3.6,6.5 1.1,2 1.3,13.7 -0.5,2.8 -5.7,5.9 -7.2,3.1 -8,10.1 -1,6.8 -2.5,4.8 -1.7,2.1 -3.3,0.5 -4,-0.9 -8.2,0.8 -4.2,-2.4 -2.2,-4.1 1.1,-1.5 -1.3,-3.4 1.3,-2.9 -1.1,-3.4 0.1,-2.7 4.1,-1.7 1.9,-0.1 2.6,-1.5 1.2,-2.2 0.5,-3.2 1.1,-1 0.8,-2.7 1.5,-1.3 0.7,-1.9 0.8,-4.9 -5.3,-4.8 0.5,-1.8 1.8,-1.7 4.2,-1.4 1.7,-1.8 2.5,-0.3 3.4,1 1.7,-0.5 2.4,-1.9 2,-6.5 -0.3,-5.1 -3.1,-1.5 -3,-5.6 -1.6,-7.3 -0.8,-10.5 -2.8,-9.1 -3.6,-5.7 -2.6,-1.9 -2.1,-7.3 -0.9,-0.8 -1.4,-8.8 -1,-1.7 1.1,-1.9 -1.9,-4.1 z"/>
+      <path class="mappa-italia-regione" data-regione="campania" d="m 389.9,463.6 2,0.2 -0.7,0.9 -2.9,0.4 0.1,-1.6 1.5,0.1 z m -18.3,-13.5 4.4,1.2 0.5,0.8 -0.7,2.1 -2.8,0 -0.3,0.6 -2,-1 0,-1.9 0.9,-1.8 z m 5.6,-47.7 1.5,0.8 -0.3,1.5 2.1,2.5 2.1,-0.5 1.3,0.9 -0.3,-2.4 -1.4,-1.7 2.2,-4 2.3,1.9 0.4,-1.4 3.5,0.1 0.2,0.8 1.8,0 0.3,1 2,1.1 8,2.3 0.4,1.6 1.2,0.9 3.3,-0.5 1.2,1.8 2.2,-1.9 1.1,-0.1 0,-0.9 2,-0.2 0.9,0.7 1.9,-0.6 1.7,-2.9 4,1.7 1.6,-1.6 2.6,-0.2 3,-2.1 0,0 1.8,2.8 2.9,0.8 0.2,0.8 -0.8,0.8 0.5,1.2 -1.1,0.2 -0.8,1.2 0.6,2.6 3,1.1 0.2,2.2 3.4,-0.1 1,1.5 1.6,-0.3 1.3,1.4 -1.6,1 0.8,2.4 -2,1.2 -0.8,2 1.6,0.8 0.7,1.9 2,1.4 1.1,-0.9 2.8,1.2 1.7,-1.3 2.1,1.8 1.6,-0.1 3.6,1.8 0,0 1.4,4 -2.3,5.9 -3,1.3 0.2,1.2 -0.6,0.3 -4.8,-1.1 -0.4,0.7 1,0.5 -0.1,2.1 -2.1,0.1 2.1,1.3 -0.2,1.2 0.8,0.1 -0.2,4.8 5.9,3.9 -0.1,0.8 -1.7,1 -0.7,2 4.3,2.6 -0.7,0.8 1.4,3.2 -0.7,1.1 2.2,1.7 0.5,1.7 2.1,1 1.6,2.1 2.1,0.8 0.1,2.6 1.6,1.5 0.1,1.3 2.9,0.8 0.6,1.1 0,1.4 -0.9,0.8 0.5,1.2 -3.5,1.5 0.1,1 -1.6,1.6 0.3,2.9 -1.6,2.1 -1.2,0.3 1.3,1.4 -1.7,1 0,0 -0.9,-2 -2.8,-0.4 -3.6,0.9 -4.2,4.9 -3.4,-0.6 -2,-2 -2.2,0.6 -0.2,-0.6 0.9,-0.7 -0.7,-2.2 -3.3,-3.2 -1.5,-0.2 -2.5,-3 -4.7,0.1 -2.6,-3.3 -3.7,-1.1 -0.6,-1.1 2,-1.5 0.1,-4 2.6,-1.5 0,-2.9 -6,-12.6 -5.3,-5.6 -2.7,0.4 -1.4,2.1 -3.3,-1 -2.7,2.4 -2.4,0.4 -2.4,-1.3 -8.1,3.9 0.8,-4.1 3.2,-0.6 0.4,-1.5 3.6,-2.5 -1.1,-3.2 -3.1,-1 -3.5,-3.9 -2.8,-1.8 -2.6,1.1 -1.8,2.4 -1.5,-0.2 0.8,-0.4 -0.7,-1 -3.4,-1 -1.1,0.8 0.8,2.7 -2.2,-0.8 0,-4.5 -1.1,-3.9 -2.6,-4.2 -0.1,-0.1 -2.4,-2.6 -1.4,-4.8 -3.6,-5.8 -3.2,-3.2 0,0 0.6,-1.3 3,-0.6 0.5,-0.8 -0.7,-0.2 0.1,-1 3.1,-1.1 -1,-4.5 0.8,-1.5 -1.3,-2.2 2.1,-0.4 3,-2.8 0.7,0 z"/>
+      <path class="mappa-italia-regione" data-regione="emilia-romagna" d="m 314.3,228.2 -1.2,3.1 0.2,4.1 -2.5,1 -0.5,2.1 -2.9,-0.4 0.2,-1 -0.8,-0.3 -0.7,-2.5 -2.7,1.1 0,-2.1 -2.3,-1.3 0,0 1.1,-1.6 -0.3,-3.8 -3.7,2.5 -1.7,0 0.3,3.6 0,0 0,0 0,0 1.2,2.2 -1.6,0 -0.3,-0.8 -2,0.8 -1,3.5 -2.6,2.1 -0.2,2.2 0,0 0,0 0,0 -1.6,0.9 -2,-0.4 -0.8,2 -1.6,-2.3 -1.4,0.8 -1.4,-0.2 0,0 -1.7,0.9 -1.1,-1.3 0,0 -0.9,0.2 -1.5,-0.9 -1.1,0.4 0,0 -1.6,-1.1 -0.2,-1 0,0 -1.4,-0.2 -0.5,-1.3 -4.7,-0.2 -2,-2.4 -3.6,-2 0.3,-3.1 -1.8,-1.2 0.3,-1.6 -2.2,-2.1 0.2,-1.1 0.7,0.1 -0.2,-1.1 1.7,-0.6 0.4,-2 2,-2.2 0.3,-2.7 -5.5,1.1 -2.6,-0.4 1.4,-2.1 -0.2,-1 -2.6,-0.5 -1,1 -1.2,-0.3 -1.7,-2 -1.4,-0.4 -0.3,-2.1 -1.3,-1.2 -2.5,2.4 -2.5,0.3 -0.2,1.1 -2.3,2.1 -4,0.1 -0.1,0.9 2.9,1.7 0.2,1.1 -2.5,0.2 -3.1,-0.9 -3.3,1.4 -2.8,-0.3 -1.6,-1.1 0.6,-1 -0.4,-0.9 -4.9,5.5 -0.7,-0.3 0.3,-0.9 -0.7,-0.9 -2.3,-0.5 -5,-4 -5.6,-0.1 -1,1.2 0.1,1.4 -1.7,0.4 -3.4,-3 -0.2,-1.6 -1.7,-1.6 0.1,-1.4 -1.2,-0.7 -1.7,0.3 -3,-3 -1.6,0 -2.2,-1.2 -2.4,1.2 -5.6,-6 -2.4,0.5 -4.3,-2.9 -1.1,-1.3 0.5,-2.6 -1.1,-0.2 -0.5,-1.2 -2.4,-0.9 -5.3,0.6 -3.4,5.4 -3.6,2.1 0,0 -1.4,-3.3 -2.7,-2 -1.1,0.7 -1.4,-0.9 -0.3,1 -2.8,0.3 -0.9,1.1 -0.3,-1.2 -1.6,0.4 1.5,-4.5 1.3,-0.2 0.5,-3.4 -0.9,-2.1 -3.2,-1.1 -0.8,-1.7 -2.4,1.8 -3.1,-2.5 -0.4,1.1 -2.1,-0.3 0.3,-0.8 -0.6,-0.6 -2.3,0.4 0,0 0,-5.1 0.5,0.2 0,0 1.8,-0.1 -0.3,-2 1.3,2.5 3.2,-0.8 -0.7,-1.4 0.9,-1 -0.1,-1.2 -1.7,-0.9 -0.3,-1.1 3.9,-3.9 -1.1,-3.2 -1,-0.8 -0.7,0.4 -1.8,-1.6 1.2,-1.6 -0.6,-1 1.7,-0.4 1.4,-4 1.6,-1.8 -0.1,-2.2 2,-1.8 -0.1,-0.7 1.2,0.2 0.3,-0.8 2.8,-0.7 1.6,1.9 1.1,-1 -0.6,-2.7 0.7,-0.1 1.6,2.1 1.3,-0.5 0.7,-1.9 0.9,1.2 -0.1,2.5 4.2,1.8 1.6,-1.4 0.5,-1 -0.8,-1.1 0.9,-0.3 0.8,1.5 1.9,0.9 0.4,1.9 0.9,-3.2 1,0 1,1.5 0.9,-0.4 0.2,-1.2 -1.1,-1.6 1.8,-1.5 0.7,0.6 -0.4,2.2 2.9,-2.2 0.9,0.1 1.9,2.5 -0.4,1.5 1.5,1.2 0.1,1.2 1.5,-0.3 0.8,1.7 3.3,-1.6 0.5,0.9 2.2,-0.1 3,2.4 1.6,0 2.8,2.3 2.5,-1.3 1.5,2.9 4.6,2.2 3.9,-0.2 1.4,-0.8 2.9,-4.1 0.5,1.6 1.8,-2.1 1,3.1 4.4,0.7 0.8,0.8 0.9,-0.2 0.1,0.8 1.3,-0.2 -0.2,0.6 1.5,-0.9 1.4,0.2 0.2,-1.1 2.3,-1.2 3.1,0.3 0.9,-0.8 2.6,0.6 1.2,1.6 0.6,-0.7 3.9,-0.3 0.4,-0.7 1.5,1.1 1.7,-1.6 6.2,0.9 0,0 0.2,1.5 5.7,-0.4 2.1,1.4 0.4,1.6 0.7,0.2 1.2,-0.1 2,-1.9 3.2,-0.9 0.7,-2.2 2.9,-1.4 6.3,0.1 2.2,-0.8 6.7,1.1 2.3,3.1 1.5,-1 0.8,1.1 2.1,0.2 1.5,-1.3 1.1,0 0.8,1.1 -0.6,1.2 0.3,2.9 0.6,0.9 2,0.5 0.6,2.2 0,0 -0.7,0.2 -1.2,-1.8 -1.2,-0.4 -1.7,2.3 1.3,-0.5 -1.7,4.4 -0.6,5 0.5,3.3 2,3.8 -0.1,8.8 1.8,4.8 0.2,3.4 2,7.2 1.8,3.5 6.7,7.8 2.5,1.7 6,6.4 2.8,1 z m -29.4,11.3 -0.3,1.1 1.4,1.6 2.2,-1.1 -0.3,-1.1 0,0 -0.2,-0.5 -2.8,0 z"/>
+      <path class="mappa-italia-regione" data-regione="friuli-venezia-giulia" d="m 316.6,34.3 1.9,0.6 0,1.4 0.7,0.4 4.1,-0.3 6.2,1.2 1.9,-0.5 4.2,1 3.7,2.8 1.7,-0.7 2.5,0.7 1.2,-1.3 1.3,0.1 0.1,-0.9 1.8,0.5 -0.1,0.8 1,0.3 3.9,-0.7 0.8,1.4 2.2,-0.3 0.6,1 2.4,-0.3 5,1.6 -1.5,6.1 -1.9,-0.7 -2.9,0.7 -1.4,2.9 -4.9,2.8 -1.6,0.1 0,2.7 -3.4,2.1 2.5,4.6 -0.6,1.7 1.8,-0.2 -0.1,-0.9 1.8,0.1 1,0.7 1.4,-0.2 1.6,1.1 0.6,1.5 3.2,-0.5 1.4,0.8 -1,3.2 -3.6,3.5 -3.8,2.4 0.3,2.3 -1.6,1.6 3,2.9 1.6,-0.2 1.3,-1.5 2.6,0.3 -0.3,3.5 -3.1,6.1 1,3.3 1.3,0.9 2.4,-0.4 4,3.4 2.5,0.7 3.6,6.3 2.8,2 -4.1,3.7 -2.2,0.1 -2.5,-1.3 -1.5,0.4 -0.1,-0.9 0.8,-0.4 2.7,0.8 1.2,-1 -1.4,0.1 -0.5,-1.6 -1,0.2 -0.6,-0.7 1.2,-0.9 -0.7,-2.1 -6.2,-6.6 -2.5,-0.7 -1.1,0.4 -0.6,-0.8 -1.4,1.5 -0.2,1.7 1.8,1.4 -3.4,1.6 -0.8,-0.3 -2.1,2.1 -2.4,0.2 -5.1,-2.8 -1.8,-0.3 -0.3,0 -0.1,-0.1 -4.2,1.1 -2.9,4.4 0,0 -1.1,-0.6 0.1,-0.6 -1,0.1 0.2,-1.3 -1,-0.8 0.4,-0.8 -0.8,-0.2 -0.6,-2.7 -1,0.7 0.3,-1.2 -0.7,-1.3 0.5,-0.3 -2,-1.9 1.1,-0.6 -0.8,-0.3 0.2,-0.8 -0.4,-0.4 0,-0.3 -0.6,-1.6 -0.6,0.2 0.5,1.4 -1.6,0.5 -0.5,-1.1 -1.5,0.9 -1.2,-1.1 0.4,-1.1 -0.6,-0.1 -2.2,1.1 -0.6,1 -0.6,-0.7 0.4,-1 -1.1,-0.8 -2,2.1 -0.7,-0.7 -3.9,3.6 -0.1,-1.6 -1.1,-0.5 -0.1,-0.9 -1.2,-0.7 -0.7,1.6 -2,-1.1 0.2,-1.2 -1.4,-1.3 -1.3,-4.5 -1.5,0 -1,-1.5 -1.4,0 0,-3.5 -0.7,-2.6 -0.9,-0.8 1.8,-2.8 2.9,-2 0.5,-3.6 -2.4,-1.9 -0.3,-2.1 -1.8,0.1 -0.3,-1.6 -2.1,0 -2.1,-2.9 1.8,-1.9 0,-2 1,-0.8 1.9,0.3 0.3,-2 1.8,-0.9 -0.2,-0.6 0.6,0.3 -0.3,-1.4 2,-1.8 0.3,-1.8 1.5,-2 0.4,0.4 1.6,-1.2 1.9,0.8 1,-0.8 1.8,0.8 -0.4,-1.7 -1.2,-0.8 0.1,-0.9 3.5,-2.2 2.5,-0.1 -0.9,-1.2 0.7,-2.3 -1,-1.7 0.2,-1.8 0,0 1.6,-0.9 1.8,0.7 z"/>
+      <path class="mappa-italia-regione" data-regione="lazio" d="m 325.4,439.6 -0.2,1.3 0.6,0.2 -1,1.1 -0.2,-2.8 2.2,-1 -1.4,1.2 z m 51.6,-39.3 1,0.8 -0.8,1.3 -0.8,0 -3,2.8 -2.1,0.4 1.3,2.2 -0.8,1.5 1,4.5 -3.1,1.1 -0.1,1 0.7,0.2 -0.5,0.8 -3,0.6 -0.6,1.3 -2.8,-2 -1.2,0.6 -2.8,-1.1 -3,1.7 0.1,1.5 0.9,0.6 -2,0.1 -8.9,-5.2 -4.3,-1 -1.6,1 -2.3,-0.1 -2.9,0.9 -3.3,3.1 -2.4,-0.2 -2.9,-6.7 -3.7,-3.9 -3.6,-2 -3.4,-0.3 -0.8,0.6 -4.8,-3.2 -1.7,0.3 -0.1,0.7 -0.9,-0.4 -3.3,-5.9 -7.1,-8.4 -3.7,-3.1 -6.2,-2.8 -0.9,-5.9 -3.1,-5.8 -4.8,-2.8 -1.3,-1.9 -2.6,-1 -0.6,-1.2 -2.3,-1.5 -4.3,0.6 -1.7,-3.9 -3,-4 -0.2,-1.9 -2.1,-4.3 -2.2,-3.2 -5.4,-4.4 -5.1,-2.5 1.9,-4.2 6.8,-0.1 -0.1,-3.4 -2.8,-1.9 1.4,-1.9 -0.5,-1.8 0.6,-0.3 1.1,1.1 0.7,-0.9 0.8,0.2 1.7,-0.9 0.2,-1.1 1.5,-1.1 1.3,0.2 0.9,-2.1 1.4,0.2 1.4,-0.9 -0.1,-1.1 -1.1,-0.5 -0.4,-2.6 1.2,0 1,-2.4 -3.8,-3 1.2,-2.4 1.2,0.5 0.7,1.3 0.5,-2 1.6,-1.1 2.5,0.1 1.6,3.9 2.8,1.8 -1,2 -1.9,1 1.3,2.1 4.1,2.6 3.7,-1.3 1,1.1 0.1,-0.8 0.7,0.2 1.4,-1.2 1.6,0.7 1.7,2.1 0.6,4.5 1.7,0.8 -0.2,2 1,0.8 -0.8,0.7 1.5,0.8 -0.7,0.5 1.9,-0.2 1.2,1.3 2,-1.6 1.5,0.2 -0.2,1.9 0.7,0.7 -0.7,0.2 0,2.1 2.3,0.8 -1,1.4 3.6,-0.5 -0.1,1.7 0.9,1 4.3,-3.4 0.2,-3.9 1.2,-0.1 0.9,1.9 1.2,-0.1 3,-2 -1.4,-2 3.1,-0.9 0.2,-1.3 2,0.1 1.9,-1.6 2.1,-0.7 -0.6,-2.5 0.6,-1.2 2,1 0.8,-1 3.2,0 0.7,-1.5 2.1,1.1 2.8,-1.7 0.1,-0.8 1.6,0.6 1.3,-1.3 0.8,-4.5 3.3,0.8 0.5,-1.2 1.1,-0.1 3.7,3.2 -0.5,1.7 1.1,1.4 2,0.6 -0.8,3.4 -1.4,1.2 -2.3,-0.3 -1.5,0.8 -0.6,-1 -1.4,0 -0.6,0.7 -2.8,-1 -0.8,2.8 -1,0.6 1,1.9 0.1,2.4 -3.2,2.4 4,3.7 -2.1,2.3 3.7,2.5 0.7,3.3 2.6,2.5 2.4,0.8 0.3,1.6 1.9,1.2 -1.8,0.3 0.5,0.7 -1.5,0.3 -1.1,2.2 -1.7,-0.6 -1.2,0.8 -6.6,-3.5 -1.7,0.1 -0.1,2.4 -2.1,1.8 -0.8,-0.4 -0.1,4.9 1.4,2.2 2.4,0.6 0,-1.2 2,0.7 7.7,4.5 0.9,-0.4 2,2.3 1,-0.2 1,1.4 -1.3,2.3 1,3.6 1.4,-1.4 1.7,0.7 1.5,1.4 1.8,0.4 0.7,1.8 1.5,0.9 4,-1.4 1.1,-2.1 1.8,0.5 1.1,1.2 1.3,-0.7 1.8,3.3 1.3,0.4 1,-0.7 2.4,1.4 2,-0.2 2.5,3.3 2,1.7 1.4,3.6 0.1,1.4 -0.7,0.6 1.4,1.5 -0.2,0.9 -0.8,0.2 1.2,1.1 -2.9,2 z m -77.7,-27.9 0,-0.1 0,-0.2 -0.1,-0.1 -0.1,0 -0.2,0 -0.2,0.3 0,0.1 0.1,0.1 0.1,0 0.3,0.1 0.2,-0.1 0,-0.1 z"/>
+      <path class="mappa-italia-regione" data-regione="liguria" d="m 165.8,222.6 -0.4,1 -0.6,-1 1,0 z m -109.8,-1.2 0.8,0.3 1.6,-1.7 -1.3,0 -0.9,-1.4 0.5,-1.5 1.9,-1.1 9,2.9 1.6,-0.9 2,0.7 0.4,-0.7 -0.6,-0.9 -1.3,-0.6 1.8,-1.5 1.5,1 1.4,-0.5 1.2,-1.5 -0.1,-1.9 -1.5,-1.3 0.7,-1.7 -0.9,-1.1 1.2,-1.2 -1.3,-1.3 0,-1 0.4,-0.5 1.5,0.7 0.3,-2.2 1.3,0.2 1,-1.6 -0.2,-2 3.2,-1.8 0.8,-1.9 -1.4,-3.3 1.4,-0.5 0,-1.9 1.6,-1.2 1,1.5 1.9,0.2 3.1,2.6 1.3,-0.7 0.6,-2.2 0.8,-0.4 1.5,1.1 1.1,-1.7 0.3,0.9 3.2,-0.1 1,0.8 2.7,-3 -0.8,-0.9 1.2,-1.9 3.6,0.2 1.6,0.2 1.8,2.9 -0.3,0.9 0.9,0 0.4,2.2 1.3,-0.5 -0.4,-1.5 1.7,-1.5 0,-1.5 2.3,-0.3 0.9,1.2 1.4,-0.8 -0.3,-3.7 -1.4,-1.6 1.6,-1.3 0.6,-1.7 1.6,-0.2 0.7,1 2.3,-0.2 1.6,3.4 1.4,-0.3 1.5,0.8 -0.1,1.5 1.6,1.2 3.5,-1.5 -0.1,-1.5 0,0 2.3,-0.4 0.6,0.6 -0.3,0.8 2.1,0.3 0.4,-1.1 3.1,2.5 2.4,-1.8 0.8,1.7 3.2,1.1 0.9,2.1 -0.5,3.4 -1.3,0.2 -1.5,4.5 1.6,-0.4 0.3,1.2 0.9,-1.1 2.8,-0.3 0.3,-1 1.4,0.9 1.1,-0.7 2.7,2 1.4,3.3 0,0 1.3,-0.2 1,2.6 4,3.1 2.6,1.1 0.1,2.6 0.8,0.7 -0.4,2.7 2.1,-1.8 1.5,1 -0.8,0.1 -1.2,2 3.9,-0.1 0.2,2.4 0.9,1.4 -0.5,1.2 1.8,-1.5 2.4,1.5 -0.3,1.4 -2.2,2.5 0,0 -1.6,-0.3 -1.2,0.9 -3,-2.2 0.1,-0.9 -1.4,0 -2,-2 -1.3,0.8 1.3,1.6 -0.2,0.6 0.8,-0.1 -1.1,1.4 -4.8,-3.1 -1.9,-2.5 -2.4,-1.3 -1.1,0.8 -1.4,-2.6 -2,-0.9 -0.9,-1.7 -2.1,-0.8 -0.9,-1.4 -2.4,-0.1 -1.4,-1.4 -0.7,0.5 -1.6,-2.8 -7,-4 -1.1,1 0.1,2.4 -3.6,-1.7 0.5,-1.8 -0.7,-1 -10.7,-2.7 -0.7,-1.1 -0.6,0.4 0.4,0.7 -4.5,-1.2 1.2,-0.2 -0.9,-0.4 -2.4,-0.1 0.3,0.5 -2.1,-0.5 -2.1,0.8 -1.5,1.5 -1.8,0.3 -1.5,1.5 -5.9,3 -0.8,1 0.7,-0.1 -3,2.8 0.8,1 -1.9,2.5 0.4,2 -8,4 -2,3.5 -0.3,3.3 -3.1,3.5 -0.2,1.4 0.7,1.4 -4.3,2.9 -0.9,1.7 -2.3,0.5 -4.2,2.8 -4.4,0.9 -1.4,1.2 -1.5,-0.5 -3.3,2 -1.8,-0.3 -1.5,1.6 -4.7,-1.1 -1.2,1 -1,-0.2 -2.1,-5.2 0.1,-1.5 0.8,-0.9 2.5,-0.8 0.4,-3.2 4.4,-2.3 0.8,-1.8 -0.2,-2.1 2.2,-0.9 0.3,-1.7 z"/>
+      <path class="mappa-italia-regione" data-regione="lombardy" d="m 186.1,35.7 0.5,0.6 -0.9,1.4 0.3,1.1 2.1,0.4 0.5,1.6 2.2,0.6 0.7,-1 2.2,0.9 1.1,-0.5 1.9,1.5 0,0 1.1,2.7 3.8,0.3 2.6,1.8 1,1.4 -0.2,2.2 0.8,1.4 -1.5,1.6 -2,0.1 -2.6,2.5 2.6,1.3 0.6,2 -0.9,1.3 0.8,0.5 0.5,2.1 -2.3,4.2 1.1,1.6 -0.9,4.4 -3.3,4.1 0.4,1.9 -1.2,0.9 -0.6,1.8 0.1,1 1.7,0.3 -0.2,2 1.3,2 -0.9,2.1 0.5,4.3 2.2,0.9 -0.7,1.4 0.4,0.9 1.3,0.1 2.1,-1.3 2,-0.1 0.5,-2.1 4,-0.8 1.3,1 0.4,-0.9 4,0.8 0,0 -11.1,16.5 1.1,11.8 -0.4,2 0.8,0.2 0.7,-0.8 2.5,1.1 -1,2.6 1,0.8 -1.3,1 1,1.5 -0.7,1.9 1.5,0.4 0.5,1 2.4,-2 2,1.9 1.1,2.4 2.6,0.6 0.1,0.7 1.8,0.5 -0.1,1.3 2.9,1.3 0.8,1.2 -0.4,1.7 1.6,-0.3 0.9,0.6 -1,1.9 2.3,1.9 1.2,0.2 0.2,-1.3 1.4,0.7 0.9,-1.7 3,1.1 -1.3,1 0.4,1 -0.6,1.6 3.1,1.2 1.4,-0.8 0,2.5 8,4.3 0.2,1 0,0 -6.2,-0.9 -1.7,1.6 -1.5,-1.1 -0.4,0.7 -3.9,0.3 -0.6,0.7 -1.2,-1.5 -2.6,-0.6 -0.9,0.8 -3.1,-0.3 -2.3,1.2 -0.2,1.2 -1.4,-0.2 -1.5,0.9 0.2,-0.6 -1.3,0.2 -0.1,-0.8 -0.9,0.2 -0.8,-0.8 -4.4,-0.7 -1,-3.1 -1.8,2.1 -0.5,-1.6 -2.9,4.1 -1.4,0.8 -3.9,0.2 -4.6,-2.2 -1.5,-2.9 -2.5,1.3 -2.8,-2.3 -1.6,0 -3,-2.4 -2.2,0.1 -0.5,-0.9 -3.3,1.6 -0.8,-1.7 -1.5,0.3 -0.1,-1.2 -1.5,-1.2 0.4,-1.5 -1.9,-2.5 -0.9,-0.1 -2.9,2.2 0.4,-2.2 -0.7,-0.6 -1.8,1.5 1.1,1.6 -0.2,1.2 -0.9,0.4 -1,-1.5 -1,0 -0.9,3.2 -0.4,-1.9 -1.9,-0.9 -0.8,-1.5 -0.9,0.3 0.8,1.1 -0.5,1 -1.6,1.4 -4.2,-1.8 0.1,-2.5 -0.9,-1.2 -0.7,1.9 -1.3,0.5 -1.6,-2.1 -0.7,0.1 0.6,2.7 -1.1,1 -1.6,-1.9 -2.8,0.7 -0.3,0.8 -1.2,-0.2 0.1,0.7 -2,1.8 0.1,2.2 -1.6,1.8 -1.4,4 -1.7,0.4 0.6,1 -1.2,1.6 1.8,1.6 0.7,-0.4 1,0.8 1.1,3.2 -3.9,3.9 0.3,1.1 1.7,0.9 0.1,1.2 -0.9,1 0.7,1.4 -3.2,0.9 -1.3,-2.5 0.3,2 -1.8,0.1 0,0 -0.4,-2.9 0.6,-2 -2.3,-1.7 -0.5,-2.9 -2.7,0.8 -0.5,-0.8 -1.5,-0.1 0.1,-0.9 -1.2,-1.2 0.9,-1 -0.7,-2 -1,0.1 -1.7,-1.5 -1.6,-2.5 0.2,-1.7 -0.7,-1.3 -0.5,-0.4 -1.3,0.6 -1.3,-1.8 -0.3,-3.2 -2.9,0.2 -1.6,1.6 -1.6,0.2 -0.2,1 -1.3,-0.2 -0.2,-1 -1.1,0.2 -0.4,-1.2 -0.5,1.8 -3.3,-1.9 -0.3,-3.5 -1.4,-1.3 0.3,-1.3 -1.1,-0.3 -0.6,-1.5 -1.4,-0.4 -0.6,-1 1.8,-2.6 -2.2,1 -0.5,-0.4 1.2,-0.4 -1.2,-1.2 0.9,-0.8 -0.6,-0.4 1.3,-0.2 -1.6,-0.5 0,-0.5 1,0.1 -0.3,-1.8 -2,-1 0.7,-1.5 1.4,-0.5 -0.6,-1.8 1.5,-1.4 1.2,1 2.8,-0.1 0,0.9 1.1,0.7 0.5,2.5 1.5,-0.1 1.1,-0.6 0.6,-2.1 1.9,-1.2 -2.2,-2.3 1.5,0.3 1.2,-0.8 1.6,0.4 2.1,-1.1 -0.9,-2.8 -0.9,0.1 -1.1,-3.9 -3.5,-1.8 -1.3,-4.9 0.4,-1.7 -1.9,-1.6 -0.3,-1.3 1.5,0.3 -0.8,-1.8 0.4,-1 -2,-0.4 0.6,-2.7 -3,-0.9 -2,-3.8 0.1,-1.5 2.1,-2.4 -1.3,-5 8.1,-8.8 -1,-4.5 0.6,-1.6 0,0 1.2,-1.3 0.8,1.4 1.3,0.7 1.2,-0.5 2.4,1.9 0,1.1 -1.1,0.6 -2.5,4.4 2.4,0 1.9,2 1.4,0.3 0,1.7 2.5,4.9 -1.8,2.6 2.3,-0.9 2.1,0.8 -0.3,1 2.3,0.1 0.7,-3.7 2,-2.2 -0.7,-0.1 -0.8,-1.6 -2.1,-0.5 -0.3,-2.3 -1.2,-0.7 1.9,-1.7 -1.1,-3.3 0.5,-1 3,-1.1 0.6,-1.6 -0.8,-2.4 2.4,-1.2 2.1,-2.4 1.1,-0.1 2,-4.7 1.5,-0.1 0.2,-2.4 2.3,-4.4 -0.1,-2 -1.1,-1.2 0.3,-3.2 -1.7,-2.1 1.3,-1.1 0.2,-2.9 4.4,-1 0.6,1.8 1.9,1.3 1.3,-2.4 1.4,-0.7 -0.2,1.5 -0.7,0.3 1,0.6 -0.1,7.7 1.9,0.6 1,3 1.5,1.8 0.5,-0.4 3.9,1.6 2.1,-1.2 1.8,0.8 1.4,-4.3 2.1,1.1 6.6,-3.4 1,1.1 1.4,-1 2.3,2 -0.8,2.1 1,0.7 -0.1,2.2 2.9,1.5 -0.5,2.6 1.2,0.8 1.1,-0.8 1.6,0.3 2.8,-2.4 -1.1,-2.6 -2.6,-3 0.1,-1.5 1.1,-0.7 0.5,-1.8 1.2,-0.2 0.2,-1.5 -0.9,-0.2 -0.4,-1.2 -3.1,0.6 -2.1,-1.7 0.7,-1.5 -0.6,-1.1 0.6,-3 -0.5,-1.5 2.9,-3.1 0.1,-2.2 1.4,0.4 3,-1.6 1.3,0.6 1.2,-1.2 0.5,1.2 z"/>
+      <path class="mappa-italia-regione" data-regione="marche" d="m 359.2,257.9 -2.8,-1.6 -1.2,-2.3 -2.1,-1.7 -0.8,1.5 -2.1,-0.2 -7.6,-4.2 -20.5,-18 -5.5,-2.9 -2.4,-0.2 0,0 -1.2,3.1 0.2,4.1 -2.5,1 -0.5,2.1 -2.9,-0.4 0.2,-1 -0.8,-0.3 -0.7,-2.5 -2.7,1.1 0,-2.1 -2.3,-1.3 0,0 -0.4,1.4 -3.8,-0.4 0,0 0,-0.1 0,0 1.2,2.2 -1.6,0 -0.3,-0.8 -2,0.8 -1,3.5 -2.6,2.1 -0.2,2.2 0,0 0.1,0.1 0,0 2.1,0.9 2.3,3.1 -2.1,0 0.3,2.2 -0.9,-0.1 -0.6,-3.7 -0.4,3.1 -1.2,0.7 -1.5,-0.3 0.2,0.8 -0.9,1.1 -2.3,0.8 1.4,2.2 0,0 0.7,1.2 3.1,0 0.3,0.6 2.1,-1.7 1.9,-0.1 -0.5,0.8 0.5,1.4 -2.9,2.7 1.4,1.4 1.4,-0.7 1.3,1.7 1.4,-2.1 1,0.1 0.8,1.4 0.9,0.1 0.3,-0.9 0.9,0.4 6.4,7.3 2.1,-1.3 2.2,0.8 1.3,-2.7 2.1,0.6 -0.4,2 0.9,0.8 -1.8,1.7 0.1,0.8 2.3,3 0.4,2.9 -0.6,0.7 1.9,1.3 0.7,3.4 1.4,0.7 -0.1,2.9 -1.6,1.6 0.7,1.5 2.1,0.4 0.6,1.7 -0.2,2.8 0.8,2.1 -0.9,0.7 0.9,1.9 -0.6,1.5 2.7,1.6 0.2,0.9 1.1,0.1 0.1,4 1.2,-1.4 0,-1.7 1.3,0.8 1.4,-1.4 3,2.3 2.5,3.9 2.7,-0.6 1.2,-1.8 1.4,3.6 -0.2,1.8 -0.9,1.9 -0.4,-0.8 -1.9,0.8 -0.2,2 0,0 3.3,0.8 0.5,-1.2 1.1,-0.1 3.7,3.2 0,0 1.7,0.5 1.9,-1.3 0.6,0.5 0.6,-2.4 2.4,-0.4 0.3,-2.5 1.3,-1.5 0.2,-1.4 2.1,1.1 2.4,-1.1 0.7,0.9 1.4,-0.2 2,-0.9 0.5,-2.2 0.7,-0.4 2.8,-0.2 2.1,-1.4 5,-1.1 0,0 -2.2,-6.7 -1.5,-8.1 -11.3,-27.9 0.2,-3.2 z m -61.2,-3.2 -0.7,-0.3 0,0 -0.2,-0.1 0,0 0.3,-0.7 0.6,0.3 0,0 0.1,0.5 0,0 -0.1,0.2 z"/>
+      <path class="mappa-italia-regione" data-regione="molise" d="m 419.1,361.3 5.4,2.9 5,0.9 4,4.3 3.2,1.2 0,0 0.2,3.3 -2.1,3.1 0.8,2.9 -1,1.6 1,1.2 -0.8,0.5 1,1.5 1.9,0.8 -2,1 -0.7,1.5 -0.8,-0.8 0,0.8 -2.1,0.9 -1.3,2.4 -3.2,-1.5 -1.2,1.5 0.9,0.8 -0.7,5.6 1.6,0.7 2,2.3 0,0 -3,2.1 -2.6,0.2 -1.6,1.6 -4,-1.7 -1.7,2.9 -1.9,0.6 -0.9,-0.7 -2,0.2 0,0.9 -1.1,0.1 -2.2,1.9 -1.2,-1.8 -3.3,0.5 -1.2,-0.9 -0.4,-1.6 -8,-2.3 -2,-1.1 -0.3,-1 -1.8,0 -0.2,-0.8 -3.5,-0.1 -0.4,1.4 -2.3,-1.9 -2.2,4 1.4,1.7 0.3,2.4 -1.3,-0.9 -2.1,0.5 -2.1,-2.5 0.3,-1.5 -1.5,-0.8 0,0 0.8,-1.3 -1,-0.8 2.9,-2.1 -1.2,-1.1 0.8,-0.2 0.2,-0.9 -1.4,-1.5 0.7,-0.6 -0.1,-1.4 -1.4,-3.6 -2,-1.7 0,0 2.1,-0.5 1.9,1 0.3,-1.5 1.3,-0.1 0.9,-2.4 1.2,-0.1 0.8,2.1 0.6,-2.6 2,-0.1 0.7,-1.2 0.2,1 0.8,0.1 0.4,-1 -1.5,-0.9 -1.2,-3.5 0.4,-0.9 2.2,-0.1 1.4,-2.2 2.9,-2.4 0.9,1.3 1.2,-0.1 1,2.2 0.6,0.2 1.1,-1.3 2.4,1.6 1.1,1.1 1.1,4.3 -0.8,0.6 2,0.4 4.8,-5.1 1.7,-3.7 2.4,-1.7 0.8,-3.1 2.3,-2.8 2.8,-2 -0.9,-0.8 1.2,-1.9 0,0 z"/>
+      <path class="mappa-italia-regione" data-regione="piedmont" d="m 93.3,47.1 1.6,1.6 -0.6,1.5 0.7,2 -0.4,4.7 -1.9,2.5 1.5,2.5 -0.7,1.2 1.4,1.3 3,1 2.2,4 1.5,0.6 -0.3,1.1 0.8,1.4 1.8,-0.1 2,1.6 1.6,-0.1 0,0 -0.6,1.6 1,4.5 -8.1,8.8 1.3,5 -2.1,2.4 -0.1,1.5 2,3.8 3,0.9 -0.6,2.6 2,0.4 -0.4,1 0.8,1.9 -1.5,-0.3 0.3,1.3 1.9,1.6 -0.4,1.7 1.3,4.9 3.5,1.8 1.1,3.9 0.9,-0.1 0.9,2.8 -2.1,1.1 -1.6,-0.4 -1.2,0.8 -1.5,-0.3 2.2,2.3 -1.9,1.2 -0.6,2.1 -1.1,0.6 -1.5,0.1 -0.5,-2.5 -1.1,-0.7 0,-0.9 -2.8,0.1 -1.2,-1 -1.5,1.4 0.6,1.8 -1.4,0.5 -0.7,1.5 2,1 0.3,1.8 -1,-0.1 0,0.5 1.6,0.5 -1.3,0.2 0.6,0.4 -0.9,0.8 1.2,1.2 -1.2,0.4 0.5,0.4 2.2,-1 -1.8,2.6 0.6,1 1.4,0.4 0.6,1.5 1.1,0.3 -0.4,1.3 1.4,1.3 0.3,3.5 3.3,1.9 0.5,-1.8 0.4,1.1 1.1,-0.2 0.2,1 1.3,0.2 0.2,-1 1.6,-0.2 1.6,-1.6 2.9,-0.2 0.3,3.2 1.3,1.8 1.3,-0.6 0.5,0.4 0.7,1.3 -0.2,1.7 1.6,2.5 1.7,1.5 1,-0.1 0.7,2 -0.9,1 1.2,1.2 -0.1,0.9 1.4,0.1 0.5,0.8 2.7,-0.8 0.5,2.9 2.3,1.7 -0.6,2 0.4,2.9 0,0 -0.5,-0.2 0,5.1 0,0 0.1,1.4 -3.5,1.5 -1.6,-1.2 0.1,-1.5 -1.5,-0.8 -1.4,0.3 -1.6,-3.4 -2.3,0.2 -0.7,-1 -1.6,0.2 -0.6,1.7 -1.6,1.3 1.4,1.6 0.3,3.7 -1.4,0.8 -0.9,-1.2 -2.3,0.3 0,1.5 -1.7,1.5 0.4,1.5 -1.3,0.5 -0.4,-2.2 -0.9,0 0.3,-0.9 -1.8,-2.9 -1.6,-0.2 -3.5,-0.2 -1.2,1.9 0.8,0.9 -2.7,3 -1,-0.8 -3.2,0.1 -0.3,-0.9 -1.1,1.7 -1.5,-1 -0.8,0.4 -0.6,2.2 -1.3,0.7 -3.1,-2.6 -1.9,-0.2 -1,-1.5 -1.6,1.2 0,1.9 -1.4,0.5 1.4,3.3 -0.8,1.9 -3.2,1.8 0.2,2 -1,1.6 -1.3,-0.2 -0.3,2.2 -1.5,-0.7 -0.4,0.5 0,1 1.3,1.3 -1.2,1.2 0.9,1.1 -0.7,1.7 1.5,1.3 0.1,1.9 -1.2,1.6 -1.4,0.5 -1.5,-1 -1.8,1.5 1.3,0.6 0.6,0.9 -0.4,0.7 -2,-0.7 -1.6,0.9 -9,-2.9 -1.9,1.1 -0.5,1.5 0.9,1.4 1.3,0 -1.6,1.7 -0.8,-0.3 0,0 0.1,-1.5 -2.4,-3.3 0.9,-3.1 -2.5,-0.1 -0.9,1.9 -2.9,-0.5 -5.2,2.2 -1.6,-0.3 -0.3,1.3 -1.6,-0.9 -1.8,0.7 -0.7,-2.2 -3.3,0.4 -1.8,-2.2 -1.3,0.2 -1.6,-2.3 -1.3,-0.4 -0.9,0.5 -3,-2.1 -2.7,0.4 -1.3,-0.9 -0.6,-3.2 -1.9,-1.1 0.2,-1 -1.7,-1.6 -0.2,-1.3 -1.8,-0.8 0.3,-4.2 2.9,-0.6 -3.6,-3.6 -1.1,-3.6 1.1,-1.7 1.6,-0.2 1.2,-1.2 0.9,-3.2 0.9,-0.1 -1,-2.4 0.7,-1.7 1.3,-1 4.6,0.3 -0.5,-1.9 -1.9,-1.1 -0.6,-3.2 -1.1,-1.2 1.2,-2.5 -0.9,-1.1 -3.6,-1.6 -1.3,1.3 -2.4,-0.5 -3.1,-2.1 -0.2,-0.9 -2.5,-1 0.2,-2.1 -0.6,-0.3 1.1,-1.5 -1.4,-2.2 0.7,-0.6 -0.3,-1.2 -3.6,-0.4 -0.6,-3.8 -0.9,-0.3 -0.9,-2.2 2.4,-1.5 0.4,-1.1 3.2,0.2 1.3,-1.6 4.1,1.7 0.1,0.6 2.3,-0.7 0,-2.3 2.7,-0.1 0.4,-1.5 2.4,-2.1 1.3,0.2 1.2,-0.7 1,1.1 2.1,-2.6 0.7,0.1 0.5,-2.6 -1.3,-3.3 1,-0.2 0.4,-1.5 1.3,-0.7 0,-1.5 1.2,-1.8 -3.7,-2 -0.6,-2.5 0,0 1.8,-3.6 0.4,2.9 0.9,-0.7 3.1,1.1 2.4,-3 2.8,-0.1 1.9,-0.9 1,0.7 3.5,-2.8 0.9,-1.6 1.2,-0.4 1.9,0.5 2.1,-1.1 2,1.2 0.1,0.9 1.4,-0.7 2,1.3 2.3,-0.4 0.7,0.6 4.9,-3.5 2.6,-0.2 1,0.7 0.7,-3 1.2,-0.2 -1.8,-3.7 1.7,-2.8 -0.4,-1.2 -1.6,-0.6 -1.7,-3.1 0.7,-5 -0.7,-4.1 0,0 0.7,-0.7 0.1,-3.6 1.5,-1.6 4.2,0.1 1.1,-1.2 0.1,-1.5 1.2,-0.8 -0.7,-2.1 0.5,-2 3.7,-0.9 0.6,-1.4 1.9,-1 -0.1,-1.5 0.8,-1.1 -1.4,-3.3 -1.5,-1.8 -1.7,-0.8 3.2,-3.2 1.4,0.4 2.2,-0.9 0.7,-1.9 1.9,-0.8 0,-1.4 2.4,-1 0.5,-1.5 -1.4,-0.7 0.8,-1.2 1,-0.1 2,-1.9 z"/>
+      <path class="mappa-italia-regione" data-regione="sardinia" d="m 89.8,559.7 0.6,1 2.3,-0.7 2.1,3.6 -1.1,5.6 -1.6,0.9 -2.8,-5.3 -0.6,-2.9 1.1,-2.2 z m -3.2,-4.5 -0.1,5.5 -1.6,0.4 -1.4,-0.9 0.1,-1.7 -1.5,-0.9 2.4,-2.2 2.1,-0.1 z m 73,-115.8 0.6,0.5 -2.5,1.6 -0.5,-0.4 2.8,-2.3 -0.3,0.6 z m -77.1,-3.9 -0.6,0.6 -0.1,-1 0.6,0.4 z m 4.8,-9.7 0.3,1.1 1.2,0.8 -0.7,0.7 -0.2,2 -2.7,-1.3 -2.2,3 0.7,-0.2 0.8,1.6 -0.5,1.4 -2.3,-0.3 1,-2.5 -0.6,-0.1 0.2,-1.1 1.5,-0.6 0.9,-1.6 1,-0.1 -0.5,-1.9 2.3,-1 z m 59,-8.3 0.9,1.5 -1.2,2.1 0.9,0.2 -2.3,0.3 1.1,-4.3 0.7,0.1 z m -6.7,-0.7 1,0.6 -1.1,0.9 0.1,-1.6 z m -5.7,-0.5 2.5,2.1 -0.8,1.9 1.1,1.1 2.5,-0.2 0.3,-1.3 1.2,-0.1 0.5,1.8 0.6,0.1 2,0 -1,1.3 1.3,0.2 0.9,1.4 -0.2,2.9 1.5,-2.3 -0.3,-1.1 2.5,0.1 0.3,-1.1 0.9,1.2 -0.6,0.3 1,0.1 -0.3,1.2 1.3,-0.1 0.3,1.1 -1,1.5 -0.6,-0.7 -0.4,0.4 0.3,1.4 -0.8,0.5 -0.8,3 0.8,0 0.2,-1.4 1.8,-0.5 -0.5,2.2 1.3,0.1 0,-0.8 0.5,0.3 0.5,-0.8 3.5,1.8 -0.7,0.7 -2.2,-1.1 -1.4,1.2 0.6,1 -1.3,1.7 0.3,0.9 -2.7,-0.4 -0.9,0.4 0.9,0.5 2.1,0.1 0.9,0.3 -0.4,0.4 1,1.1 1.5,-2 1.3,0.2 -1.5,1.9 2.2,1.1 -0.5,1.4 1.7,-0.4 2.1,1.4 -0.7,0.6 -1,-0.4 -0.4,1 0.6,0.8 -0.9,0.5 -0.1,1.3 2.4,2.3 -0.2,2.7 2,2.5 -0.6,2.6 0.6,2.5 1.8,1.7 0.3,1.8 1.7,1 -3.1,9.2 -3.9,3.4 -3.2,5.5 0,3.4 1.4,4 2,2.7 2.1,1.2 0,1.7 -2.4,5.8 0.2,2.1 1.2,0.3 0.2,0.8 -1.8,1.9 0.7,3.2 -1.4,4.7 0.5,4.7 -1.6,4 0.5,5.5 -1.2,4.4 0.7,2.7 -2.5,7.5 0.3,2.1 1.5,1.2 -1.6,0.5 -1.1,1.6 -1,4.6 0.8,1.3 -1.1,3 -1,0 -0.9,1.1 0.1,1.3 -1,-0.8 0,-1.4 -0.9,-0.4 -2.4,0.8 -7.2,-6 -4.4,-0.9 -2.1,1.3 -0.5,1.7 -2.6,-2.1 -2.1,0.9 -2.5,3.2 -0.1,4.2 1.5,2 -1.2,4.7 -0.6,-0.6 -0.7,0.4 -7.1,7.1 -1.3,-0.1 -1,-1.3 -0.7,0.8 -1.3,-2 -2.8,-1.6 -0.2,1 -2.8,0.7 0.3,1 -1.1,0.6 0.5,1.3 -0.9,0.3 0.3,-2 -2,0.1 0.7,-3.3 -2.5,-2.3 -0.4,-4.3 -1.7,-1 -2.9,-0.1 0.5,-1.9 -0.7,-1.6 -0.6,-0.6 -1.1,0.6 0,-2.9 -3.5,-3.7 -0.1,-1 3,-2.8 0.5,-1.4 -0.8,-2.7 -1.4,-0.5 -0.2,-1.7 -0.8,-0.7 2,-3.1 -0.1,-1.2 -1.5,-1 0.2,-1 3.4,-5 0.9,-3.7 -1.1,-2.1 0.4,-2 -0.6,-1.1 0.5,-1.6 -0.5,-3.3 0.7,-0.8 1.8,3.1 0.8,-0.1 0.3,-2.1 1.6,-2.8 0.4,-4.3 -1.5,-2.8 -2.4,-0.1 -1.9,2 -2.2,-2.1 -0.2,-4.5 1,-3 -1.8,-1.1 1.3,-1.1 0.5,0.7 2.1,-0.7 1.8,-2 0.1,-1.5 -1.8,-4.9 1.3,-7.3 -1.2,-2.3 -2,-1.1 -1.9,-0.1 -0.2,-1.4 1.1,-3.4 -1.4,-5.4 -1.8,-0.6 -1.9,-6 -2.7,0.5 -0.1,0.9 -2,0.1 0,-1.8 0.8,-0.5 -1.1,-1.1 -1.8,2.9 -0.6,-0.2 -0.3,-3 2,-0.9 1.1,-3.2 -1.6,-0.7 -2.2,-2.5 1.8,-2.4 -0.3,-1.9 1.4,-1.2 1.8,-5.1 -2.4,-3.3 1.4,-2.4 1.7,1.2 -0.2,2.9 4.1,4.4 3,0.6 2.3,-0.4 1.9,1.4 5.4,-0.8 6.8,-5.5 5,-0.7 4.1,-4.7 -0.1,-1.3 3.1,-1.9 4.1,-5.6 1.6,-0.9 0.7,0.7 2.6,-0.5 0.6,-1.4 1.7,-0.1 0.8,-0.9 -0.8,-1.9 0.7,-2.2 -1.3,-0.2 0.1,-0.9 1.1,0.7 1.4,-0.8 0.1,0.9 1.8,-1.8 z m 9.7,-0.7 1.5,2.4 -0.4,1.1 -3,0.5 -0.5,-1.3 1.5,-1.1 -0.1,-1.1 0.7,0.7 0.3,-1.2 z"/>
+      <path class="mappa-italia-regione" data-regione="sicily" d="m 303,790.1 4.9,0.5 0.3,1.7 -6,-1.6 0.8,-0.6 z m -29.4,-83 2.3,1.2 0.6,-0.4 2,1.7 0.1,2.4 -1.4,1.7 -1.9,-0.1 -3.3,-4.1 0.1,-1.6 1.4,-0.8 z m 25.2,-64.5 -0.9,-3.3 1.3,-0.7 -0.4,4 z m -7.1,-7.2 0.8,1.5 1.1,-0.4 1.1,0.8 0,1.1 -0.7,0.2 -0.9,-1 -2.5,0.3 -0.8,-1.4 2,-1.1 z m -12.5,-2.4 1.3,2.9 -2.5,-0.8 -0.7,-2.2 1.9,0.1 z m 179.1,-20 2.4,1.6 2.7,0.7 -2.8,0.8 -1.5,1.2 -0.8,2.9 0.8,-0.2 -4.1,7.6 -9.8,12.7 0,1.6 -1.7,1.1 0.2,0.9 -3.3,4.3 -0.4,1.1 0.7,1.7 -1,3.6 -1.2,1.6 0.1,3.5 -3.1,3 -1.5,2.9 0.6,10.6 3.3,2.1 1.5,0.4 0.7,-0.7 2.6,3.2 -0.6,0.8 -0.9,-0.7 -0.2,1.7 -0.5,-1.9 -1.1,0.4 -0.3,3.2 1,2.3 1.4,-0.5 0.6,0.8 -0.8,-0.3 -0.4,0.6 0.7,1.6 1.4,0.8 1.7,-0.1 0.1,3.1 -1.1,-0.4 -0.1,1.6 0.7,0.4 1,-0.6 1.4,2.5 -1.8,-0.8 -1.3,0.5 -0.7,2.2 -2.7,0.6 -2.9,3.2 -3,7.3 2.3,7.3 -0.5,1.1 -0.8,-0.5 -1.8,1.7 -3.2,-3.4 -3.1,0.6 -2.2,-1.9 -1.9,-0.5 -5,1.7 -1.9,-1.1 -2.7,0 -2.7,-2.5 -2.5,-1 -4.9,-0.6 -1.8,-1.9 -0.8,-3.5 -3.2,-5.8 -6,-6.1 -5,-2.4 -4.9,-1.1 -5.3,0.1 -3.2,0.8 -1.5,-0.4 -2.7,-2.8 -3.7,-0.3 -4.6,-2.9 -0.9,-2.1 -4.5,-3.7 -1.5,0.4 -0.8,-0.8 -3.1,-0.1 -2.4,-2.5 -4.1,-2 -1.3,-1.6 -1.3,-0.1 -1.1,-2.4 -4.4,-4.3 -4.6,-0.8 -2.9,0.7 -3,-4.5 -2.3,-0.8 -7.1,-0.2 -5.4,1.3 -3.4,-5.2 -2.2,-1.4 -2.3,0.1 -2.2,-2.6 -0.2,-2.9 -2.4,-3.7 1.9,-1.1 1.1,-3.6 -1.4,-2.1 2.1,-2.9 -0.2,-2 1.2,-0.6 -1.5,-1.6 1.5,-0.4 2.7,-3 1.7,0.3 1.8,-0.7 1.2,-1.2 -0.1,-1.1 2.6,0.1 1.4,-1.9 -1.1,-2.2 0.8,-1.1 0.3,0.8 1.6,-0.2 0.1,1.8 1.1,1.1 0,1.6 1.1,2 4.6,3.5 4.5,-1.2 4.6,-2.9 -1.3,-3.3 1,-0.2 0.7,-1.2 -0.4,-0.7 1.6,-1.4 4.3,1.5 2.1,-0.9 0.4,-1.4 1.8,0.3 2.2,-1.6 0.7,1.7 1.9,1.1 0.5,2.1 -0.7,1.1 1.1,1.5 3.3,0.9 2.2,-0.6 0.9,-1.1 1.5,0.4 0,3 1.6,1.8 7.4,4 2.8,0.4 4.9,-1.3 4.3,-2.5 3.9,-0.8 2.2,1.5 2.2,0.2 1.9,-1 7.2,1.4 4.4,-0.6 2.8,-1.6 2.7,0.4 8.2,-2.6 5.6,-6 2.2,0.9 5.1,-1.4 1.2,-1.3 2.9,2.5 3.8,0 0.8,1.6 2,0.4 3.9,-2.1 2.2,-2.5 1.1,-3.2 -0.9,-1.8 0.8,-0.1 0.7,1.5 -0.5,2.1 2.2,0.6 5.7,-1.6 6.3,-4.2 1.8,-0.1 z m -30.7,-7.8 1.9,1.4 0.3,1.7 -1,0.2 -1.7,-1.1 -0.6,-1.8 1.1,-1.4 0.5,0.5 -0.4,0.4 z m 0.1,-6.7 0,1.9 0.9,0.7 -1.3,0.4 -0.1,2.3 -2.9,-3 0.8,-2.2 2.5,-0.1 z m -30.8,-2.1 -0.1,1.4 -0.9,0.1 -0.1,-1.1 1.1,-0.3 z m 23.6,-1.9 2.6,0.1 0,2.9 -0.8,0.2 -3.1,-1.8 0.6,-1.4 0.8,0 z m -14,-0.1 1.4,0.3 0.9,1.7 -2,-0.2 -0.7,-1.2 0.5,-0.6 z m 27.1,-3.9 -0.1,1 -0.9,0.3 0.1,-1.2 0.9,-0.1 z m -96.5,-4.5 0.4,0.3 -0.7,0.9 -1.7,0.1 0.3,-1.2 1,-0.5 0.6,0.5 z m 104.2,-6.3 0.9,0.7 -1.5,1.9 -1.3,-1.3 1.9,-1.3 z"/>
+      <path class="mappa-italia-regione" data-regione="trentino-south-tyrol" d="m 286.2,0.7 1.7,1.4 -1.2,0.8 -0.5,2.2 -3,0.3 -1.3,1.3 0.8,3.8 1.6,1.5 -1.3,1.9 2.3,0.4 1.4,2.3 1.4,-1.1 1.8,0.4 1.6,3.2 -1.1,1.9 -0.1,2.3 3.6,0.7 1.4,4.3 5,2.9 0,0 -2.5,0.9 -1.7,1.9 -0.9,-0.2 0.4,1.3 -0.5,0.5 -1.3,0.1 -0.7,-0.9 -3,0.9 -1.2,-0.8 -3.3,2.6 -0.1,-2.3 -1.6,-1 -0.8,0.3 -3.9,-3.1 0.3,2.3 -1.5,2.7 0.2,1.5 -2.5,3.9 -0.6,-0.8 -1.2,0.1 -1.2,1.2 -1.6,-0.3 -4.9,2.5 -0.1,1.6 3.1,0.4 0.6,1.4 -2.3,2.7 -0.3,3.7 -0.8,-0.7 -2.4,1.4 2.9,2.4 0.6,1.4 -0.7,1.9 0.8,0.7 2.2,-0.5 0.4,1.9 0.6,-0.4 1.2,0.6 -0.8,2 2.4,2.2 -0.6,1.6 -1.1,-0.4 -1.7,4 -4.2,1.5 -2.2,-0.2 -0.8,0.8 -0.7,-0.8 -2.7,0.9 0,2 0.9,1.5 -2.1,0.6 0.7,0.7 -0.7,0.8 1.1,2 -0.9,1.9 -4.2,-0.3 -0.5,-2.8 -1.9,-0.6 -2.1,0.3 -2.7,2.3 -3.6,-0.2 0.4,2.9 -1.3,0.2 -0.7,1.5 0.3,1 -2.5,-1.3 -0.1,-0.8 0,1.4 -2.4,-0.2 -0.9,4.9 -2.4,2.8 0.6,2.4 -1.6,-0.1 0.1,3.6 -2.5,3.4 -1.6,-0.2 -1.9,-1.8 -1.6,0.9 -0.4,-1.2 -1.8,2.6 -0.5,-1 -1.5,1.7 -1.5,-0.9 0.7,-1.1 -2,-1 -2.2,0 2.2,-4 -0.8,-1.5 1.3,-1.1 -2.7,-1.7 0,0 -4,-0.8 -0.4,0.9 -1.3,-1 -4,0.8 -0.5,2.1 -2,0.1 -2.1,1.3 -1.3,-0.1 -0.4,-0.9 0.7,-1.4 -2.2,-1 -0.5,-4.3 0.9,-2.1 -1.3,-2 0.2,-2 -1.7,-0.3 -0.1,-1 0.6,-1.8 1.2,-0.9 -0.4,-1.9 3.3,-4.1 0.9,-4.4 -1.1,-1.6 2.3,-4.2 -0.5,-2.1 -0.8,-0.5 0.9,-1.3 -0.6,-2 -2.6,-1.3 2.6,-2.5 2,-0.1 1.5,-1.6 -0.8,-1.4 0.2,-2.2 -1,-1.4 -2.6,-1.8 -3.8,-0.3 -1.1,-2.7 0,0 1,-0.9 0.9,-5.1 -2.3,-2.1 -2.3,0.3 -0.8,-3.6 1.5,-1.9 -0.8,-1.8 2.2,-1.7 -1.2,-2.6 1.4,-0.8 1.5,-4.1 1.1,0.9 2.8,-0.2 -0.4,0.9 6.1,-2.8 1.4,0.8 0,1 3.2,1.3 0.5,0.8 -1.8,2.6 1.3,0.2 1.6,-0.8 1.4,1.5 1.2,-0.5 2.5,1.4 1.7,-0.9 5.2,0.6 0.9,-2.9 2.3,-1.2 -0.6,-2.4 1.4,-2.6 -0.1,-1.8 0.9,-1.3 1.3,0.2 1.2,-0.9 0.1,-1.9 1.2,-0.4 0.9,0.6 5.8,-2.2 0.8,0.6 1.1,-0.5 2.4,1.9 1.9,-0.8 2,-2.7 2.9,2.1 4.2,-2.2 2.3,1.5 2.4,0.1 0.9,1.4 1,0.3 1.8,-1.6 2.8,-0.1 4,-3.1 1.6,-0.1 1.4,-1.1 2.2,0.2 1,-1.1 1.8,0.2 1.1,-1.4 1.1,0.4 3.4,-1.4 z"/>
+      <path class="mappa-italia-regione" data-regione="tuscany" d="m 189.4,341.5 0.9,1.8 -0.8,0.7 -1,-0.2 -0.2,-2.1 1.1,-0.2 z m 29.3,-2.8 2,2 -0.2,3 -2,-2.4 -0.8,-0.1 1,-2.5 z m -41.3,-15.9 1.1,2.1 -0.7,1.5 -2.2,-1 1.4,-0.7 0.4,-1.9 z m 17.3,-17.3 1.3,1.4 -0.8,2.1 0.3,2.7 -2.5,1.4 2.5,1.7 -0.6,1.9 -2.5,-0.8 -0.9,-2.7 -0.8,-0.4 -1.2,0.2 0.1,1.7 -0.9,-1.6 -0.8,1.7 -2.2,-1 -0.2,1.6 -2.7,-0.7 -1.6,0.3 0.2,0.5 -1.8,-1.1 -1,-1.8 0.1,-1.6 1.8,-1.4 2.9,-0.1 2.5,1.6 0.2,-0.8 1.1,-0.3 -0.4,-0.6 0.7,-0.5 -0.6,-0.8 3.6,0.9 -0.8,1 1.9,0.3 2.7,-5 0.6,0.2 z m -30.1,-13.8 0.7,2 -1.8,2.4 -0.9,-1.3 0.5,-2.3 1.2,-1.3 0.3,0.5 z m 123.1,-52 0.1,0.2 0,0 0.3,1.1 -2.2,1.1 -1.4,-1.6 0.3,-1.1 2.8,0 0,0 0.1,0.3 z m -130.8,-39.6 3.6,-2.1 3.4,-5.4 5.3,-0.6 2.4,0.9 0.5,1.2 1.1,0.2 -0.5,2.6 1.1,1.3 4.3,2.9 2.4,-0.5 5.6,6 2.4,-1.2 2.2,1.2 1.6,0 3,3 1.7,-0.3 1.2,0.7 -0.1,1.4 1.7,1.6 0.2,1.6 3.4,3 1.7,-0.4 -0.1,-1.3 1,-1.2 5.6,0.1 5,4 2.3,0.5 0.7,0.9 -0.3,0.9 0.7,0.3 4.9,-5.5 0.4,0.9 -0.6,1 1.6,1.1 2.8,0.3 3.3,-1.4 3.1,0.9 2.5,-0.2 -0.2,-1.1 -2.9,-1.7 0.1,-0.9 4,-0.1 2.3,-2.1 0.2,-1.1 2.5,-0.3 2.5,-2.4 1.3,1.2 0.3,2.1 1.4,0.4 1.7,2 1.2,0.3 1,-1 2.6,0.5 0.2,1 -1.4,2.1 2.7,0.4 5.5,-1.1 -0.3,2.7 -2,2.2 -0.4,2 -1.7,0.6 0.2,1.1 -0.7,-0.1 -0.2,1.1 2.2,2.1 -0.3,1.6 1.8,1.2 -0.3,3.1 3.6,2 2,2.4 4.7,0.2 0.5,1.3 1.4,0.2 0,0 0.2,1 1.6,1.1 0,0 1.1,-0.4 1.5,0.9 0.9,-0.2 0,0 1.1,1.3 1.7,-0.9 0,0 1.4,0.2 1.4,-0.8 1.6,2.3 0.8,-2 2,0.4 1.6,-0.9 0,0 0.2,0.1 0,0 2.1,0.9 2.3,3.1 -2.1,0 0.3,2.2 -0.9,-0.1 -0.6,-3.7 -0.4,3.1 -1.2,0.7 -1.5,-0.3 0.2,0.8 -0.9,1.1 -2.3,0.8 1.4,2.2 0,0 -2.5,3.1 -0.8,2.6 -2.2,-0.2 -0.6,0.6 -0.2,1.8 2.6,1.5 -0.1,0.6 -2.1,0.9 -1,1.7 -1.1,-0.3 -1.7,1.7 0.3,1 2.1,-0.2 0.1,2.7 1.4,-0.5 0.7,0.6 1,2.3 -0.6,1.7 0.4,0.9 2.2,0.8 0.9,-2.2 1.5,1.3 -6.7,4.2 -2.2,-1.2 -0.8,0.4 0.5,1.3 -1,2.7 -5.2,3 -0.5,1.3 0.9,2.4 -0.3,1.2 0.8,1.6 0.8,-1.1 1.3,1.4 -2.4,9.8 1.1,0.8 0.1,1.8 -1.3,0.1 -1.9,2.3 0,0 -2.5,-0.1 -1.6,1.1 -0.5,2 -0.7,-1.3 -1.2,-0.5 -1.2,2.4 3.8,3 -1,2.4 -1.2,0 0.4,2.6 1.1,0.5 0.1,1.1 -1.4,0.9 -1.4,-0.2 -0.9,2.1 -1.3,-0.2 -1.5,1.1 -0.2,1.1 -1.7,0.9 -0.8,-0.2 -0.7,0.9 -1.1,-1.1 -0.6,0.3 0.5,1.8 -1.4,1.9 2.8,1.9 0.1,3.4 -6.8,0.1 -1.9,4.2 0,0 -8.4,-1.9 -1.2,-0.9 -2.7,0.7 0.1,1.5 -1,0.5 -0.2,1.2 -1.8,0.1 -1.4,-1.7 -1.6,-0.5 -0.4,-2.6 1,-1.2 0.8,0.9 2.2,-0.2 1,-2.1 0.3,-3.1 -1.7,-3.6 -1.8,0.4 -1,-2.9 -1.1,-1.1 0.2,-1 -4.1,-1.8 -0.9,-3.7 -2.2,-2.3 -4.4,-1.8 -3.4,-0.4 -3.1,-2 1.8,-1.1 0.1,-3.6 0.9,-1.3 -0.7,-1.5 -1.8,-1.3 -3.2,-1.5 -2.9,-0.3 -3.7,0.6 -0.4,1.8 -2.3,-0.8 -0.6,-3.9 1.7,-0.8 1.1,-6.2 -0.7,-11.1 -1.2,-2.9 -2.2,-2.3 -1.8,-5.5 -1.1,-0.1 -1.1,-3.2 -2.6,-2 -1.6,-4.3 0.3,-2.4 -1.9,-7.7 0.6,-0.9 -0.2,-4 -1.8,-8.7 -5,-7.7 -4.1,-3.6 -2.2,-1 0,0 2.2,-2.5 0.3,-1.4 -2.4,-1.5 -1.8,1.5 0.5,-1.2 -0.9,-1.4 -0.2,-2.4 -3.9,0.1 1.2,-2 0.8,-0.1 -1.5,-1 -2.1,1.8 0.4,-2.7 -0.8,-0.7 -0.1,-2.6 -2.6,-1.1 -4,-3.1 -1,-2.6 -1.5,0 z"/>
+      <path class="mappa-italia-regione" data-regione="umbria" d="m 297.8,255 -0.5,-0.6 0,0 -0.2,-0.1 0,0 0.2,-0.7 0.7,0.3 0,0 0.1,0.5 0,0 -0.3,0.5 z m -11,-1.5 0.7,1.2 3.1,0 0.3,0.6 2.1,-1.7 1.9,-0.1 -0.5,0.8 0.5,1.4 -2.9,2.7 1.4,1.4 1.4,-0.7 1.3,1.7 1.4,-2.1 1,0.1 0.8,1.4 0.9,0.1 0.3,-0.9 0.9,0.4 6.4,7.3 2.1,-1.3 2.2,0.8 1.3,-2.7 2.1,0.6 -0.4,2 0.9,0.8 -1.8,1.7 0.1,0.8 2.3,3 0.4,2.9 -0.6,0.7 1.9,1.3 0.7,3.4 1.4,0.7 -0.1,2.9 -1.6,1.6 0.7,1.5 2.1,0.4 0.6,1.7 -0.2,2.8 0.8,2.1 -0.9,0.7 0.9,1.9 -0.6,1.5 2.7,1.6 0.2,0.9 1.1,0.1 0.1,4 1.2,-1.4 0,-1.7 1.3,0.8 1.4,-1.4 3,2.3 2.5,3.9 2.7,-0.6 1.2,-1.8 1.4,3.6 -0.2,1.8 -0.9,1.9 -0.4,-0.8 -1.9,0.8 -0.2,2 0,0 -0.8,4.5 -1.3,1.3 -1.6,-0.6 -0.1,0.8 -2.8,1.7 -2.1,-1.1 -0.7,1.5 -3.2,0 -0.8,1 -2,-1 -0.6,1.2 0.6,2.5 -2.1,0.7 -1.9,1.6 -2,-0.1 -0.2,1.3 -3.1,0.9 1.4,2 -3,2 -1.2,0.1 -0.9,-1.9 -1.2,0.1 -0.2,3.9 -4.3,3.4 -0.9,-1 0.1,-1.7 -3.6,0.5 1,-1.4 -2.3,-0.8 0,-2.1 0.7,-0.2 -0.7,-0.7 0.2,-1.9 -1.5,-0.2 -2,1.6 -1.2,-1.3 -1.9,0.2 0.7,-0.5 -1.5,-0.8 0.8,-0.7 -1,-0.8 0.2,-1.9 -1.7,-0.8 -0.6,-4.5 -1.7,-2.1 -1.6,-0.7 -1.4,1.2 -0.7,-0.2 -0.1,0.8 -1,-1.1 -3.7,1.3 -4.1,-2.6 -1.3,-2.1 1.9,-1 1,-2 -2.8,-1.8 -1.6,-3.9 0,0 1.9,-2.3 1.3,-0.1 -0.1,-1.8 -1.1,-0.8 2.4,-9.8 -1.3,-1.4 -0.8,1.1 -0.8,-1.6 0.3,-1.2 -0.9,-2.4 0.5,-1.3 5.2,-3 1,-2.7 -0.5,-1.3 0.8,-0.4 2.2,1.2 6.7,-4.2 -1.5,-1.3 -0.9,2.2 -2.2,-0.8 -0.4,-0.9 0.6,-1.7 -1,-2.3 -0.7,-0.6 -1.4,0.5 -0.1,-2.7 -2.1,0.2 -0.3,-1 1.7,-1.7 1.1,0.3 1,-1.7 2.1,-0.9 0.1,-0.6 -2.6,-1.5 0.2,-1.8 0.6,-0.6 2.2,0.2 0.8,-2.6 2.4,-3.2 z"/>
+      <path class="mappa-italia-regione" data-regione="veneto" d="m 303.9,157.5 -1.4,0.8 0.9,-1.1 -0.9,-0.4 1.6,-0.2 -0.3,0.8 z m -1.6,-2.1 1.2,0.9 -2.4,0.5 0.6,-1.8 0.6,0.3 z m -0.4,-124.1 2.8,1.9 5.5,-0.6 2.1,0.7 0.9,1.1 0,0 -0.2,1.8 1,1.7 -0.7,2.3 0.9,1.2 -2.5,0.1 -3.5,2.2 -0.1,0.9 1.2,0.8 0.4,1.7 -1.8,-0.8 -1,0.8 -1.9,-0.8 -1.6,1.2 -0.4,-0.4 -1.5,2 -0.3,1.8 -2,1.8 0.3,1.4 -0.6,-0.3 0.2,0.6 -1.8,0.9 -0.3,2 -1.9,-0.3 -1,0.8 0,2 -1.8,1.9 2.1,2.9 2.1,0 0.3,1.6 1.8,-0.1 0.3,2.1 2.4,1.9 -0.5,3.6 -2.9,2 -1.8,2.8 0.9,0.8 0.7,2.6 0,3.5 1.4,0 1.1,1.5 1.5,0 1.3,4.5 1.4,1.3 -0.2,1.2 2,1.1 0.7,-1.6 1.2,0.7 0.1,0.9 1.1,0.5 0.1,1.6 3.9,-3.6 0.7,0.7 2,-2.1 1.1,0.8 -0.4,1 0.6,0.7 0.6,-1 2.2,-1.1 0.6,0.1 -0.4,1.1 1.2,1.1 1.5,-0.9 0.5,1.1 1.6,-0.5 -0.5,-1.4 0.6,-0.2 0.6,1.6 0,0.3 0.4,0.4 -0.2,0.8 0.8,0.3 -1.1,0.6 2,1.9 -0.5,0.3 0.7,1.3 -0.3,1.2 1,-0.7 0.6,2.7 0.8,0.2 -0.4,0.8 1,0.8 -0.2,1.3 1,-0.1 -0.1,0.6 1.1,0.6 0,0 -0.6,0.8 -4.9,0.3 0.1,-0.8 -0.9,-0.3 -0.5,1.4 -3,0.4 -0.9,1.3 -6.3,3.9 -15.9,7.4 -1.5,2 -1.7,-0.8 -1.9,2.6 -1.4,2.8 -0.1,1.1 0.8,0.4 -1.1,0.4 -1.6,6.5 1.4,0.4 -1.1,1.1 0.6,2.5 1.3,1.4 -0.3,5.3 1.4,1.2 1.6,3.1 -0.5,-0.3 -0.8,0.9 0.9,0.6 0.9,-0.6 -0.2,1.1 0.5,0.1 0.6,-0.3 -0.4,-1.8 0.5,0 4.3,5.4 -0.7,4.5 -1.1,1 0,2.9 -1.6,-0.6 0.3,-2.9 -1,-0.4 -0.9,0.4 -0.8,1.7 0.9,1.1 -0.4,2.1 0.8,0.7 0.7,-0.5 0.1,0.7 -1.3,-0.1 -0.1,1.4 -2.4,-1.9 0,0 -0.6,-2.2 -2,-0.5 -0.6,-0.9 -0.3,-2.9 0.6,-1.2 -0.8,-1.1 -1.1,0 -1.5,1.3 -2.1,-0.2 -0.8,-1.1 -1.5,1 -2.3,-3.1 -6.7,-1.1 -2.2,0.8 -6.3,-0.1 -2.9,1.4 -0.7,2.2 -3.2,0.9 -2,1.9 -1.2,0.1 -0.7,-0.2 -0.4,-1.6 -2.1,-1.4 -5.7,0.4 -0.2,-1.5 0,0 -0.2,-1 -8,-4.3 0,-2.5 -1.4,0.8 -3.1,-1.2 0.6,-1.6 -0.4,-1 1.3,-1 -3,-1.1 -0.9,1.7 -1.4,-0.7 -0.2,1.3 -1.2,-0.2 -2.3,-1.9 1,-1.9 -0.9,-0.6 -1.6,0.3 0.4,-1.7 -0.8,-1.2 -2.9,-1.3 0.1,-1.3 -1.8,-0.5 -0.1,-0.7 -2.6,-0.6 -1.1,-2.4 -2,-1.9 -2.4,2 -0.5,-1 -1.5,-0.4 0.7,-1.9 -1,-1.5 1.3,-1 -1,-0.8 1,-2.6 -2.5,-1.1 -0.7,0.8 -0.8,-0.2 0.4,-2 -1.1,-11.8 11.1,-16.5 0,0 2.7,1.7 -1.3,1.1 0.8,1.5 -2.2,4 2.2,0 2,1 -0.7,1.1 1.5,0.9 1.5,-1.7 0.5,1.1 1.9,-2.7 0.4,1.2 1.6,-0.9 1.9,1.8 1.6,0.2 2.5,-3.4 -0.1,-3.6 1.6,0.1 -0.6,-2.4 2.4,-2.8 0.9,-4.9 2.4,0.2 0,-1.4 0.1,0.8 2.5,1.3 -0.3,-1 0.7,-1.5 1.3,-0.2 -0.4,-2.8 3.6,0.2 2.7,-2.3 2.1,-0.3 1.9,0.6 0.5,2.8 4.2,0.3 0.9,-1.9 -1.1,-2 0.7,-0.8 -0.7,-0.7 2.1,-0.6 -0.9,-1.5 0,-2 2.7,-0.9 0.7,0.8 0.7,-0.8 2.2,0.2 4.2,-1.5 1.7,-4 1.1,0.4 0.6,-1.6 -2.4,-2.2 0.8,-2 -1.2,-0.6 -0.6,0.4 -0.4,-1.9 -2.2,0.5 -0.8,-0.7 0.7,-1.9 -0.6,-1.4 -2.9,-2.4 2.4,-1.4 0.8,0.7 0.3,-3.7 2.3,-2.7 -0.6,-1.4 -3.1,-0.4 0.1,-1.6 4.9,-2.5 1.6,0.3 1.2,-1.2 1.2,-0.1 0.6,0.8 2.5,-3.9 -0.2,-1.5 1.5,-2.7 -0.3,-2.3 3.9,3.1 0.8,-0.3 1.6,1 0.1,2.3 3.3,-2.6 1.2,0.8 3,-0.9 0.8,0.9 1.3,-0.1 0.5,-0.5 -0.4,-1.3 0.9,0.2 1.7,-1.9 2.5,-0.9 0,0 1.4,-0.1 z"/>`;
+
+function mappaRadarChrome(){
+  return `<svg class="mappa-italia-svg" viewBox="0 0 610 793" aria-hidden="true" focusable="false">${ITALIA_SVG_PATHS}</svg>
+    <span class="mappa-radar-nota" aria-hidden="true">mappa indicativa, non in scala</span>
+    <span class="mappa-radar-credito" aria-hidden="true">confini: @svg-country-maps/italy (CC BY 4.0)</span>`;
+}
+
+function mappaSingoloHtml(loc){
+  if (!loc || loc.stato !== "ok") {
+    const costo = loc && loc.costo_progetto_euro != null ? `<p class="mappa-legenda">Costo del progetto: <strong>${fmtEuro(loc.costo_progetto_euro)}</strong> (OpenCUP).</p>` : "";
+    return `<p class="mappa-legenda">${loc && loc.nota ? escapeHtml(loc.nota) : "Localizzazione non disponibile per questo CUP."}</p>${costo}`;
+  }
+  const pos = proiettaCoordinate(loc.centro_lon, loc.centro_lat);
+  return `
+    <div class="mappa-radar" role="group" aria-label="Localizzazione indicativa: comune di ${escapeHtml(loc.comune)}">
+      ${mappaRadarChrome()}
+      <button type="button" class="mappa-pin mappa-pin-singolo" data-lv="ok" style="left:${pos.left}; top:${pos.top};" aria-label="Comune di ${escapeHtml(loc.comune)}" title="${escapeHtml(loc.comune)}"></button>
+    </div>
+    <p class="mappa-legenda">Comune: <strong>${escapeHtml(loc.comune)}</strong>${loc.costo_progetto_euro != null ? ` · costo progetto ${fmtEuro(loc.costo_progetto_euro)}` : ""}${loc.finanziamento_progetto_euro != null && loc.finanziamento_progetto_euro !== loc.costo_progetto_euro ? ` · finanziamento ${fmtEuro(loc.finanziamento_progetto_euro)}` : ""}</p>
+    <div class="mappa-badges">
+      <span class="badge badge-ghost">a livello di comune</span>
+      ${loc.multi_comune ? `<span class="badge badge-warn">multi-comune: mostrato 1 di ${fmtNum(loc.n_comuni)} comuni coinvolti</span>` : ""}
+    </div>`;
+}
+
+/* ---------- Un progetto: verdetto del watchdog in prima linea ---------- */
+const VERDETTO_BADGE = {
+  ok: '<span class="badge badge-ok">coerente</span>',
+  attenzione: '<span class="badge badge-warn">attenzione</span>',
+  verifica: '<span class="badge badge-danger">verifica</span>',
+  parziale: '<span class="badge badge-neutral">parziale</span>',
+  non_valutabile: '<span class="badge badge-ghost">non valutabile</span>',
+};
+const FONTE_BADGE = {
+  ok: '<span class="badge badge-ok">ok</span>',
+  assente: '<span class="badge badge-neutral">nessun dato</span>',
+  errore: '<span class="badge badge-danger">giù</span>',
+  non_disponibile: '<span class="badge badge-ghost">non disponibile</span>',
+};
+
+async function caricaVerdettoDemo(cup){
+  const indice = await caricaIndiceDemo();
+  if (!indice.some((e) => e.cup === cup)) return null;
+  const r = await fetch(`demo-data/${encodeURIComponent(cup)}/watchdog.json`, { cache: "no-store" });
+  if (!r.ok) return null;
+  return await r.json();
+}
+
+async function caricaVerdetto(cup){
+  if (await backendDisponibile()) {
+    const r = await fetch(`${API}/api/watchdog/cup/${encodeURIComponent(cup)}`, { cache:"no-store" });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.detail || `Errore HTTP ${r.status}`);
+    return { data, demo: false };
+  }
+  const data = await caricaVerdettoDemo(cup);
+  if (!data) throw new Error("Questa è una demo statica, senza un server dal vivo: prova uno degli esempi qui sotto.");
+  return { data, demo: true };
+}
+
+function dossierUrl(cup, demo, formato){
+  if (demo) return `demo-data/${encodeURIComponent(cup)}/dossier.${formato}`;
+  if (formato === "txt") return `${API}/api/dossier/${encodeURIComponent(cup)}?download=true`;
+  return `${API}/api/dossier/${encodeURIComponent(cup)}/${formato}`;
+}
+
+function renderVerdetto(cup, data, demo){
+  const v = data.verdetto || {};
+  const badge = VERDETTO_BADGE[v.livello] || '<span class="badge badge-neutral">?</span>';
+  const segnali = (data.segnali || []).map((s) => `<li><strong>${escapeHtml(s.label)}</strong></li>`).join("");
+  const fonti = data.fonti || {};
+  const pnrr = fonti.pnrr || {}, anac = fonti.anac || {}, mop = fonti.mop || {}, silos = fonti.silos || {}, regis = fonti.regis || {}, opencup = fonti.opencup || {};
+  let rigaIdx = 0;
+  const riga = (nome, st, valore) => `<tr class="riga-fonte" style="animation-delay:${rigaIdx++ * 70}ms"><td>${nome}</td><td>${FONTE_BADGE[st] || `<span class="badge badge-neutral">${escapeHtml(st || "n.d.")}</span>`}</td><td>${valore}</td></tr>`;
+  const opencupBase = [];
+  if (opencup.titolare) opencupBase.push(escapeHtml(opencup.titolare));
+  if (opencup.stato_progetto) opencupBase.push(escapeHtml(opencup.stato_progetto));
+  const opencupExtra = [];
+  if (opencup.natura) opencupExtra.push(`natura ${escapeHtml(opencup.natura)}`);
+  if (opencup.area_intervento) opencupExtra.push(`area ${escapeHtml(opencup.area_intervento)}`);
+  if (opencup.settore_intervento) opencupExtra.push(`settore ${escapeHtml(opencup.settore_intervento)}`);
+  if (opencup.anno_decisione != null) opencupExtra.push(`anno decisione ${opencup.anno_decisione}`);
+  if (opencup.costo_progetto_euro != null) opencupExtra.push(`costo ${fmtEuro(opencup.costo_progetto_euro)}`);
+  if (opencup.finanziamento_progetto_euro != null) opencupExtra.push(`finanziamento ${fmtEuro(opencup.finanziamento_progetto_euro)}`);
+  const opencupValore = (opencupBase.length ? opencupBase.join(" · ") : "n.d.")
+    + (opencupExtra.length ? `<details class="fonte-dettagli"><summary>altri dati</summary><p>${opencupExtra.join(" · ")}</p></details>` : "");
+  const righe = riga("OpenCUP (anagrafica)", opencup.stato, opencupValore)
+    + riga("PNRR (OpenCUP)", pnrr.stato, pnrr.importo_euro != null ? fmtEuro(pnrr.importo_euro) : "n.d.")
+    + riga("Gare ANAC", anac.stato, (anac.importo_euro != null ? fmtEuro(anac.importo_euro) : "n.d.") + (anac.cig ? ` · CIG ${escapeHtml(anac.cig)}` : ""))
+    + riga("MOP (BDAP)", mop.stato, mop.costo_previsto_euro != null ? `previsto ${fmtEuro(mop.costo_previsto_euro)}` : "n.d.")
+    + riga("SILOS", silos.stato, silos.costo_previsto_milioni_euro != null ? `previsto ${fmtNum(silos.costo_previsto_milioni_euro)} Mln €` : "n.d.")
+    + riga("ReGiS (Italia Domani)", regis.stato, (regis.stati_cup || []).length ? escapeHtml(regis.stati_cup.join(", ")) : "n.d.");
+  const ultimoDelay = rigaIdx * 70;
+
+  const contenitore = document.getElementById("cup-risultato");
+  sostituisciConFade(contenitore, () => {
+    contenitore.innerHTML = `
+      <div class="card card-fonti card-anim">
+        <p class="card-label">Fonte per fonte</p>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Fonte</th><th scope="col">Stato</th><th scope="col">Valori</th></tr></thead><tbody>${righe}</tbody></table></div>
+      </div>
+      <div class="card card-verdetto card-anim card-anim-delay" data-verdetto="${escapeHtml(v.livello || "")}">
+        <p class="card-label">Confronto incrociato</p>
+        <h2>${badge} ${escapeHtml(v.label || "")}</h2>
+        ${segnali ? `<ul>${segnali}</ul>` : ""}
+        ${data.cautele ? `<details class="cautela-dettaglio"><summary>Perché?</summary><p class="cautela">${escapeHtml(data.cautele)}</p></details>` : ""}
+        <p class="osservato">osservato il ${fmtData(data.osservato_il)}</p>
+      </div>
+      <div class="card card-mappa card-anim card-anim-delay-2">
+        <p class="card-label">Dove si trova</p>
+        ${mappaSingoloHtml(fonti.localizzazione)}
+      </div>
+      <p style="margin-top:20px;">Scarica il dossier completo:
+        <a class="inline-link" href="${dossierUrl(cup, demo, "txt")}" target="_blank" rel="noopener">testo (.txt)</a> ·
+        <a class="inline-link" href="${dossierUrl(cup, demo, "pdf")}" target="_blank" rel="noopener">PDF</a> ·
+        <a class="inline-link" href="${dossierUrl(cup, demo, "docx")}" target="_blank" rel="noopener">Word (.docx)</a></p>`;
+
+    const cardVerdetto = document.querySelector(".card-verdetto");
+    if (REDUCE_MOTION) {
+      cardVerdetto.classList.add("verdetto-attivo");
+    } else {
+      setTimeout(() => cardVerdetto.classList.add("verdetto-attivo"), ultimoDelay + 120);
+    }
+  });
+}
+
+function setStatus(el, text){
+  el.textContent = text;
+  if (!REDUCE_MOTION) {
+    el.classList.remove("update");
+    void el.offsetWidth;
+    el.classList.add("update");
+  }
+}
+
+async function eseguiVerificaCup(cup){
+  const btn = document.getElementById("run-cup");
+  const status = document.getElementById("cup-status");
+  const input = document.getElementById("cup-input");
+  status.classList.remove("err");
+  input.removeAttribute("aria-invalid");
+  btn.disabled = true;
+  setStatus(status, "Verifica in corso…");
+  try {
+    const { data, demo } = await caricaVerdetto(cup);
+    renderVerdetto(cup, data, demo);
+    setStatus(status, demo ? "Verifica completata (demo statica, dato precalcolato)." : "Verifica completata.");
+  } catch (e) {
+    setStatus(status, `Errore: ${e.message}`);
+    status.classList.add("err");
+    input.setAttribute("aria-invalid", "true");
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+document.getElementById("run-cup").addEventListener("click", () => {
+  const input = document.getElementById("cup-input");
+  const status = document.getElementById("cup-status");
+  const cup = input.value.trim().toUpperCase();
+  status.classList.remove("err");
+  input.removeAttribute("aria-invalid");
+  if (!cup) { setStatus(status, "Inserisci un codice CUP."); status.classList.add("err"); input.setAttribute("aria-invalid", "true"); input.focus(); return; }
+  if (!/^[A-Z0-9]{15}$/.test(cup)) { setStatus(status, "Il CUP deve avere 15 caratteri alfanumerici."); status.classList.add("err"); input.setAttribute("aria-invalid", "true"); input.focus(); return; }
+  eseguiVerificaCup(cup);
+});
+document.getElementById("cup-input").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); document.getElementById("run-cup").click(); }
+});
+
+/* ---------- Più progetti insieme (batch): verdetto per riga ---------- */
+let elencoFile = null;
+let elencoToken = null;
+let elencoPoll = null;
+
+const dropzone = document.getElementById("dropzone");
+const fileInput = document.getElementById("file-elenco");
+dropzone.addEventListener("click", () => fileInput.click());
+dropzone.addEventListener("keydown", (e) => { if (e.key === " ") { e.preventDefault(); fileInput.click(); } });
+fileInput.addEventListener("change", () => { if (fileInput.files.length) impostaFile(fileInput.files[0]); });
+["dragenter","dragover"].forEach((ev) => dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.add("dragover"); }));
+["dragleave","drop"].forEach((ev) => dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.remove("dragover"); }));
+dropzone.addEventListener("drop", (e) => { if (e.dataTransfer.files.length) impostaFile(e.dataTransfer.files[0]); });
+function impostaFile(file){
+  elencoFile = file;
+  document.getElementById("dz-file").textContent = `${file.name} · ${(file.size/1024).toFixed(0)} KB`;
+}
+
+function downloadUrl(token, kind){ return `${API}/api/download/${token}/${kind}`; }
+function triggerDownload(token, kind){
+  const a = document.createElement("a");
+  a.href = downloadUrl(token, kind); a.download = "";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+const ESITO_ORDINE = ["ok","attenzione","verifica","parziale","non_valutabile"];
+const ESITO_LABEL = { ok:"Coerenti", attenzione:"Da attenzionare", verifica:"Da verificare", parziale:"Parziali", non_valutabile:"Non valutabili" };
+const SEVERITA_LIVELLO = { verifica:4, attenzione:3, parziale:2, non_valutabile:1, ok:0 };
+
+function separaPinMappa(punti, sogliaPercento = 4, iterazioni = 3){
+  // Collisione cruda su lon/lat reali: due comuni vicini (stessa area
+  // metropolitana) possono proiettarsi a pochi pixel l'uno dall'altro.
+  // Spinta reciproca deterministica, non un vero layout a forza — basta a
+  // evitare che due pin si sovrappongano del tutto su una manciata di punti.
+  for (let it = 0; it < iterazioni; it++) {
+    for (let i = 0; i < punti.length; i++) {
+      for (let j = i + 1; j < punti.length; j++) {
+        const a = punti[i], b = punti[j];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const d = Math.hypot(dx, dy) || 0.001;
+        if (d < sogliaPercento) {
+          const spinta = (sogliaPercento - d) / 2;
+          const ux = dx / d, uy = dy / d;
+          a.x -= ux * spinta; a.y -= uy * spinta;
+          b.x += ux * spinta; b.y += uy * spinta;
+        }
+      }
+    }
+  }
+  return punti;
+}
+
+function mappaBatchHtml(sintesi){
+  const geolocalizzati = sintesi.filter((r) => r.loc_stato === "ok" && r.loc_lon != null && r.loc_lat != null);
+  const esclusi = sintesi.length - geolocalizzati.length;
+  if (!geolocalizzati.length) {
+    return `<div class="mappa-panel"><p class="card-label">Dove si trovano</p>
+      <p class="mappa-nota-esclusi">Localizzazione non disponibile per nessuno dei ${fmtNum(sintesi.length)} CUP di questo elenco.</p></div>`;
+  }
+  const gruppi = new Map();
+  geolocalizzati.forEach((r) => {
+    const key = r.loc_codice_comune;
+    if (!gruppi.has(key)) gruppi.set(key, { comune: r.loc_comune, lon: r.loc_lon, lat: r.loc_lat, righe: [], multi: false, costoTotale: 0, costoNoto: 0 });
+    const g = gruppi.get(key);
+    g.righe.push(r);
+    if (r.loc_multi_comune) g.multi = true;
+    if (typeof r.loc_costo_progetto === "number") { g.costoTotale += r.loc_costo_progetto; g.costoNoto++; }
+  });
+  const peggioreDi = (righe) => righe.reduce((acc, r) => (SEVERITA_LIVELLO[r.verdetto] ?? 0) > (SEVERITA_LIVELLO[acc] ?? 0) ? r.verdetto : acc, righe[0].verdetto);
+
+  // Criterio di ordinamento: il punto del tool è segnalare incoerenze, non
+  // la scala economica — un comune con verdetti da attenzionare viene prima
+  // di uno con un solo progetto costoso ma coerente. Il costo resta solo
+  // come ultimo spareggio (mai la chiave principale). Stesso ordine usato
+  // per i pin e per l'elenco testuale sotto, solo i pin vengono troncati.
+  const chiaveOrdinamento = (g) => {
+    const peggiore = peggioreDi(g.righe);
+    return [SEVERITA_LIVELLO[peggiore] ?? 0, g.righe.length, g.costoTotale || 0];
+  };
+  const confrontaGruppi = (a, b) => {
+    const ka = chiaveOrdinamento(a[1]), kb = chiaveOrdinamento(b[1]);
+    for (let i = 0; i < ka.length; i++) if (kb[i] !== ka[i]) return kb[i] - ka[i];
+    return 0;
+  };
+
+  // La mappa resta leggibile solo con pochi pin: su un cellulare (radar più
+  // piccolo) un numero più basso evita che i pin si tocchino.
+  const MAX_PIN_MAPPA = (typeof window !== "undefined" && window.innerWidth < 480) ? 6 : 10;
+  const gruppiOrdinati = Array.from(gruppi.entries()).sort(confrontaGruppi);
+  const gruppiMappa = gruppiOrdinati.slice(0, MAX_PIN_MAPPA);
+  const comuniOmessi = gruppiOrdinati.length - gruppiMappa.length;
+
+  const posizioni = separaPinMappa(gruppiMappa.map(([, g]) => {
+    const x = (g.lon - ITALIA_BBOX.lonMin) / (ITALIA_BBOX.lonMax - ITALIA_BBOX.lonMin) * 100;
+    const y = (ITALIA_BBOX.latMax - g.lat) / (ITALIA_BBOX.latMax - ITALIA_BBOX.latMin) * 100;
+    return { x, y };
+  }));
+  const clampa = (v) => Math.min(99, Math.max(1, v));
+
+  let pinIdx = 0;
+  const pins = gruppiMappa.map(([codice, g], i) => {
+    const pos = posizioni[i];
+    const left = clampa(pos.x).toFixed(1) + "%", top = clampa(pos.y).toFixed(1) + "%";
+    const peggiore = peggioreDi(g.righe);
+    const delay = (pinIdx++ * 40) + "ms";
+    const costoInfo = g.costoTotale ? ` · costo noto ${fmtEuro(g.costoTotale)} (su ${g.costoNoto}/${g.righe.length} CUP con dato disponibile)` : "";
+    const etichetta = `${g.comune}: ${g.righe.length} CUP, esito peggiore ${ESITO_LABEL[peggiore] || peggiore}${g.multi ? " · almeno un CUP coinvolge più comuni" : ""}${costoInfo}`;
+    return `<button type="button" class="mappa-pin mappa-pin-batch${g.multi ? " multi-comune" : ""}" data-lv="${peggiore}" data-codice-comune="${escapeHtml(codice)}" style="left:${left}; top:${top}; --pd:${delay};" aria-label="${escapeHtml(etichetta)}" title="${escapeHtml(etichetta)}">${g.righe.length > 1 ? `<span class="mappa-pin-count" aria-hidden="true">${g.righe.length}</span>` : ""}</button>`;
+  }).join("");
+
+  const elenco = gruppiOrdinati
+    .map(([, g]) => `<li><strong>${escapeHtml(g.comune)}</strong> · ${fmtNum(g.righe.length)} CUP · esito peggiore ${escapeHtml(ESITO_LABEL[peggioreDi(g.righe)] || "")}${g.multi ? " · multi-comune" : ""}</li>`)
+    .join("");
+
+  // Legenda dei pin: solo i colori/segnali che compaiono davvero sulla
+  // mappa (non tutti e 5 i livelli possibili), così resta leggibile anche
+  // con un solo esito presente.
+  const livelliInMappa = new Set(gruppiMappa.map(([, g]) => peggioreDi(g.righe)));
+  const multiInMappa = gruppiMappa.some(([, g]) => g.multi);
+  const legendaVoci = ESITO_ORDINE.filter((lv) => livelliInMappa.has(lv))
+    .map((lv) => `<span class="legenda-voce"><span class="legenda-dot" data-lv="${lv}" aria-hidden="true"></span>${escapeHtml(ESITO_LABEL[lv])}</span>`);
+  if (multiInMappa) {
+    legendaVoci.push(`<span class="legenda-voce"><span class="legenda-dot legenda-dot-multi" aria-hidden="true"></span>bordo tratteggiato: CUP collegato a più comuni (mostrato solo il primo)</span>`);
+  }
+  const legenda = legendaVoci.length ? `<div class="legenda-mappa" role="list" aria-label="Legenda dei colori sulla mappa">${legendaVoci.join("")}</div>` : "";
+
+  const noteMappaId = "mappa-note-" + Math.random().toString(36).slice(2, 8);
+  const note = [
+    comuniOmessi ? `Mappa limitata ai ${fmtNum(gruppiMappa.length)} comuni più rilevanti (verdetto peggiore, poi numero di CUP) · altri ${fmtNum(comuniOmessi)} nell'elenco qui sotto.` : "",
+    esclusi ? `${fmtNum(esclusi)} CUP senza comune noto, non mostrati sulla mappa.` : "",
+  ].filter(Boolean);
+
+  return `<div class="mappa-panel">
+    <p class="card-label">Dove si trovano</p>
+    <div class="mappa-radar" role="group" aria-label="Mappa indicativa dei comuni coinvolti"${note.length ? ` aria-describedby="${noteMappaId}"` : ""}>
+      ${mappaRadarChrome()}
+      ${pins}
+    </div>
+    ${legenda}
+    ${note.length ? `<div class="mappa-note" id="${noteMappaId}"><p class="mappa-note-label">Note sulla mappa</p>${note.map((n) => `<p class="mappa-nota-esclusi">${n}</p>`).join("")}</div>` : ""}
+    <details class="cautela-dettaglio mappa-elenco"><summary>Elenco testuale delle località (tutte, ${fmtNum(gruppi.size)} comuni)</summary><ul>${elenco}</ul></details>
+  </div>`;
+}
+
+function heroBarHtml(es){
+  const totale = ESITO_ORDINE.reduce((s, lv) => s + (es[lv] || 0), 0);
+  if (!totale) return "";
+  const segs = ESITO_ORDINE.filter((lv) => (es[lv] || 0) > 0).map((lv) => {
+    const n = es[lv] || 0;
+    const pct = ((n / totale) * 100).toFixed(1);
+    return `<button type="button" class="hero-seg" data-lv="${lv}" data-pct="${pct}" style="--w:0%" title="${escapeHtml(ESITO_LABEL[lv])}: ${fmtNum(n)}" aria-pressed="false">
+      <span class="hero-seg-count">${fmtNum(n)}</span><span class="hero-seg-label">${escapeHtml(ESITO_LABEL[lv])}</span>
+    </button>`;
+  }).join("");
+  return `<div class="hero-bar" id="hero-bar" role="group" aria-label="Distribuzione dei verdetti sull'elenco">${segs}</div>`;
+}
+
+const STATO_ICONA = {
+  ok: '<span class="stato-icon ok" aria-hidden="true">&#9679;</span>',
+  assente: '<span class="stato-icon assente" aria-hidden="true">&#9675;</span>',
+  errore: '<span class="stato-icon errore" aria-hidden="true">&#10005;</span>',
+};
+function statoIcona(stato){ return STATO_ICONA[stato] || '<span class="stato-icon nd" aria-hidden="true">&middot;</span>'; }
+function statoClasse(stato){ return ["ok","assente","errore"].includes(stato) ? "st-" + stato : "st-nd"; }
+
+function rigaDettaglioHtml(r, idx){
+  const bar = ["pnrr_stato","anac_stato","mop_stato"].map((k) => `<span class="seg ${statoClasse(r[k])}"></span>`).join("");
+  const stati = [
+    ["PNRR", r.pnrr_stato], ["ANAC", r.anac_stato], ["MOP", r.mop_stato],
+  ].map(([lbl, st]) => `<span class="stato-riga">${statoIcona(st)} ${lbl}</span>`).join("");
+  return `<tr class="riga-dettaglio" id="dettaglio-${idx}" hidden>
+    <td colspan="6">
+      <div class="dettaglio-pannello">
+        <div class="dettaglio-bar" role="img" aria-label="PNRR ${escapeHtml(r.pnrr_stato||"n.d.")}, ANAC ${escapeHtml(r.anac_stato||"n.d.")}, MOP ${escapeHtml(r.mop_stato||"n.d.")}">${bar}</div>
+        <div class="dettaglio-stati">${stati}</div>
+        ${r.verdetto_label ? `<p class="dettaglio-testo">${escapeHtml(r.verdetto_label)}</p>` : ""}
+        ${r.note ? `<p class="dettaglio-nota">${escapeHtml(r.note)}</p>` : ""}
+        <p class="dettaglio-osservato">osservato il ${fmtData(r.osservato_il)}</p>
+        <span class="dettaglio-export">Scarica dossier:
+          <a class="btn btn-ghost" href="${API}/api/dossier/${encodeURIComponent(r.cup)}?download=true" target="_blank" rel="noopener">.txt</a>
+          <a class="btn btn-ghost" href="${API}/api/dossier/${encodeURIComponent(r.cup)}/pdf" target="_blank" rel="noopener">PDF</a>
+          <a class="btn btn-ghost" href="${API}/api/dossier/${encodeURIComponent(r.cup)}/docx" target="_blank" rel="noopener">Word</a></span>
+      </div>
+    </td>
+  </tr>`;
+}
+
+function renderElencoStato(stato){
+  const box = document.getElementById("elenco-risultato");
+  if (!stato) return;
+  if (stato.fase === "in_corso") {
+    const tot = stato.totale || 0, lav = stato.lavorati || 0;
+    const pct = tot ? Math.round((lav/tot)*100) : 0;
+    box.innerHTML = `<p style="font-size:14px;">${fmtNum(lav)} / ${fmtNum(tot)} CUP verificati (${pct}%)</p>
+      <div class="progress-outer"><div class="progress-inner" style="width:${pct}%"></div></div>`;
+    return;
+  }
+  if (stato.fase === "errore") {
+    box.innerHTML = `<p class="status-line err">Errore: ${escapeHtml(stato.detail || "elaborazione fallita.")}</p>`;
+    return;
+  }
+  if (stato.fase !== "completo") return;
+  const es = stato.esito || {};
+  const sintesi = stato.sintesi || [];
+  const righe = sintesi.map((r, i) => `<tr class="riga-sintesi" data-verdetto="${escapeHtml(r.verdetto || "")}" data-codice-comune="${escapeHtml(r.loc_codice_comune || "")}">
+    <td><button type="button" class="riga-toggle-btn" aria-expanded="false" aria-controls="dettaglio-${i}"><span class="riga-toggle" aria-hidden="true">+</span><code>${escapeHtml(r.cup || "")}</code></button></td>
+    <td>${VERDETTO_BADGE[r.verdetto] || '<span class="badge badge-neutral">?</span>'}</td>
+    <td>${escapeHtml(r.pnrr_stato || "-")}${r.pnrr_importo != null ? " · " + fmtEuro(r.pnrr_importo) : ""}</td>
+    <td>${escapeHtml(r.anac_stato || "-")}${r.anac_cig ? " · " + escapeHtml(r.anac_cig) : ""}</td>
+    <td>${escapeHtml(r.mop_stato || "-")}</td>
+    <td style="font-size:12px; color:var(--muted);">${escapeHtml(r.segnali || "-")}</td>
+  </tr>${rigaDettaglioHtml(r, i)}`).join("");
+
+  sostituisciConFade(box, () => {
+    box.innerHTML = `
+      <p style="font-size:13px; color:var(--muted); margin-bottom:4px;">Tocca un livello per isolarlo nella tabella sotto:</p>
+      ${heroBarHtml(es)}
+      <p style="font-size:13px; color:var(--muted); margin:0 0 20px;">${stato.errori ? `+ ${fmtNum(stato.errori)} errori di elaborazione · ` : ""}durata ${stato.durata_secondi != null ? stato.durata_secondi + "s" : "n.d."}</p>
+      ${mappaBatchHtml(sintesi)}
+      ${righe ? `<div class="table-wrap"><table><thead><tr><th scope="col">CUP</th><th scope="col">Verdetto</th><th scope="col">PNRR</th><th scope="col">ANAC</th><th scope="col">MOP</th><th scope="col">Segnali</th></tr></thead><tbody>${righe}</tbody></table></div>` : ""}
+      <div class="downloads">
+        <button class="btn btn-ghost" id="dl-xlsx">Scarica Excel (audit)</button>
+        <button class="btn btn-ghost" id="dl-jsonl">Scarica JSONL completo</button>
+      </div>`;
+    document.getElementById("dl-xlsx")?.addEventListener("click", () => triggerDownload(elencoToken, "xlsx"));
+    document.getElementById("dl-jsonl")?.addEventListener("click", () => triggerDownload(elencoToken, "jsonl"));
+
+    const heroBarEl = document.getElementById("hero-bar");
+    if (heroBarEl) {
+      const applicaLarghezze = () => heroBarEl.querySelectorAll(".hero-seg").forEach((s) => s.style.setProperty("--w", s.dataset.pct + "%"));
+      if (REDUCE_MOTION) applicaLarghezze(); else requestAnimationFrame(() => requestAnimationFrame(applicaLarghezze));
+      let filtroAttivo = null;
+      const tabella = box.querySelector(".table-wrap table");
+      const applicaFiltro = (lv) => {
+        if (!tabella) return;
+        tabella.querySelectorAll(".riga-sintesi").forEach((tr) => {
+          tr.hidden = !!lv && tr.dataset.verdetto !== lv;
+          const dettaglio = tr.nextElementSibling;
+          if (dettaglio && dettaglio.classList.contains("riga-dettaglio")) {
+            dettaglio.hidden = true;
+            tr.querySelector(".riga-toggle-btn")?.setAttribute("aria-expanded", "false");
+          }
+        });
+      };
+      heroBarEl.querySelectorAll(".hero-seg").forEach((seg) => {
+        seg.addEventListener("click", () => {
+          const lv = seg.dataset.lv;
+          filtroAttivo = filtroAttivo === lv ? null : lv;
+          heroBarEl.querySelectorAll(".hero-seg").forEach((s) => s.setAttribute("aria-pressed", String(s.dataset.lv === filtroAttivo)));
+          applicaFiltro(filtroAttivo);
+          if (tabella) tabella.closest(".table-wrap").scrollIntoView({ behavior: REDUCE_MOTION ? "auto" : "smooth", block: "start" });
+        });
+      });
+    }
+
+    const tabellaMappa = box.querySelector(".table-wrap table");
+    box.querySelectorAll(".mappa-pin-batch").forEach((pin) => {
+      pin.addEventListener("click", () => {
+        if (!tabellaMappa) return;
+        tabellaMappa.querySelectorAll(".riga-sintesi.evidenziata").forEach((tr) => tr.classList.remove("evidenziata"));
+        const righeMatch = Array.from(tabellaMappa.querySelectorAll(`.riga-sintesi[data-codice-comune="${pin.dataset.codiceComune}"]`));
+        righeMatch.forEach((tr) => tr.classList.add("evidenziata"));
+        if (righeMatch[0]) righeMatch[0].scrollIntoView({ behavior: REDUCE_MOTION ? "auto" : "smooth", block: "center" });
+      });
+    });
+
+    if (!box.dataset.toggleBound) {
+      box.dataset.toggleBound = "1";
+      box.addEventListener("click", (e) => {
+        const btn = e.target.closest(".riga-toggle-btn");
+        if (!btn) return;
+        const id = btn.getAttribute("aria-controls");
+        const riga = id && document.getElementById(id);
+        if (!riga) return;
+        const aperto = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!aperto));
+        riga.hidden = aperto;
+      });
+    }
+  });
+}
+
+document.getElementById("run-elenco").addEventListener("click", async () => {
+  const btn = document.getElementById("run-elenco");
+  const status = document.getElementById("elenco-status");
+  status.classList.remove("err");
+  if (!elencoFile) { status.textContent = "Seleziona un file con l'elenco CUP."; status.classList.add("err"); return; }
+  if (elencoPoll) clearInterval(elencoPoll);
+  btn.disabled = true;
+  const fd = new FormData();
+  fd.append("file", elencoFile);
+  fd.append("max_workers", "4");
+  try {
+    const resp = await fetch(`${API}/api/watchdog/elenco`, { method:"POST", body: fd });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.detail || "Errore durante l'avvio dell'elaborazione.");
+    elencoToken = data.token;
+    status.textContent = `Elaborazione avviata: ${fmtNum(data.totale)} CUP validi`
+      + (data.non_validi && data.non_validi.length ? ` · ${data.non_validi.length} righe non valide ignorate.` : "") + "";
+    renderElencoStato(data.stato);
+    elencoPoll = setInterval(async () => {
+      try {
+        const r = await fetch(`${API}/api/watchdog/elenco/${elencoToken}/stato`);
+        const s = await r.json();
+        if (!r.ok) throw new Error(s.detail || "Errore nel monitoraggio.");
+        renderElencoStato(s.stato);
+        if (s.stato && s.stato.fase !== "in_corso") {
+          clearInterval(elencoPoll); elencoPoll = null; btn.disabled = false;
+          if (s.stato.fase === "completo") status.textContent = `Completato: ${fmtNum(s.stato.lavorati)}/${fmtNum(s.stato.totale)} CUP in ${s.stato.durata_secondi}s.`;
+        }
+      } catch (e) {
+        clearInterval(elencoPoll); elencoPoll = null; btn.disabled = false;
+        status.textContent = `Errore: ${e.message}`; status.classList.add("err");
+      }
+    }, 1500);
+  } catch (e) {
+    btn.disabled = false;
+    status.textContent = `Errore: ${e.message}`;
+    status.classList.add("err");
+  }
+});
+
+/* ---------- Demo statica: niente backend dal vivo (es. GitHub Pages) ---------- */
+(async function initDemoStatica(){
+  if (await backendDisponibile()) return; // backend acceso (uso locale): nessun cambiamento
+
+  const paneElenco = document.getElementById("pane-elenco");
+  if (paneElenco) {
+    paneElenco.innerHTML = `<p class="demo-elenco-off">Questa è una demo statica, senza un server dal vivo: la verifica di più CUP insieme richiede il tool completo (gira in locale). Qui puoi provare solo i casi di esempio nella scheda "Un CUP".</p>`;
+  }
+
+  const indice = await caricaIndiceDemo();
+  const cont = document.getElementById("demo-esempi");
+  if (cont && indice.length) {
+    cont.innerHTML = `<p class="demo-hint">Questa è una demo statica: niente server dal vivo, solo casi reali già verificati. Prova uno di questi:</p>
+      <div class="demo-chips">${indice.map((e) => {
+        const badge = VERDETTO_BADGE[(e.verdetto || {}).livello] || "";
+        return `<button type="button" class="demo-chip" data-cup="${escapeHtml(e.cup)}">${badge}<span class="demo-chip-testo"><span class="demo-chip-titolo">${escapeHtml(e.titolo || e.cup)}</span><span class="demo-chip-ente">${escapeHtml(e.ente || "")}</span></span></button>`;
+      }).join("")}</div>`;
+    cont.querySelectorAll(".demo-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cup = btn.dataset.cup;
+        cupInputEl.value = cup;
+        eseguiVerificaCup(cup);
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

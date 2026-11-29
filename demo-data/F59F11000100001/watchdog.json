@@ -1,0 +1,241 @@
+{
+  "query": {
+    "cup": "F59F11000100001"
+  },
+  "osservato_il": "2026-11-29T13:28:53Z",
+  "verdetto": {
+    "livello": "ok",
+    "label": "Fonti coerenti",
+    "segnali": 3
+  },
+  "fonti": {
+    "pnrr": {
+      "stato": "assente",
+      "conteggio": 0,
+      "nota": "CUP non trovato nell'estratto PNRR di OpenCUP: nessun legame con i programmi PNRR (esito legittimo)."
+    },
+    "anac": {
+      "stato": "ok",
+      "conteggio": 1,
+      "cig": "1446078D4D",
+      "importo_euro": 220000.0,
+      "enti": [],
+      "esiti": [
+        "DESERTA"
+      ],
+      "copertura_mesi": [],
+      "fonte": {
+        "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici (BDNCP)",
+        "dataset": "cup_json (CUP→CIG) + archivio storico dei file mensili «CIG» 2019-2026",
+        "canale": "dataset bulk locale (le API live ANAC sono WAF-bloccate su molte reti)",
+        "licenza": "CC BY 4.0",
+        "osservato_il": "2026-11-29T13:28:53Z"
+      },
+      "gare": [
+        {
+          "cig": "7699914A09",
+          "oggetto": null,
+          "importo_lotto": "220000.0",
+          "importo_complessivo_gara": "220000.0",
+          "ente": null,
+          "provincia": null,
+          "tipo_scelta_contraente": null,
+          "esito": "DESERTA",
+          "data_pubblicazione": "2019-01-23",
+          "cpv": null,
+          "pnrr": null,
+          "mese_pubblicazione": "1",
+          "anno_pubblicazione": "2019"
+        }
+      ]
+    },
+    "mop": {
+      "stato": "ok",
+      "conteggio": 1,
+      "costo_previsto_euro": 0.0,
+      "costo_effettivo_euro": 0.0,
+      "stati": [
+        "ATTIVO"
+      ],
+      "titolari": [
+        "AUTORITA' DI SISTEMA PORTUALE DEL MAR TIRRENO CENTRALE"
+      ],
+      "da_cache": false,
+      "fonte": {
+        "titolare": "Ragioneria Generale dello Stato — BDAP",
+        "dataset": "Progetti Opere Pubbliche MOP (snapshot locale)",
+        "canale": "snapshot locale (dump bulk BDAP, rigenerato periodicamente)",
+        "licenza": "CC BY",
+        "osservato_il": "2026-11-29T13:28:53Z"
+      },
+      "opere": [
+        {
+          "cup": "F59F11000100001",
+          "descrizione": "ALLARGAMENTO DELL'IMBOCCATURA DEL PORTO COMMERCIALE DI SALERNO*VIA PORTO COMMERCIALE DI SALERNO*LAVORI DI PROLUNGAMENTO DEL MOLO SOPRAFLUTTO E RESECAZIONE DEL TRATTO FINALE DEL MOLO DI SOTTOFLUTTO",
+          "stato": "ATTIVO",
+          "titolare": "AUTORITA' DI SISTEMA PORTUALE DEL MAR TIRRENO CENTRALE",
+          "ente": "AUTORITA' DI SISTEMA PORTUALE DEL MAR TIRRENO CENTRALE",
+          "natura": "REALIZZAZIONE DI LAVORI PUBBLICI (OPERE ED IMPIANTISTICA)",
+          "date": {},
+          "costi": {
+            "previsti": 0.0,
+            "effettivi": 0.0,
+            "variazione_punti_base": null
+          },
+          "finanziamento": {
+            "statali": 0.0,
+            "europei": 0.0,
+            "territoriali": 0.0,
+            "privati": 0.0,
+            "altri": 23000000.0,
+            "da_reperire": 0.0
+          },
+          "segnali": []
+        }
+      ]
+    },
+    "silos": {
+      "stato": "ok",
+      "conteggio": 1,
+      "costo_previsto_milioni_euro": 23.0,
+      "stati_avanzamento": [
+        "Lavori conclusi"
+      ],
+      "sistemi_infrastrutturali": [
+        "Porti e interporti"
+      ],
+      "fonte": {
+        "titolare": "Camera dei Deputati — Servizio Studi (SILOS)",
+        "dataset": "Sistema Informativo Legge Opere Strategiche — opere/lotti monitorati (infrastrutture strategiche/prioritarie, interventi commissariati, PNRR-PNC)",
+        "canale": "scraping locale delle pagine server-rendered silos.infrastrutturestrategiche.it (nessuna API pubblica)",
+        "licenza": "dati aperti dichiarati dal portale (\"dati in formato di tipo aperto\"), nessuna licenza formale indicata (nessun badge CC-BY)",
+        "osservato_il": "2026-11-29T13:28:53Z"
+      },
+      "opere": [
+        {
+          "cup": "F59F11000100001",
+          "scheda_id": null,
+          "classificazione": null,
+          "denominazione": "Porto di Salerno - Prolungamento del molo sopraflutto e resecazione del tratto finale del molo di sottoflutto",
+          "soggetto_competente": "Autorità di Sistema Portuale del Mar Tirreno Centrale",
+          "sistema_infrastrutturale": "Porti e interporti",
+          "luogo_lavori": "Campania",
+          "stato_avanzamento": "Lavori conclusi",
+          "ultimazione_lavori": "2022",
+          "costo_previsto_milioni_euro": 23.0,
+          "disponibilita_milioni_euro": 23.0,
+          "fabbisogno_milioni_euro": 0.0,
+          "costo_rilevazione_precedente_milioni_euro": 23.0,
+          "rilevazione_corrente": "30 novembre 2025",
+          "rilevazione_precedente": "31 agosto 2024"
+        }
+      ]
+    },
+    "regis": {
+      "stato": "assente",
+      "conteggio": 0,
+      "nota": "CUP non presente nel dataset ReGiS «Progetti del PNRR» (Italia Domani): non è necessariamente una contraddizione rispetto a OpenCUP, i due dataset misurano popolazioni diverse di progetti."
+    },
+    "opencoesione": {
+      "stato": "ok",
+      "conteggio": 1,
+      "finanziamento_pubblico_euro": 23000000.0,
+      "pagamenti_euro": 21240014.55,
+      "stati": [
+        "In corso"
+      ],
+      "cicli_programmazione": [
+        "Ciclo di programmazione 2014-2020"
+      ],
+      "fonte": {
+        "titolare": "OpenCoesione · Dipartimento per le Politiche di Coesione",
+        "url": "https://opencoesione.gov.it",
+        "endpoint": "https://opencoesione.gov.it/it/api/progetti/",
+        "licenza": "CC BY-SA"
+      },
+      "progetti": [
+        {
+          "cup": "F59F11000100001",
+          "titolo": "Porto di Salerno - Lavori di prolungamento del molo di sopraflutto e di salpamento del tratto terminale del molo sottoflutto",
+          "stato": "In corso",
+          "tema": "Trasporti e mobilità",
+          "natura": "REALIZZAZIONE DI LAVORI PUBBLICI (OPERE ED IMPIANTISTICA)",
+          "ciclo_programmazione": "Ciclo di programmazione 2014-2020",
+          "finanziamento_pubblico_euro": 23000000.0,
+          "pagamenti_euro": 21240014.55,
+          "percentuale_avanzamento": "92%",
+          "territori": [
+            "salerno-comune"
+          ],
+          "fonte": "https://opencoesione.gov.it/it/api/progetti/4mtra121115/?format=json"
+        }
+      ]
+    },
+    "opencup": {
+      "stato": "ok",
+      "titolare": "AUTORITA' DI SISTEMA PORTUALE DEL MAR TIRRENO CENTRALE",
+      "stato_progetto": "ATTIVO",
+      "natura": "Lavori pubblici",
+      "area_intervento": "TRASPORTI",
+      "settore_intervento": "INFRASTRUTTURE DI TRASPORTO",
+      "anno_decisione": 2011,
+      "costo_progetto_euro": 20000000.0,
+      "finanziamento_progetto_euro": 20000000.0,
+      "fonte": {
+        "titolare": "OpenCUP (DIPE)",
+        "dataset": "catalogo completo OpenCUP (opendata complessivo)",
+        "licenza": "CC BY",
+        "osservato_il": "2026-11-29T13:28:53Z"
+      }
+    },
+    "localizzazione": {
+      "stato": "ok",
+      "comune": "Salerno",
+      "codice_comune": "065116",
+      "centro_lon": 14.804089,
+      "centro_lat": 40.676514,
+      "precisione": "comune",
+      "multi_comune": false,
+      "n_comuni": 1,
+      "costo_progetto_euro": 20000000.0,
+      "finanziamento_progetto_euro": 20000000.0,
+      "fonte": {
+        "titolare": "OpenCUP (DIPE) + ISPRA IdroGEO",
+        "dataset": "catalogo completo OpenCUP (comune/costo) + confini amministrativi IdroGEO (centro comune)",
+        "licenza": "CC BY (OpenCUP) + AGPL-3.0 (IdroGEO)",
+        "osservato_il": "2026-11-29T13:28:53Z"
+      }
+    },
+    "idrogeo": {
+      "stato": "non_disponibile",
+      "nota": "Comune del progetto non determinabile (nessun comune o più comuni distinti tra le fonti collegate al CUP)."
+    }
+  },
+  "segnali": [
+    {
+      "codice": "monitorato_mop",
+      "livello": "ok",
+      "label": "Il CUP risulta nel monitoraggio MOP (1 opere).",
+      "uso": "watchdog"
+    },
+    {
+      "codice": "monitorato_silos",
+      "livello": "ok",
+      "label": "Il CUP è tra le opere/lotti monitorate dal SILOS (Camera dei Deputati, Servizio Studi): opera strategica con monitoraggio dedicato (1 lotto/i).",
+      "uso": "watchdog"
+    },
+    {
+      "codice": "monitorato_opencoesione",
+      "livello": "ok",
+      "label": "Il CUP è presente su OpenCoesione (1 progetto/i), nessun pagamento registrato finora.",
+      "uso": "watchdog"
+    }
+  ],
+  "cautele": "I segnali richiedono verifica e non provano anomalie: differenze di importo possono essere legittime (lotti, stralci, più gare per un CUP, copertura parziale del PNRR). Le coperture locali (ANAC: mesi dichiarati; MOP: snapshot se presente) limitano i confronti.",
+  "fonte": {
+    "titolare": "Watchdog CUP, verifica incrociata",
+    "canale": "confronto locale PNRR (OpenCUP) + ANAC (BDNCP) + MOP (BDAP) + SILOS (Camera dei Deputati) + ReGiS (Italia Domani, validazione del dato PNRR)",
+    "licenza": "dati originali CC BY / CC BY 4.0 (SILOS senza licenza formale)",
+    "osservato_il": "2026-11-29T13:28:53Z"
+  }
+}

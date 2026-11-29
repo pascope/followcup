@@ -1,0 +1,52 @@
+==============================================================
+DOSSIER CUP B35I10005280009
+==============================================================
+Generato il 2026-11-29 14:28:56 — piattaforma locale.
+I segnali richiedono verifica e non provano anomalie. Dati da fonti ufficiali aperte, licenza indicata per ciascuna sezione (per lo più CC BY / CC BY 4.0; SILOS senza licenza formale).
+
+==============================================================
+VERIFICA INCROCIATA (watchdog)
+==============================================================
+Verdetto: ok — Fonti coerenti
+  [ok] Il CUP è presente su OpenCoesione (1 progetto/i), nessun pagamento registrato finora.
+  fonte pnrr: assente
+  fonte anac: assente
+  fonte mop: assente
+  fonte silos: assente
+  fonte opencoesione: ok · pagamenti effettivi 3 375.00 €
+Cautele: I segnali richiedono verifica e non provano anomalie: differenze di importo possono essere legittime (lotti, stralci, più gare per un CUP, copertura parziale del PNRR). Le coperture locali (ANAC: mesi dichiarati; MOP: snapshot se presente) limitano i confronti.
+
+==============================================================
+PROGRAMMA PNRR (OpenCUP)
+==============================================================
+CUP non trovato nell'estratto PNRR di OpenCUP: nessun legame con i programmi PNRR (esito legittimo).
+Fonte: OpenCUP (DIPE) — dati aperti PNRR · dataset: progetti_cup_pnrr (estratto open data) · licenza: CC BY
+
+==============================================================
+GARE ANAC (BDNCP)
+==============================================================
+CUP non trovato nel dataset ANAC CUP→CIG: nessuna gara BDNCP collegata (esito legittimo).
+Fonte: ANAC — Banca Dati Nazionale Contratti Pubblici (BDNCP) · dataset: cup_json (CUP→CIG) + archivio storico dei file mensili «CIG» 2019-2026 · canale: dataset bulk locale (le API live ANAC sono WAF-bloccate su molte reti) · licenza: CC BY 4.0
+
+==============================================================
+MONITORAGGIO OPERE MOP (BDAP)
+==============================================================
+Nessuna opera MOP trovata.
+Fonte: Ragioneria Generale dello Stato — BDAP · dataset: Progetti Opere Pubbliche MOP (snapshot locale) · canale: snapshot locale (dump bulk BDAP, rigenerato periodicamente) · licenza: CC BY
+
+==============================================================
+SILOS — OPERE/LOTTI STRATEGICI (Camera dei Deputati)
+==============================================================
+CUP non tra le opere/lotti monitorate dal SILOS (elenco chiuso di opere strategiche: esito normale).
+
+==============================================================
+OPENCOESIONE — PAGAMENTI EFFETTIVI (Dipartimento Politiche di Coesione)
+==============================================================
+- "INFORP ""Innovazione e Formazione Professionale""" (indennita)  - CATCR 7 - 1 - Manfredonia (FG) · stato: Concluso
+    finanziamento netto: 3 375.00 € · pagamenti effettivi: 3 375.00 € · avanzamento: 100%
+Fonte: OpenCoesione · Dipartimento per le Politiche di Coesione · licenza: CC BY-SA
+
+==============================================================
+CONTESTO TERRITORIALE — RISCHIO IDROGEOLOGICO (ISPRA IdroGEO)
+==============================================================
+Comune del progetto non determinabile (nessun comune o più comuni distinti collegati al CUP): sezione non disponibile.

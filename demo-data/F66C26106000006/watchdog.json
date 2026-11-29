@@ -1,0 +1,99 @@
+{
+  "query": {
+    "cup": "F66C26106000006"
+  },
+  "osservato_il": "2026-11-29T13:28:57Z",
+  "verdetto": {
+    "livello": "parziale",
+    "label": "Solo anagrafica OpenCUP: nessuna fonte di confronto incrociato disponibile",
+    "segnali": 0
+  },
+  "fonti": {
+    "pnrr": {
+      "stato": "assente",
+      "conteggio": 0,
+      "nota": "CUP non trovato nell'estratto PNRR di OpenCUP: nessun legame con i programmi PNRR (esito legittimo)."
+    },
+    "anac": {
+      "stato": "assente",
+      "conteggio": 0,
+      "cig": null,
+      "nota": "CUP non trovato nel dataset ANAC CUP→CIG: nessuna gara BDNCP collegata (esito legittimo).",
+      "copertura_mesi": []
+    },
+    "mop": {
+      "stato": "assente",
+      "conteggio": 0,
+      "nota": "Nessuna opera MOP per questo CUP (monitoraggio assente o CUP fuori perimetro).",
+      "fonte": {
+        "titolare": "Ragioneria Generale dello Stato — BDAP",
+        "dataset": "Progetti Opere Pubbliche MOP (snapshot locale)",
+        "canale": "snapshot locale (dump bulk BDAP, rigenerato periodicamente)",
+        "licenza": "CC BY",
+        "osservato_il": "2026-11-29T13:28:56Z"
+      }
+    },
+    "silos": {
+      "stato": "assente",
+      "conteggio": 0,
+      "nota": "CUP non tra le opere/lotti monitorate da SILOS (il sistema copre un elenco chiuso di opere strategiche su un universo di centinaia di migliaia di CUP: l'assenza è l'esito normale, non un'anomalia)."
+    },
+    "regis": {
+      "stato": "assente",
+      "conteggio": 0,
+      "nota": "CUP non presente nel dataset ReGiS «Progetti del PNRR» (Italia Domani): non è necessariamente una contraddizione rispetto a OpenCUP, i due dataset misurano popolazioni diverse di progetti."
+    },
+    "opencoesione": {
+      "stato": "assente",
+      "conteggio": 0,
+      "nota": "CUP non presente su OpenCoesione: esito frequente per i CUP PNRR più recenti, non un'anomalia."
+    },
+    "opencup": {
+      "stato": "ok",
+      "titolare": "AGENZIA PER LE EROGAZIONI IN AGRICOLTURA - AGEA",
+      "stato_progetto": "ATTIVO",
+      "natura": "Incentivi",
+      "area_intervento": "AREE PRODUTTIVE",
+      "settore_intervento": "OPERE, IMPIANTI ED ATTREZZATURE PER ATTIVITA' PRODUTTIVE, E LA RICERCA E L'IMPRESA SOCIALE",
+      "anno_decisione": 2026,
+      "costo_progetto_euro": 8303.0,
+      "finanziamento_progetto_euro": 8303.0,
+      "fonte": {
+        "titolare": "OpenCUP (DIPE)",
+        "dataset": "catalogo completo OpenCUP (opendata complessivo)",
+        "licenza": "CC BY",
+        "osservato_il": "2026-11-29T13:28:56Z"
+      }
+    },
+    "localizzazione": {
+      "stato": "ok",
+      "comune": "Forlì",
+      "codice_comune": "040012",
+      "centro_lon": 12.066295,
+      "centro_lat": 44.228461,
+      "precisione": "comune",
+      "multi_comune": false,
+      "n_comuni": 1,
+      "costo_progetto_euro": 8303.0,
+      "finanziamento_progetto_euro": 8303.0,
+      "fonte": {
+        "titolare": "OpenCUP (DIPE) + ISPRA IdroGEO",
+        "dataset": "catalogo completo OpenCUP (comune/costo) + confini amministrativi IdroGEO (centro comune)",
+        "licenza": "CC BY (OpenCUP) + AGPL-3.0 (IdroGEO)",
+        "osservato_il": "2026-11-29T13:28:56Z"
+      }
+    },
+    "idrogeo": {
+      "stato": "non_disponibile",
+      "nota": "Comune del progetto non determinabile (nessun comune o più comuni distinti tra le fonti collegate al CUP)."
+    }
+  },
+  "segnali": [],
+  "cautele": "I segnali richiedono verifica e non provano anomalie: differenze di importo possono essere legittime (lotti, stralci, più gare per un CUP, copertura parziale del PNRR). Le coperture locali (ANAC: mesi dichiarati; MOP: snapshot se presente) limitano i confronti.",
+  "fonte": {
+    "titolare": "Watchdog CUP, verifica incrociata",
+    "canale": "confronto locale PNRR (OpenCUP) + ANAC (BDNCP) + MOP (BDAP) + SILOS (Camera dei Deputati) + ReGiS (Italia Domani, validazione del dato PNRR)",
+    "licenza": "dati originali CC BY / CC BY 4.0 (SILOS senza licenza formale)",
+    "osservato_il": "2026-11-29T13:28:57Z"
+  }
+}

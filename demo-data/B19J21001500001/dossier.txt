@@ -1,0 +1,62 @@
+==============================================================
+DOSSIER CUP B19J21001500001
+==============================================================
+Generato il 2026-11-29 14:28:54 — piattaforma locale.
+I segnali richiedono verifica e non provano anomalie. Dati da fonti ufficiali aperte, licenza indicata per ciascuna sezione (per lo più CC BY / CC BY 4.0; SILOS senza licenza formale).
+
+==============================================================
+VERIFICA INCROCIATA (watchdog)
+==============================================================
+Verdetto: attenzione — Punti da verificare
+  [ok] Importi coerenti: gare ANAC 125% del finanziamento PNRR (56,410 € su 45,000 €).
+  [attenzione] Il CUP non risulta nel monitoraggio MOP (dichiaratamente non esaustivo): possibile buco di monitoraggio: da verificare.
+  fonte pnrr: ok · finanziamento 45 000.00 €
+  fonte anac: ok · gare 56 410.50 €
+  fonte mop: assente
+  fonte silos: assente
+  fonte opencoesione: assente
+Cautele: I segnali richiedono verifica e non provano anomalie: differenze di importo possono essere legittime (lotti, stralci, più gare per un CUP, copertura parziale del PNRR). Le coperture locali (ANAC: mesi dichiarati; MOP: snapshot se presente) limitano i confronti.
+
+==============================================================
+PROGRAMMA PNRR (OpenCUP)
+==============================================================
+- M2C4: Tutela del territorio e della risorsa idrica - I2.2:Interventi per la resilienza, la valorizzazione del territorio e l'efficienza energetica dei Comuni
+    soggetto: COMUNE DI VOGOGNA - VERBANIA - · comune: VOGOGNA · finanziato: 45 000.00 € · stato: Attivo
+Fonte: OpenCUP (DIPE) — dati aperti PNRR · dataset: progetti_cup_pnrr (indice locale) · canale: indice SQLite locale generato dall'estratto open data · licenza: CC BY
+  Confronto ReGiS (Italia Domani): assente — può essere un progetto storico/stralciato nel catalogo OpenCUP, non una contraddizione.
+
+==============================================================
+GARE ANAC (BDNCP)
+==============================================================
+- CIG 87385141E1 · AGGIUDICATA
+    oggetto: n.d.
+    importo lotto: 4 739.70 € · ente: n.d. · provincia: n.d.
+- CIG 87831558CA · AGGIUDICATA
+    oggetto: n.d.
+    importo lotto: 51 670.80 € · ente: n.d. · provincia: n.d.
+Fonte: ANAC — Banca Dati Nazionale Contratti Pubblici (BDNCP) · dataset: cup_json (CUP→CIG) + archivio storico dei file mensili «CIG» 2019-2026 · canale: dataset bulk locale (le API live ANAC sono WAF-bloccate su molte reti) · licenza: CC BY 4.0
+
+==============================================================
+MONITORAGGIO OPERE MOP (BDAP)
+==============================================================
+Nessuna opera MOP trovata.
+Fonte: Ragioneria Generale dello Stato — BDAP · dataset: Progetti Opere Pubbliche MOP (snapshot locale) · canale: snapshot locale (dump bulk BDAP, rigenerato periodicamente) · licenza: CC BY
+
+==============================================================
+SILOS — OPERE/LOTTI STRATEGICI (Camera dei Deputati)
+==============================================================
+CUP non tra le opere/lotti monitorate dal SILOS (elenco chiuso di opere strategiche: esito normale).
+
+==============================================================
+OPENCOESIONE — PAGAMENTI EFFETTIVI (Dipartimento Politiche di Coesione)
+==============================================================
+CUP non presente su OpenCoesione: esito frequente per i CUP PNRR più recenti (copertura storicamente concentrata sui cicli di programmazione precedenti), non un'anomalia.
+
+==============================================================
+CONTESTO TERRITORIALE — RISCHIO IDROGEOLOGICO (ISPRA IdroGEO)
+==============================================================
+Comune: Vogogna
+  Rischio idraulico (P3 elevato): 1.256% popolazione esposta, 11.392% area esposta.
+  Rischio frana (P3 elevato): 3.315% area esposta · frane censite IFFI: 11
+Nota: dato di CONTESTO territoriale indipendente dal CUP — non conferma né smentisce nulla sul progetto specifico.
+Fonte: ISPRA - Istituto Superiore per la Protezione e la Ricerca Ambientale · dataset: IdroGEO - Piano Indicatori di Rischio (PIR) · canale: API REST pubblica (idrogeo.isprambiente.it/api) · licenza: AGPL-3.0

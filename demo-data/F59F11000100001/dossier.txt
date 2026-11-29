@@ -1,0 +1,59 @@
+==============================================================
+DOSSIER CUP F59F11000100001
+==============================================================
+Generato il 2026-11-29 14:28:53 — piattaforma locale.
+I segnali richiedono verifica e non provano anomalie. Dati da fonti ufficiali aperte, licenza indicata per ciascuna sezione (per lo più CC BY / CC BY 4.0; SILOS senza licenza formale).
+
+==============================================================
+VERIFICA INCROCIATA (watchdog)
+==============================================================
+Verdetto: ok — Fonti coerenti
+  [ok] Il CUP risulta nel monitoraggio MOP (1 opere).
+  [ok] Il CUP è tra le opere/lotti monitorate dal SILOS (Camera dei Deputati, Servizio Studi): opera strategica con monitoraggio dedicato (1 lotto/i).
+  [ok] Il CUP è presente su OpenCoesione (1 progetto/i), nessun pagamento registrato finora.
+  fonte pnrr: assente
+  fonte anac: ok · gare 220 000.00 €
+  fonte mop: ok · costo previsto 0.00 €
+  fonte silos: ok · costo previsto 23.00 mln €
+  fonte opencoesione: ok · pagamenti effettivi 21 240 014.55 €
+Cautele: I segnali richiedono verifica e non provano anomalie: differenze di importo possono essere legittime (lotti, stralci, più gare per un CUP, copertura parziale del PNRR). Le coperture locali (ANAC: mesi dichiarati; MOP: snapshot se presente) limitano i confronti.
+
+==============================================================
+PROGRAMMA PNRR (OpenCUP)
+==============================================================
+CUP non trovato nell'estratto PNRR di OpenCUP: nessun legame con i programmi PNRR (esito legittimo).
+Fonte: OpenCUP (DIPE) — dati aperti PNRR · dataset: progetti_cup_pnrr (estratto open data) · licenza: CC BY
+
+==============================================================
+GARE ANAC (BDNCP)
+==============================================================
+- CIG 7699914A09 · DESERTA
+    oggetto: n.d.
+    importo lotto: 220 000.00 € · ente: n.d. · provincia: n.d.
+Fonte: ANAC — Banca Dati Nazionale Contratti Pubblici (BDNCP) · dataset: cup_json (CUP→CIG) + archivio storico dei file mensili «CIG» 2019-2026 · canale: dataset bulk locale (le API live ANAC sono WAF-bloccate su molte reti) · licenza: CC BY 4.0
+
+==============================================================
+MONITORAGGIO OPERE MOP (BDAP)
+==============================================================
+- ALLARGAMENTO DELL'IMBOCCATURA DEL PORTO COMMERCIALE DI SALERNO*VIA PORTO COMMERCIALE DI SALERNO*LAVORI DI PROLUNGAMENTO DEL MOLO SOPRAFLUTTO E RESECAZIONE DEL TRATTO FINALE DEL MOLO DI SOTTOFLUTTO · stato: ATTIVO
+    titolare: AUTORITA' DI SISTEMA PORTUALE DEL MAR TIRRENO CENTRALE · previsto: 0.00 € · effettivo: 0.00 €
+Fonte: Ragioneria Generale dello Stato — BDAP · dataset: Progetti Opere Pubbliche MOP (snapshot locale) · canale: snapshot locale (dump bulk BDAP, rigenerato periodicamente) · licenza: CC BY
+
+==============================================================
+SILOS — OPERE/LOTTI STRATEGICI (Camera dei Deputati)
+==============================================================
+- Porti e interporti · stato avanzamento: Lavori conclusi
+    soggetto competente: Autorità di Sistema Portuale del Mar Tirreno Centrale · luogo: Campania · costo previsto: 23.00 mln €
+Fonte: Camera dei Deputati — Servizio Studi (SILOS) · dataset: Sistema Informativo Legge Opere Strategiche — opere/lotti monitorati (infrastrutture strategiche/prioritarie, interventi commissariati, PNRR-PNC) · canale: scraping locale delle pagine server-rendered silos.infrastrutturestrategiche.it (nessuna API pubblica) · licenza: dati aperti dichiarati dal portale ("dati in formato di tipo aperto"), nessuna licenza formale indicata (nessun badge CC-BY)
+
+==============================================================
+OPENCOESIONE — PAGAMENTI EFFETTIVI (Dipartimento Politiche di Coesione)
+==============================================================
+- Porto di Salerno - Lavori di prolungamento del molo di sopraflutto e di salpamento del tratto terminale del molo sottoflutto · stato: In corso
+    finanziamento netto: 23 000 000.00 € · pagamenti effettivi: 21 240 014.55 € · avanzamento: 92%
+Fonte: OpenCoesione · Dipartimento per le Politiche di Coesione · licenza: CC BY-SA
+
+==============================================================
+CONTESTO TERRITORIALE — RISCHIO IDROGEOLOGICO (ISPRA IdroGEO)
+==============================================================
+Comune del progetto non determinabile (nessun comune o più comuni distinti collegati al CUP): sezione non disponibile.

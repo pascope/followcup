@@ -1,0 +1,389 @@
+{
+  "query": {
+    "cup": "B10J22000000001"
+  },
+  "osservato_il": "2026-11-29T13:28:55Z",
+  "verdetto": {
+    "livello": "attenzione",
+    "label": "Punti da verificare",
+    "segnali": 3
+  },
+  "fonti": {
+    "pnrr": {
+      "stato": "ok",
+      "conteggio": 1,
+      "importo_euro": 1100000.0,
+      "missioni": [
+        "M5"
+      ],
+      "tematiche": [
+        "M5C2: Infrastrutture sociali, famiglie, comunità e terzo settore - I2.2:Piani urbani integrati"
+      ],
+      "soggetti": [
+        "COMUNE DI PIANO DI SORRENTO - NA -"
+      ],
+      "comuni": [
+        "PIANO DI SORRENTO"
+      ],
+      "stati_progetto": [
+        "Attivo"
+      ],
+      "fonte": {
+        "titolare": "OpenCUP (DIPE) — dati aperti PNRR",
+        "dataset": "progetti_cup_pnrr (indice locale)",
+        "canale": "indice SQLite locale generato dall'estratto open data",
+        "licenza": "CC BY",
+        "osservato_il": "2026-11-29T13:28:55Z"
+      },
+      "progetti": [
+        {
+          "cup": "B10J22000000001",
+          "tematica": "M5C2: Infrastrutture sociali, famiglie, comunità e terzo settore - I2.2:Piani urbani integrati",
+          "descrizione_template": null,
+          "soggetto_titolare": "COMUNE DI PIANO DI SORRENTO - NA -",
+          "regione": "CAMPANIA",
+          "provincia": "NAPOLI",
+          "comune": "PIANO DI SORRENTO",
+          "anno_decisione": "2022",
+          "costo": "1100000",
+          "importo_finanziato": "1100000",
+          "stato_progetto": "Attivo",
+          "tipo_progetto": "Progetto Normale"
+        }
+      ]
+    },
+    "anac": {
+      "stato": "ok",
+      "conteggio": 10,
+      "cig": "9945200EA7",
+      "importo_euro": 967110.2,
+      "enti": [],
+      "esiti": [
+        "AGGIUDICATA",
+        "NON È STATO SELEZIONATO NESSUN VINCITORE E LA GARA È CHIUSA."
+      ],
+      "copertura_mesi": [],
+      "fonte": {
+        "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici (BDNCP)",
+        "dataset": "cup_json (CUP→CIG) + archivio storico dei file mensili «CIG» 2019-2026",
+        "canale": "dataset bulk locale (le API live ANAC sono WAF-bloccate su molte reti)",
+        "licenza": "CC BY 4.0",
+        "osservato_il": "2026-11-29T13:28:55Z"
+      },
+      "gare": [
+        {
+          "cig": "9945200EA7",
+          "oggetto": null,
+          "importo_lotto": "21140.36",
+          "importo_complessivo_gara": "21140.36",
+          "ente": null,
+          "provincia": null,
+          "tipo_scelta_contraente": null,
+          "esito": "AGGIUDICATA",
+          "data_pubblicazione": "2023-07-06",
+          "cpv": null,
+          "pnrr": null,
+          "mese_pubblicazione": "7",
+          "anno_pubblicazione": "2023"
+        },
+        {
+          "cig": "9971281164",
+          "oggetto": null,
+          "importo_lotto": "109874.58",
+          "importo_complessivo_gara": "109874.58",
+          "ente": null,
+          "provincia": null,
+          "tipo_scelta_contraente": null,
+          "esito": "AGGIUDICATA",
+          "data_pubblicazione": "2023-07-19",
+          "cpv": null,
+          "pnrr": null,
+          "mese_pubblicazione": "7",
+          "anno_pubblicazione": "2023"
+        },
+        {
+          "cig": "B23BE12222",
+          "oggetto": null,
+          "importo_lotto": "134085.6",
+          "importo_complessivo_gara": "702727.84",
+          "ente": null,
+          "provincia": null,
+          "tipo_scelta_contraente": null,
+          "esito": "NON È STATO SELEZIONATO NESSUN VINCITORE E LA GARA È CHIUSA.",
+          "data_pubblicazione": "2024-06-27",
+          "cpv": null,
+          "pnrr": null,
+          "mese_pubblicazione": "06",
+          "anno_pubblicazione": "2024"
+        },
+        {
+          "cig": "B23BE132F5",
+          "oggetto": null,
+          "importo_lotto": "45450.0",
+          "importo_complessivo_gara": "702727.84",
+          "ente": null,
+          "provincia": null,
+          "tipo_scelta_contraente": null,
+          "esito": "AGGIUDICATA",
+          "data_pubblicazione": "2024-06-27",
+          "cpv": null,
+          "pnrr": null,
+          "mese_pubblicazione": "06",
+          "anno_pubblicazione": "2024"
+        },
+        {
+          "cig": "B23BE143C8",
+          "oggetto": null,
+          "importo_lotto": "13590.6",
+          "importo_complessivo_gara": "702727.84",
+          "ente": null,
+          "provincia": null,
+          "tipo_scelta_contraente": null,
+          "esito": "AGGIUDICATA",
+          "data_pubblicazione": "2024-06-27",
+          "cpv": null,
+          "pnrr": null,
+          "mese_pubblicazione": "06",
+          "anno_pubblicazione": "2024"
+        },
+        {
+          "cig": "B23BE1549B",
+          "oggetto": null,
+          "importo_lotto": "127200.0",
+          "importo_complessivo_gara": "702727.84",
+          "ente": null,
+          "provincia": null,
+          "tipo_scelta_contraente": null,
+          "esito": "AGGIUDICATA",
+          "data_pubblicazione": "2024-06-27",
+          "cpv": null,
+          "pnrr": null,
+          "mese_pubblicazione": "06",
+          "anno_pubblicazione": "2024"
+        },
+        {
+          "cig": "B23BE1656E",
+          "oggetto": null,
+          "importo_lotto": "166600.0",
+          "importo_complessivo_gara": "702727.84",
+          "ente": null,
+          "provincia": null,
+          "tipo_scelta_contraente": null,
+          "esito": "AGGIUDICATA",
+          "data_pubblicazione": "2024-06-27",
+          "cpv": null,
+          "pnrr": null,
+          "mese_pubblicazione": "06",
+          "anno_pubblicazione": "2024"
+        },
+        {
+          "cig": "B23BE17641",
+          "oggetto": null,
+          "importo_lotto": "215801.64",
+          "importo_complessivo_gara": "702727.84",
+          "ente": null,
+          "provincia": null,
+          "tipo_scelta_contraente": null,
+          "esito": "AGGIUDICATA",
+          "data_pubblicazione": "2024-06-27",
+          "cpv": null,
+          "pnrr": null,
+          "mese_pubblicazione": "06",
+          "anno_pubblicazione": "2024"
+        },
+        {
+          "cig": "B47073C93E",
+          "oggetto": null,
+          "importo_lotto": "127260.65",
+          "importo_complessivo_gara": "127260.65",
+          "ente": null,
+          "provincia": null,
+          "tipo_scelta_contraente": null,
+          "esito": "AGGIUDICATA",
+          "data_pubblicazione": "2024-11-26",
+          "cpv": null,
+          "pnrr": null,
+          "mese_pubblicazione": "11",
+          "anno_pubblicazione": "2024"
+        },
+        {
+          "cig": "B89B6CF1E2",
+          "oggetto": null,
+          "importo_lotto": "6106.77",
+          "importo_complessivo_gara": "6106.77",
+          "ente": null,
+          "provincia": null,
+          "tipo_scelta_contraente": null,
+          "esito": "AGGIUDICATA",
+          "data_pubblicazione": "2025-10-14",
+          "cpv": null,
+          "pnrr": null,
+          "mese_pubblicazione": "10",
+          "anno_pubblicazione": "2025"
+        }
+      ]
+    },
+    "mop": {
+      "stato": "assente",
+      "conteggio": 0,
+      "nota": "Nessuna opera MOP per questo CUP (monitoraggio assente o CUP fuori perimetro).",
+      "fonte": {
+        "titolare": "Ragioneria Generale dello Stato — BDAP",
+        "dataset": "Progetti Opere Pubbliche MOP (snapshot locale)",
+        "canale": "snapshot locale (dump bulk BDAP, rigenerato periodicamente)",
+        "licenza": "CC BY",
+        "osservato_il": "2026-11-29T13:28:55Z"
+      }
+    },
+    "silos": {
+      "stato": "assente",
+      "conteggio": 0,
+      "nota": "CUP non tra le opere/lotti monitorate da SILOS (il sistema copre un elenco chiuso di opere strategiche su un universo di centinaia di migliaia di CUP: l'assenza è l'esito normale, non un'anomalia)."
+    },
+    "regis": {
+      "stato": "ok",
+      "conteggio": 1,
+      "finanziamento_totale_euro": 1100000.0,
+      "stati_cup": [
+        "Attivo"
+      ],
+      "stati_fase_iter": [
+        "Progetto con iter concluso"
+      ],
+      "soggetti_attuatori": [
+        "COMUNE DI PIANO DI SORRENTO"
+      ],
+      "fonte": {
+        "titolare": "Presidenza del Consiglio dei Ministri — Italia Domani (dati sourced dalla piattaforma ReGiS)",
+        "dataset": "Progetti del PNRR (7 CSV, uno per Missione M1-M7)",
+        "canale": "download bulk locale dal catalogo open data italiadomani.gov.it (snapshot mensile)",
+        "licenza": "CC BY 4.0",
+        "osservato_il": "2026-11-29T13:28:55Z"
+      },
+      "progetti": [
+        {
+          "cup": "B10J22000000001",
+          "clp": "B10J22000000001",
+          "missione": "M5",
+          "componente": "M5C2",
+          "stato_cup": "Attivo",
+          "stato_avanzamento_progetto": "In Corso",
+          "titolo_progetto": "SHIFTING TO ELECTRIC MOBILITY TERRITORIO COMUNALE VEICOLI ELETTRICI ECOCOMPATIBILI",
+          "finanziamento_totale": "1100000",
+          "finanziamento_pnrr": "589752,73",
+          "finanziamento_pnc": "98939,16",
+          "finanziamento_totale_pubblico": "1100000",
+          "soggetto_attuatore": "COMUNE DI PIANO DI SORRENTO",
+          "progetto_in_essere": "No",
+          "data_inizio_prevista": "22/04/2022",
+          "data_fine_prevista": "30/06/2026",
+          "data_fine_effettiva": null,
+          "data_estrazione": "13/06/2026",
+          "esito_ultima_validazione": "Validato",
+          "stato_fase_iter": "Progetto con iter concluso"
+        }
+      ]
+    },
+    "opencoesione": {
+      "stato": "assente",
+      "conteggio": 0,
+      "nota": "CUP non presente su OpenCoesione: esito frequente per i CUP PNRR più recenti, non un'anomalia."
+    },
+    "opencup": {
+      "stato": "ok",
+      "titolare": "COMUNE DI PIANO DI SORRENTO - NA -",
+      "stato_progetto": "ATTIVO",
+      "natura": "Acquisto di beni",
+      "area_intervento": "TRASPORTI",
+      "settore_intervento": "INFRASTRUTTURE DI TRASPORTO",
+      "anno_decisione": 2022,
+      "costo_progetto_euro": 1100000.0,
+      "finanziamento_progetto_euro": 1100000.0,
+      "fonte": {
+        "titolare": "OpenCUP (DIPE)",
+        "dataset": "catalogo completo OpenCUP (opendata complessivo)",
+        "licenza": "CC BY",
+        "osservato_il": "2026-11-29T13:28:55Z"
+      }
+    },
+    "localizzazione": {
+      "stato": "ok",
+      "comune": "Piano di Sorrento",
+      "codice_comune": "063053",
+      "centro_lon": 14.424258,
+      "centro_lat": 40.627116,
+      "precisione": "comune",
+      "multi_comune": false,
+      "n_comuni": 1,
+      "costo_progetto_euro": 1100000.0,
+      "finanziamento_progetto_euro": 1100000.0,
+      "fonte": {
+        "titolare": "OpenCUP (DIPE) + ISPRA IdroGEO",
+        "dataset": "catalogo completo OpenCUP (comune/costo) + confini amministrativi IdroGEO (centro comune)",
+        "licenza": "CC BY (OpenCUP) + AGPL-3.0 (IdroGEO)",
+        "osservato_il": "2026-11-29T13:28:55Z"
+      }
+    },
+    "idrogeo": {
+      "stato": "ok",
+      "comune": "Piano di Sorrento",
+      "pro_com": 63053,
+      "rischio_idraulico": {
+        "area_kmq_p3_elevata": 0.111,
+        "area_percento_p3_elevata": 1.511,
+        "popolazione_esposta_p3": 322,
+        "popolazione_esposta_percento_p3": 2.479,
+        "famiglie_esposte_p3": 110,
+        "edifici_esposti_p3": 30
+      },
+      "rischio_frana": {
+        "area_kmq_p3_elevata": 0.97,
+        "area_percento_p3_elevata": 13.203,
+        "popolazione_esposta_p3": 193,
+        "popolazione_esposta_percento_p3": 1.546,
+        "frane_censite_iffi": 50
+      },
+      "fonte_pir": {
+        "titolare": "ISPRA - Istituto Superiore per la Protezione e la Ricerca Ambientale",
+        "dataset": "IdroGEO - Piano Indicatori di Rischio (PIR)",
+        "canale": "API REST pubblica (idrogeo.isprambiente.it/api)",
+        "licenza": "AGPL-3.0",
+        "nota": "Dato di contesto territoriale indipendente dal CUP: non conferma né smentisce il progetto, descrive il rischio noto dell'area."
+      },
+      "fonte_iffi": {
+        "titolare": "ISPRA - Istituto Superiore per la Protezione e la Ricerca Ambientale",
+        "dataset": "IdroGEO - Inventario Fenomeni Franosi in Italia (IFFI)",
+        "canale": "API REST pubblica (idrogeo.isprambiente.it/api)",
+        "licenza": "AGPL-3.0",
+        "nota": "Dato di contesto territoriale indipendente dal CUP: non conferma né smentisce il progetto, descrive il rischio noto dell'area."
+      }
+    }
+  },
+  "segnali": [
+    {
+      "codice": "importi_coerenti",
+      "livello": "ok",
+      "label": "Importi coerenti: gare ANAC 88% del finanziamento PNRR (967,110 € su 1,100,000 €).",
+      "uso": "watchdog"
+    },
+    {
+      "codice": "non_monitorato_mop",
+      "livello": "attenzione",
+      "label": "Il CUP non risulta nel monitoraggio MOP (dichiaratamente non esaustivo): possibile buco di monitoraggio: da verificare.",
+      "uso": "watchdog"
+    },
+    {
+      "codice": "pnrr_disallineato_regis",
+      "livello": "attenzione",
+      "label": "Stato PNRR disallineato tra fonti: OpenCUP indica attivo, ReGiS (Italia Domani) indica ['Attivo', 'Progetto con iter concluso']: da verificare.",
+      "uso": "watchdog"
+    }
+  ],
+  "cautele": "I segnali richiedono verifica e non provano anomalie: differenze di importo possono essere legittime (lotti, stralci, più gare per un CUP, copertura parziale del PNRR). Le coperture locali (ANAC: mesi dichiarati; MOP: snapshot se presente) limitano i confronti.",
+  "fonte": {
+    "titolare": "Watchdog CUP, verifica incrociata",
+    "canale": "confronto locale PNRR (OpenCUP) + ANAC (BDNCP) + MOP (BDAP) + SILOS (Camera dei Deputati) + ReGiS (Italia Domani, validazione del dato PNRR)",
+    "licenza": "dati originali CC BY / CC BY 4.0 (SILOS senza licenza formale)",
+    "osservato_il": "2026-11-29T13:28:55Z"
+  }
+}
