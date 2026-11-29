@@ -1,5 +1,4 @@
 {
-  "osservato_il": "2026-11-29",
   "righe": [
     {
       "val": 12124230,
@@ -7,8 +6,7 @@
       "fonte": {
         "titolare": "OpenCUP (DIPE) · opendata complessivo",
         "dataset": "tutti i CUP italiani (catalogo completo)",
-        "licenza": "CC BY",
-        "osservato_il": "2026-11-29"
+        "licenza": "CC BY"
       }
     },
     {
@@ -17,8 +15,7 @@
       "fonte": {
         "titolare": "OpenCUP (DIPE) — dati aperti PNRR",
         "dataset": "progetti_cup_pnrr (estratto open data)",
-        "licenza": "CC BY",
-        "osservato_il": "2026-11-29"
+        "licenza": "CC BY"
       }
     },
     {
@@ -27,8 +24,7 @@
       "fonte": {
         "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici (BDNCP)",
         "dataset": "archivio storico dei file mensili «CIG» (2019-2026)",
-        "licenza": "CC BY 4.0",
-        "osservato_il": "2026-11-29"
+        "licenza": "CC BY 4.0"
       }
     },
     {
@@ -38,8 +34,7 @@
         "titolare": "Ragioneria Generale dello Stato — BDAP",
         "dataset": "Progetti Opere Pubbliche MOP (Totale) + Anagrafe Enti",
         "canale": "snapshot locale (CSV scaricato dal titolare il 04/09/2026)",
-        "licenza": "CC BY",
-        "osservato_il": "2026-11-29"
+        "licenza": "CC BY"
       }
     },
     {
@@ -49,8 +44,7 @@
         "titolare": "Camera dei Deputati — Servizio Studi (SILOS)",
         "dataset": "Sistema Informativo Legge Opere Strategiche — opere/lotti monitorati (infrastrutture strategiche/prioritarie, interventi commissariati, PNRR-PNC)",
         "canale": "scraping locale delle pagine server-rendered silos.infrastrutturestrategiche.it (nessuna API pubblica)",
-        "licenza": "dati aperti dichiarati dal portale (\"dati in formato di tipo aperto\"), nessuna licenza formale indicata (nessun badge CC-BY)",
-        "osservato_il": "2026-11-29"
+        "licenza": "dati aperti dichiarati dal portale (\"dati in formato di tipo aperto\"), nessuna licenza formale indicata (nessun badge CC-BY)"
       }
     }
   ]

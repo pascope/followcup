@@ -414,13 +414,15 @@
   .esempi-demo{padding-top:64px; padding-bottom:64px; text-align:center;}
   .esempi-demo h2{margin-bottom:10px;}
   .demo-hint{font-size:14px; color:var(--muted); line-height:1.6; margin:0 auto 28px; max-width:560px;}
-  .demo-chips{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; max-width:1200px; margin:0 auto; text-align:left;}
-  .demo-chip{display:flex; align-items:center; gap:10px; text-align:left; border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--surface); color:var(--ink); padding:14px 18px; cursor:pointer; font-family:'Inter',sans-serif; transition:border-color var(--dur-instant) var(--ease-out), transform var(--dur-instant) var(--ease-out);}
+  .demo-chips{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; max-width:1200px; margin:0 auto; text-align:left;}
+  @media (max-width:900px){ .demo-chips{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .demo-chips{grid-template-columns:1fr;} }
+  .demo-chip{display:flex; flex-direction:column; align-items:flex-start; gap:8px; text-align:left; min-height:120px; border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--surface); color:var(--ink); padding:16px 18px; cursor:pointer; font-family:'Inter',sans-serif; transition:border-color var(--dur-instant) var(--ease-out), transform var(--dur-instant) var(--ease-out);}
   .demo-chip:hover, .demo-chip:focus-visible{border-color:var(--ink); transform:translateY(-1px);}
   .demo-chip:focus-visible{outline:2px solid var(--ink); outline-offset:2px;}
-  .demo-chip-testo{display:flex; flex-direction:column; gap:2px; min-width:0;}
-  .demo-chip-titolo{font-size:14px; font-weight:600;}
-  .demo-chip-ente{font-size:12px; color:var(--muted);}
+  .demo-chip-testo{display:flex; flex-direction:column; gap:4px; min-width:0; width:100%;}
+  .demo-chip-titolo{font-size:14px; font-weight:600; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+  .demo-chip-ente{font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .demo-elenco-off{font-size:14px; color:var(--muted); line-height:1.6; max-width:480px;}
 
   .downloads{display:flex; gap:12px; margin-top:20px; flex-wrap:wrap;}
@@ -880,12 +882,6 @@ function renderNumeri(righe){
   }
 }
 
-function formattaDataIt(iso){
-  const d = new Date(iso + (iso.length <= 10 ? "T00:00:00Z" : ""));
-  if (isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-}
-
 async function caricaNumeriDemo(){
   const grid = document.getElementById("numeri-grid");
   const fontiBox = document.getElementById("fonti-list");
@@ -893,7 +889,7 @@ async function caricaNumeriDemo(){
     const r = await fetch("demo-data/numeri.json", { cache: "no-store" });
     if (!r.ok) throw new Error("numeri.json non disponibile");
     const dati = await r.json();
-    const nota = `<p class="demo-numeri-nota">Dati reali del ${escapeHtml(formattaDataIt(dati.osservato_il))}, non stimati. Restano fissi qui: si aggiornano da soli solo nel tool completo in locale.</p>`;
+    const nota = `<p class="demo-numeri-nota">Dati reali, non stimati: lettura diretta dei dataset bulk scaricati e indicizzati in locale, non un'invenzione. Il valore resta fisso in questa demo statica finché non si aggiornano i dataset sorgente: il tool completo in locale li rilegge dal vivo, ma il numero cambia solo se cambia il dataset.</p>`;
     renderNumeri(dati.righe || []);
     grid.insertAdjacentHTML("afterend", nota);
   } catch (e) {
