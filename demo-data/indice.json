@@ -1,45 +1,5 @@
 [
   {
-    "cup": "J11H03000180001",
-    "titolo": "Nuovo collegamento Palermo-Catania (alta velocita)",
-    "ente": "Rete Ferroviaria Italiana SpA",
-    "verdetto": {
-      "livello": "attenzione",
-      "label": "Punti da verificare",
-      "segnali": 5
-    }
-  },
-  {
-    "cup": "J74C19000030001",
-    "titolo": "Potenziamento ferroviario, Porto di Trieste",
-    "ente": "Rete Ferroviaria Italiana SpA",
-    "verdetto": {
-      "livello": "attenzione",
-      "label": "Punti da verificare",
-      "segnali": 5
-    }
-  },
-  {
-    "cup": "F59F11000100001",
-    "titolo": "Prolungamento moli portuali",
-    "ente": "Autorita di Sistema Portuale del Mar Tirreno Centrale (Salerno)",
-    "verdetto": {
-      "livello": "ok",
-      "label": "Fonti coerenti",
-      "segnali": 3
-    }
-  },
-  {
-    "cup": "B19J21001500001",
-    "titolo": "Sostituzione impianto di riscaldamento, scuola",
-    "ente": "Comune di Vogogna (VB)",
-    "verdetto": {
-      "livello": "attenzione",
-      "label": "Punti da verificare",
-      "segnali": 2
-    }
-  },
-  {
     "cup": "B10J22000000001",
     "titolo": "Veicoli elettrici comunali",
     "ente": "Comune di Piano di Sorrento (NA)",
@@ -50,13 +10,13 @@
     }
   },
   {
-    "cup": "B35I10005280009",
-    "titolo": "Formazione per il reinserimento lavorativo",
-    "ente": "Regione Puglia (Manfredonia)",
+    "cup": "F59F11000100001",
+    "titolo": "Prolungamento moli portuali",
+    "ente": "Autorita di Sistema Portuale del Mar Tirreno Centrale (Salerno)",
     "verdetto": {
       "livello": "ok",
       "label": "Fonti coerenti",
-      "segnali": 1
+      "segnali": 3
     }
   },
   {
