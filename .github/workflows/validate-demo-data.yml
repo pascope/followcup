@@ -1,0 +1,44 @@
+name: Valida dati demo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Valida i file JSON della demo
+        run: |
+          set -e
+          shopt -s globstar
+          for f in demo-data/**/*.json; do
+            echo "Controllo $f"
+            python3 -m json.tool "$f" > /dev/null
+          done
+          echo "Tutti i JSON sono validi."
+
+      - name: Verifica che ogni CUP in indice.json abbia i file dossier
+        run: |
+          set -e
+          python3 - <<'EOF'
+          import json, sys, pathlib
+
+          indice = json.load(open("demo-data/indice.json", encoding="utf-8"))
+          errori = []
+          for voce in indice:
+              cup = voce["cup"]
+              cartella = pathlib.Path("demo-data") / cup
+              for nome in ("watchdog.json", "dossier.txt", "dossier.pdf", "dossier.docx"):
+                  if not (cartella / nome).is_file():
+                      errori.append(f"{cup}: manca {nome}")
+
+          if errori:
+              print("\n".join(errori))
+              sys.exit(1)
+          print(f"Tutti i {len(indice)} casi demo hanno i file dossier completi.")
+          EOF
