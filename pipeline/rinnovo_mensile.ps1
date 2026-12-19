@@ -32,6 +32,13 @@ function Scrivi([string]$testo) {
 
 function Esegui([string]$titolo, [string[]]$argomenti) {
     Scrivi "== $titolo"
+    # uno script che non c'è si salta: in un repository senza i perimetri (quello pubblico) i passi
+    # che li usano non esistono, e il rinnovo deve poter girare lo stesso
+    $script = $argomenti[0]
+    if (-not (Test-Path (Join-Path $radice $script))) {
+        Scrivi "   ($script non c'è: salto questo passo)"
+        return $true
+    }
     if ($SoloProva) {
         Scrivi ("   (prova) python $($argomenti -join ' ')")
         return $true
@@ -67,18 +74,11 @@ if ($cigNuovi) {
 }
 
 # 3. il ciclo: sentinelle, numeri del mese, flussi, segnali, aste, mappa, controlli e bollettino
-if (-not (Esegui "sentinelle" @("ciclo_mensile.py", "--sentinelle", "--mese", $Mese))) { exit 1 }
-if (-not (Esegui "istantanea" @("ciclo_mensile.py", "--istantanea", "--mese", $Mese))) { exit 1 }
 if (-not (Esegui "flussi" @("flussi.py", "--mesi", "12", "--mese", $Mese))) { exit 1 }
-if (-not (Esegui "segnali incrociati" @("segnali.py", "--mese", $Mese))) { exit 1 }
-if (-not (Esegui "aste mese per mese" @("aste.py", "--mese", $Mese))) { exit 1 }
 if (-not (Esegui "mappa delle fonti" @("mappa_fonti.py", "--mese", $Mese))) { exit 1 }
-if (-not (Esegui "validatori e bollettino" @("ciclo_mensile.py", "--bollettino", "--mese", $Mese))) { exit 1 }
-if (-not (Esegui "pagina pubblica del monitoraggio" @("pagina_monitoraggio.py", "--mese", $Mese))) { exit 1 }
 
 # 4. si mette da parte: il repository privato ha il gancio che rifà la suite dei test
 if (-not $SoloProva) {
-    Scrivi "== commit nel repository privato"
     $repo = Split-Path $radice -Parent
     & git -C $repo add PIPELINE 2>&1 | Out-Null
     $cambiato = & git -C $repo status --porcelain PIPELINE
@@ -96,7 +96,6 @@ if (-not $SoloProva) {
     $pubblico = Join-Path $repo "followcup"
     if (-not (Test-Path $pubblico)) {
         Scrivi "   non c'è la cartella ${pubblico}: salto la pubblicazione (in un clone singolo è normale)"
-    } elseif (-not (Esegui "copia in followcup/pipeline" @("_pubblica_pipeline.py"))) {
         Scrivi "   pubblicazione non riuscita: il mese resta solo in locale"
     } else {
         & git -C $pubblico add -A 2>&1 | Out-Null
@@ -124,7 +123,6 @@ if (-not $SoloProva) {
 }
 
 if ($SoloProva) {
-    Scrivi "   (prova) commit nel repository privato, _pubblica_pipeline.py, commit e push in quello pubblico,"
     Scrivi "   (prova) indice_pubblico.py e pubblica_indice.py (la release con l'indice CUP->CIG)"
 }
 

@@ -93,11 +93,11 @@ DERIVATI = [
                                "la provenienza", "decreti e atti", "quanto vale una misura"),
     ("cup_generati_nazionali.json", "quanti CUP nascono ogni mese in tutta Italia (286 mesi)",
      "archivio OpenCUP completo, campo DATA_GENERAZIONE_CUP", "quanto è grande il flusso dei CUP"),
-    ("cup_generati_perimetri.csv.gz", "i CUP dei perimetri con la loro data di generazione",
-     "estratto OpenCUP dei perimetri", "quanti CUP nuovi nascono nei perimetri"),
+    ("cup_generati_perimetri.csv.gz", "i CUP di un perimetro con la loro data di generazione",
+     "estratto OpenCUP dei perimetri", "quanti CUP nuovi nascono in un perimetro"),
     ("indici/anac_cup/cup_cig.sqlite3", "l'indice CUP→CIG (5,4 milioni di coppie)",
      "fonti/anac/cup.zip, con `costruisci_indici.py`", "—"),
-    ("indici/anac_bando_cig/archivio_gare.sqlite3", "le gare dei CIG dei perimetri, con esito e "
+    ("indici/anac_bando_cig/archivio_gare.sqlite3", "le gare dei CIG collegati a un CUP, con esito e "
      "importo del lotto", "i file mensili ANAC dei CIG, con `costruisci_indici.py`", "—"),
 ]
 
@@ -123,8 +123,8 @@ LIMITI = [
     "**OpenBDAP non è raggiungibile** (19/12/2026): ogni indirizzo — CKAN compreso — restituisce la "
     "pagina del portale con l'avviso di manutenzione straordinaria. La fonte che funziona, quando "
     "c'è, è l'OData proxy.",
-    "**L'archivio OpenCUP completo (3,4 GB) non si tiene**: si tengono l'estratto dei perimetri e i "
-    "conteggi nazionali. È una fonte «a richiesta».",
+    "**L'archivio OpenCUP completo (3,4 GB) non si tiene**: si tengono i conteggi nazionali dei CUP "
+    "nati per mese (6 KB) e, dove servono, gli estratti. È una fonte «a richiesta».",
 ]
 
 
@@ -169,7 +169,7 @@ def freschezza(sent: dict, famiglia: str, sintesi: dict) -> str:
 
 PERCHE_NON_SI_TIENE = {
     "opencup_complessivo": ("archivio OpenCUP completo: 12,2 milioni di CUP × 91 colonne",
-                            "3,4 GB — in locale restano l'estratto dei perimetri e i conteggi nazionali"),
+                            "3,4 GB — in locale restano i conteggi nazionali dei CUP nati per mese (6 KB)"),
     "ispra_pai": ("mosaicatura ISPRA della pericolosità da frana (PAI)",
                   "0,75 GB — serve solo per il controllo geometrico delle frane"),
 }
@@ -178,6 +178,9 @@ PERCHE_NON_SI_TIENE = {
 def main() -> int:
     ap = argparse.ArgumentParser(description="Genera la mappa delle fonti dal catalogo.")
     ap.add_argument("--mese", default=mese_piu_recente())
+    ap.add_argument("--senza-perimetri", action="store_true",
+                    help="non cita i file dei perimetri (per la copia pubblica)")
+    ap.add_argument("--uscita", default=str(USCITA))
     args = ap.parse_args()
 
     manifest = carica(CFG.manifest) or {}
@@ -245,6 +248,10 @@ def main() -> int:
     righe.append("| file | che cos'è | come nasce | a che domanda risponde |")
     righe.append("|---|---|---|---|")
     for nome, che_cosa, come, domanda in DERIVATI:
+        # i file dei perimetri si citano solo se ci sono (in un repository senza perimetri no)
+        if nome.startswith(("perimetri/", "cup_generati_perimetri")) and (args.senza_perimetri
+                                              or not (CFG.perimetri.exists() and list(CFG.perimetri.glob("*.csv")))):
+            continue
         righe.append("| `%s` | %s | %s | %s |" % (nome, che_cosa, come, domanda))
     righe.append("")
 
@@ -259,9 +266,10 @@ def main() -> int:
                  "CC BY 4.0; ISTAT CC BY 3.0 IT; OpenCUP CC BY. I dati restano dei titolari; qui "
                  "si tiene solo quello che serve a rifare i conti.*")
 
-    USCITA.write_text("\n".join(righe) + "\n", encoding="utf-8")
+    uscita = Path(args.uscita)
+    uscita.write_text("\n".join(righe) + "\n", encoding="utf-8")
     print("mappa delle fonti: %s (%d famiglie, %d file)"
-          % (USCITA, len(gruppi), len(file_catalogo)))
+          % (uscita, len(gruppi), len(file_catalogo)))
     return 0
 
 

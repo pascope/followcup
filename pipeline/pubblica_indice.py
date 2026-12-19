@@ -86,10 +86,11 @@ def main() -> int:
     if esiste:
         print("release «%s» già presente: aggiorno" % TAG)
         release_id = r.json()["id"]
-        # gli allegati vecchi si tolgono: della serie mensile si tiene solo l'ultimo e il precedente
+        # gli allegati si tolgono prima di ricaricarli: della serie mensile resta solo il mese in
+        # corso (un file da 67 MB al mese, se no si accumulano), e un file con lo stesso nome non
+        # si può ricaricare senza cancellarlo prima
         for asset in r.json().get("assets", []):
-            vecchio = asset["name"].startswith("cup_cig_") and asset["name"] != file_indice.name
-            if vecchio:
+            if asset["name"].startswith("cup_cig_") or asset["name"] == meta_path.name:
                 d = requests.delete("%s/releases/assets/%s" % (base, asset["id"]), headers=h, timeout=60)
                 print("   tolto l'allegato vecchio %s (HTTP %s)" % (asset["name"], d.status_code))
         e = requests.patch("%s/releases/%s" % (base, release_id), headers=h, timeout=60,

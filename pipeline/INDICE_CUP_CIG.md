@@ -10,10 +10,8 @@ Si scarica dalla pagina delle **release** di questo repository: `cup_cig_2026-12
 |---|---|
 | righe (coppie CUP–CIG) | **5.390.739** |
 | CUP distinti | **1.596.964** |
-| righe che riguardano le tre misure | **30.225** |
-| CUP delle tre misure | **4.611** |
-| peso del file | **67,6 MB** |
-| impronta sha256 | `e51714c9cd793475659d7096c4a2d776ead804f7585e292a50f84f07c4e2d2f1` |
+| peso del file | **67,1 MB** |
+| impronta sha256 | `3f9f42cf3705a6c76129c673ccdc4809b2e511dfdebf9813abdd342ac3be1186` |
 | licenza | ANAC CC BY 4.0 — i dati sono di ANAC |
 | fonte | ANAC, Banca Dati Nazionale dei Contratti Pubblici, dataset «cup» |
 
@@ -23,7 +21,6 @@ Si scarica dalla pagina delle **release** di questo repository: `cup_cig_2026-12
 |---|---|
 | `cup` | codice unico del progetto (15 caratteri) |
 | `cig` | codice identificativo della gara |
-| `misura` | `medie_opere`, `rigenerazione_urbana`, `pui` se il CUP appartiene a una delle tre misure del Ministero dell'interno; vuoto se no |
 
 È un CSV con separatore `;`, compresso con gzip, codifica UTF-8. Si legge con `pandas.read_csv(..., sep=";", dtype=str)` o con `csv` standard.
 
@@ -32,7 +29,7 @@ Si scarica dalla pagina delle **release** di questo repository: `cup_cig_2026-12
 - Dice: per quel CUP **esistono** questi CIG nella banca dati ANAC.
 - Non dice: che quell'appalto sia tutto il progetto. Un CUP può avere più CIG (una gara per lotto, o più gare in anni diversi) e può non averne nessuno (accordo quadro, esecuzione in economia, affidamento sotto soglia senza CIG).
 - Non dice: che quell'appalto abbia un esito. Gli esiti stanno nel dataset «aggiudicazioni», i ribassi e le offerte pure.
-- Non contiene importi: la base d'asta e l'aggiudicato stanno in altre due fonti. I segnali incrociati che li usano sono in `bollettini/AAAA-MM-segnali.md`.
+- Non contiene importi: la base d'asta (archivio ANAC dei bandi) e l'importo aggiudicato (dataset ANAC «aggiudicazioni») stanno in altre due fonti, confrontabili con questo indice tramite il CIG.
 
 ## Come si rifà
 

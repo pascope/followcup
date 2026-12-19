@@ -89,8 +89,8 @@ jobs:
       - name: "I passi elencati dalla prova a vuoto sono tutti quelli attesi"
         shell: powershell
         run: |
-          $attesi = @("scarica_tutte.py --rinnovo", "costruisci_indici.py", "ciclo_mensile.py --sentinelle", `
-                      "ciclo_mensile.py --istantanea", "flussi.py --mesi 12", "ciclo_mensile.py --bollettino")
+          $attesi = @("scarica_tutte.py --rinnovo", "costruisci_indici.py --cosa cup_cig", `
+                      "flussi.py --mesi 12", "mappa_fonti.py --mese", "indice_pubblico.py e pubblica_indice.py")
           $testo = Get-Content "pipeline/logs/*.log" -Raw -Encoding UTF8
           $mancanti = @()
           foreach ($a in $attesi) { if ($testo -notmatch [regex]::Escape($a)) { $mancanti += $a } }

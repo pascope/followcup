@@ -248,25 +248,40 @@ def bollettino(mese: str, flussi: dict, finestra: list) -> Path:
     righe.append("")
     righe.append("*Generato il %s. Conta le cose NUOVE mese per mese.*" % date.today().isoformat())
     righe.append("")
-    righe.append("| mese | CUP generati (Italia) | di cui nei nostri perimetri | CIG pubblicati | aggiudicazioni | importo aggiudicato | SAL emessi |")
-    righe.append("|---|---|---|---|---|---|---|")
+    # la colonna dei perimetri c'è solo se i perimetri ci sono (in un repository senza perimetri
+    # il bollettino dei flussi racconta i numeri nazionali e basta)
+    con_perimetri = bool(flussi.get("cup_generati_perimetri"))
+    testa = "| mese | CUP generati (Italia) |"
+    if con_perimetri:
+        testa += " di cui nei nostri perimetri |"
+    testa += " CIG pubblicati | aggiudicazioni | importo aggiudicato | SAL emessi |"
+    righe.append(testa)
+    righe.append("|---" * testa.count("|", 1, len(testa) - 1) + "|")
     for m in finestra:
-        righe.append("| **%s** | %s | %s | %s | %s | %s M€ | %s |" % (
-            m, it(flussi["cup_generati"].get(m, 0)),
-            it(flussi["cup_generati_perimetri"].get(m, 0)),
+        riga = "| **%s** | %s |" % (m, it(flussi["cup_generati"].get(m, 0)))
+        if con_perimetri:
+            riga += " %s |" % it(flussi["cup_generati_perimetri"].get(m, 0))
+        riga += " %s | %s | %s M€ | %s |" % (
             it(flussi["cig"].get(m, 0)), it(flussi["gare_aggiudicate"].get(m, 0)),
             it((flussi["importo_aggiudicato"].get(m, 0) or 0) / 1e6, 1),
-            it(flussi["sal"].get(m, 0))))
-    righe.append("| **totale** | **%s** | **%s** | **%s** | **%s** | **%s M€** | **%s** |" % (
-        it(sum(flussi["cup_generati"].values())), it(sum(flussi["cup_generati_perimetri"].values())),
+            it(flussi["sal"].get(m, 0)))
+        righe.append(riga)
+    totale = "| **totale** | **%s** |" % it(sum(flussi["cup_generati"].values()))
+    if con_perimetri:
+        totale += " **%s** |" % it(sum(flussi["cup_generati_perimetri"].values()))
+    totale += " **%s** | **%s** | **%s M€** | **%s** |" % (
         it(sum(flussi["cig"].values())), it(sum(flussi["gare_aggiudicate"].values())),
-        it(sum(flussi["importo_aggiudicato"].values()) / 1e6, 1), it(sum(flussi["sal"].values()))))
+        it(sum(flussi["importo_aggiudicato"].values()) / 1e6, 1), it(sum(flussi["sal"].values())))
+    righe.append(totale)
     righe.append("")
     ultimo = finestra[-1]
     righe.append("## L'ultimo mese (%s)" % ultimo)
     righe.append("")
-    righe.append("- **CUP generati**: %s in Italia, di cui %s nei nostri tre perimetri" % (
-        it(flussi["cup_generati"].get(ultimo, 0)), it(flussi["cup_generati_perimetri"].get(ultimo, 0))))
+    if con_perimetri:
+        righe.append("- **CUP generati**: %s in Italia, di cui %s nei nostri tre perimetri" % (
+            it(flussi["cup_generati"].get(ultimo, 0)), it(flussi["cup_generati_perimetri"].get(ultimo, 0))))
+    else:
+        righe.append("- **CUP generati**: %s in Italia" % it(flussi["cup_generati"].get(ultimo, 0)))
     righe.append("- **CIG pubblicati**: %s" % it(flussi["cig"].get(ultimo, 0)))
     righe.append("- **gare aggiudicate**: %s, per %s M€" % (
         it(flussi["gare_aggiudicate"].get(ultimo, 0)),

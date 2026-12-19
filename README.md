@@ -114,69 +114,37 @@ Per chi è curioso di come è fatta questa demo:
   segnali, che ogni fonte presenti la sua attribuzione, che i numeri siano in formato italiano e che il
   dossier dica le stesse cose del JSON.
 
-## `pipeline/` — il monitoraggio mensile, questo sì con dentro il codice
+## `pipeline/` — le fonti pubbliche, gli indici, i controlli
 
-Oltre alla demo, il repository contiene la **pipeline di monitoraggio** con cui si sorvegliano i CUP
-dei fondi per la finanza locale del Ministero dell'interno (medie opere, rigenerazione urbana, piani
-urbani integrati): si scaricano le fonti pubbliche, si calcolano i numeri del mese, si scrive un
-bollettino di **che cosa è cambiato**, e prima di pubblicarlo una batteria di controlli decide se i
-numeri si possono dire.
+Oltre alla demo, il repository contiene lo **scaffale dei dati** su cui il progetto sta in piedi:
+si scaricano le fonti pubbliche sui contratti e sui progetti italiani, si costruiscono due indici,
+si pubblica il legame **CUP → CIG**, e prima di dire un numero una batteria di controlli decide se
+il numero si può dire.
 
-- `pipeline/` è **autosufficiente**: gli indici (CUP→CIG e archivio dei bandi, 1,2 GB in tutto) si
-  ricostruiscono dalle fonti con `costruisci_indici.py`. Provato il 19/12/2026: indice CUP→CIG in 65
-  secondi, archivio dei bandi in 9 minuti, e l'istantanea di dicembre rifatta così, da zero, è quella
-  pubblicata qui.
 - `pipeline/LEGGIMI.md` — che cosa fa, come si lancia, quali fonti usa (con licenza), che cosa non è
   incluso (le fonti grezze: 2,3 GB, si riscaricano dal catalogo `manifest.json` con URL e sha256).
-- `pipeline/istantanee/` e `pipeline/bollettini/` — i numeri di giugno e dicembre 2026 e il
-  bollettino del mese, con l'esito dei 17 controlli in `validazione.json`. Sono **aggregati di fonti
-  pubbliche** (ANAC, Italia Domani, OpenCUP, decreti del Ministero dell'interno) sui CUP degli allegati
-  ai decreti, che sono elencati in `pipeline/perimetri/`: si possono rifare da zero con gli script qui
-  dentro. L'unico dato che non si ripubblica è l'importo per CUP delle medie opere, che viene da un file
-  di monitoraggio dell'ufficio: di quello c'è solo il totale del perimetro, con la provenienza scritta.
-- `pipeline/validatori.py` con `prova_validatori.py` — i controlli e le loro 14 prove: un controllo
-  rosso blocca il bollettino, e le prove dicono che i controlli prendono davvero gli errori.
+- `pipeline/MAPPA_FONTI.md` — la mappa delle fonti, **generata dal catalogo**: 105 file in 13
+  famiglie, che cosa ci si prende da ognuna, a che domanda risponde, licenza, cadenza, freschezza,
+  e i limiti noti.
+- **L'indice CUP → CIG** — 5,4 milioni di coppie in un CSV compresso (67 MB), fra gli allegati
+  della release [`indice-cup-cig`](https://github.com/pascope/followcup/releases/tag/indice-cup-cig),
+  con l'impronta sha256 e la pagina di metodo `pipeline/INDICE_CUP_CIG.md`. Si rifà in meno di due
+  minuti dalle fonti.
+- `pipeline/validatori.py` con `prova_validatori.py` — **21 controlli** e **18 prove**: un controllo
+  rosso blocca la pubblicazione, e le prove dicono che i controlli prendono davvero gli errori
+  (costruiscono dati sbagliati apposta e verificano che vengano fermati).
+- `pipeline/` è **autosufficiente**: gli indici (CUP→CIG e archivio dei bandi, 1,2 GB) si
+  ricostruiscono dalle fonti con `costruisci_indici.py`.
 - **Il rinnovo gira sul computer, non in cloud**: provato il 19/12/2026 con GitHub Actions — i server
-  di ANAC rispondono **403** ai runner di GitHub e il sito di Italia Domani non risponde affatto (102
-  file su 105 irraggiungibili da lì, scarica solo ISTAT). Quindi il rinnovo è
-  `pipeline/rinnovo_mensile.ps1`, il 5 di ogni mese alle 18:00, e il cloud fa da **sentinella**:
-  `.github/workflows/controllo-mensile.yml`, il 6, guarda se il mese è pubblicato qui e, se manca,
-  apre una segnalazione con le istruzioni. Il rinnovo chiede al server la firma di ogni file (byte
-  trasferiti e data di modifica) e riscarica solo ciò che è cambiato.
-- **Il turno del computer** sta in `pipeline/rinnovo_mensile.ps1` e `pipeline/pianifica_mensile.ps1`:
-  orchestrazione con registro per mese, stop al primo passo che fallisce, prova a vuoto
-  (`-SoloProva`), registrazione in Utilità di pianificazione con trigger mensile e recupero se il
-  computer era spento. Sono script di Windows e il controllo automatico `pipeline-windows` li esegue
-  in sola lettura su `windows-latest` a ogni push. Accanto c'è `confronta_istantanee.py`, che
-  confronta due istantanee campo per campo.
-- La libreria `FollowCUP` qui sopra (il confronto per singolo CUP) resta **privata**, come detto
-  sopra: quello che è pubblico è la demo e questo monitoraggio mensile.
+  di ANAC rispondono **403** ai runner di GitHub e il sito di Italia Domani non risponde affatto
+  (102 file su 105 irraggiungibili da lì, scarica solo ISTAT). Il rinnovo è
+  `pipeline/rinnovo_mensile.ps1` (pianificato il 5 di ogni mese alle 18:00), e il cloud fa da
+  **sentinella**: `.github/workflows/controllo-mensile.yml`, il 6, guarda se il mese è stato fatto e,
+  se manca, apre una segnalazione. I due script di Windows li esegue in sola lettura il controllo
+  `pipeline-windows` su `windows-latest` a ogni push.
 
-### La pagina del monitoraggio
-
-**https://pascope.github.io/followcup/monitoraggio.html** — i numeri del mese in una pagina che
-si legge: le tre misure, che cosa è cambiato dal mese prima, i flussi con il grafico dei CIG
-pubblicati mese per mese, i segnali incrociati, il bando e l'aggiudicazione. La genera
-`pipeline/pagina_monitoraggio.py` dai JSON del mese: niente JavaScript, niente librerie esterne, si
-apre anche da sola. Il collegamento c'è anche dalla pagina della demo.
-
-### Le quattro cose che produce ogni mese
-
-Oltre al bollettino, il rinnovo lascia quattro prodotti. Ognuno ha il suo script, il suo file e i
-suoi controlli:
-
-| prodotto | dove | che cosa risponde |
-|---|---|---|
-| **Segnali incrociati** | `pipeline/bollettini/AAAA-MM-segnali.md` | dove le fonti non dicono la stessa cosa: CUP finanziati senza nessuna gara, gare senza esito, CIG aggiudicati senza stato di avanzamento, SAL senza pagamenti, costo OpenCUP diverso dal decreto, CUP assenti da OpenCUP. Per misura e per regione, ognuno con la frase di che cosa **non** vuol dire |
-| **Dal bando all'aggiudicazione** | `pipeline/bollettini/AAAA-MM-aste.md` | base d'asta, aggiudicato, ribasso medio e mediano, offerte — per misura, per mese di pubblicazione del bando, per classe d'importo |
-| **La mappa delle fonti** | `pipeline/MAPPA_FONTI.md` | i 105 file in locale: che cosa ci si prende, a che domanda risponde, licenza, cadenza, freschezza; le fonti non tenute; i file derivati; i limiti noti e le trappole |
-| **L'indice pubblico CUP→CIG** | release «indice-cup-cig» + `pipeline/INDICE_CUP_CIG.md` | il legame CUP→CIG in un CSV compresso (5,4 milioni di coppie, 67 MB) con la colonna della misura, l'impronta sha256 e la pagina di metodo |
-
-I segnali non attribuiscono colpe: dicono dove guardare. Accanto a ognuno c'è scritto che cosa non
-vuol dire — un CUP senza CIG può avere i lavori in economia, un CIG senza SAL può avere una
-comunicazione che non è ancora arrivata — e ci sono i numeri che servono a leggere gli altri: per
-esempio la copertura degli stati di avanzamento, che è bassa (2,3 % dei CIG per le medie opere,
-7,5 % per i PUI, 9 % per la rigenerazione urbana).
+Che cosa **non** sta qui: i numeri delle misure del Ministero dell'interno (perimetri, bollettini,
+segnali) — sono il lavoro dell'ufficio e vivono nel repository privato. Qui c'è la macchina.
 
 ## Vuoi contribuire, o rifarlo a casa tua
 

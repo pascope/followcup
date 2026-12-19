@@ -3,15 +3,14 @@
 
 Che cos'è. Nel dataset ANAC «cup» ogni riga è una coppia CUP–CIG: dice quali gare stanno sotto
 un progetto finanziato. Nessuno lo pubblica in una forma comoda: qui diventa un CSV compresso con
-tre colonne — `cup`, `cig`, `misura` — dove `misura` dice se quel CUP appartiene a una delle tre
-misure del Ministero dell'interno (medie opere, rigenerazione urbana, PUI) e vuoto se no.
+due colonne, `cup` e `cig`.
 
 Come nasce. Dalle fonti che stanno in `fonti/anac/cup.zip` (dataset ANAC «cup», licenza CC BY 4.0),
-con `costruisci_indici.py`; qui si aggiunge la colonna della misura e si scrive il file.
+con `costruisci_indici.py`; qui si scrive il file compresso e la pagina di metodo.
 
 Uso: python indice_pubblico.py [--mese 2026-12] [--cartella dist]
 Scrive nella cartella di uscita:
-  cup_cig_AAAAMM.csv.gz       l'indice (cup;cig;misura)
+  cup_cig_AAAAMM.csv.gz       l'indice (cup;cig)
   INDICE_CUP_CIG.json         che cos'è, quanti record, impronta sha256, data
   INDICE_CUP_CIG.md           la pagina di metodo (va nel repository)
 """
@@ -31,11 +30,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from configura import CFG  # noqa: E402
 
 PIPE = Path(__file__).resolve().parent
-PROGRAMMI = {"01_Medie_opere_comma139": "medie_opere",
-             "02_Rigenerazione_urbana": "rigenerazione_urbana",
-             "03_PUI": "pui"}
-NOMI = {"medie_opere": "Medie opere (comma 139)", "rigenerazione_urbana": "Rigenerazione urbana",
-        "pui": "Piani Urbani Integrati"}
 
 
 def sha256(percorso: Path) -> str:
@@ -44,21 +38,6 @@ def sha256(percorso: Path) -> str:
         for blocco in iter(lambda: fh.read(4 << 20), b""):
             h.update(blocco)
     return h.hexdigest()
-
-
-def misura_di_cup() -> dict:
-    """Da CUP a misura, per i CUP dei tre perimetri."""
-    cup_misura = {}
-    for nome_prog, chiave in PROGRAMMI.items():
-        percorso = CFG.perimetri / ("%s.csv" % nome_prog)
-        if not percorso.exists():
-            continue
-        with open(percorso, encoding="utf-8-sig", newline="") as fh:
-            for r in csv.DictReader(fh, delimiter=";"):
-                c = (r.get("cup") or "").strip()
-                if c:
-                    cup_misura[c] = chiave
-    return cup_misura
 
 
 def main() -> int:
@@ -75,26 +54,20 @@ def main() -> int:
     csv_gz = uscita_dir / ("cup_cig_%s.csv.gz" % args.mese)
 
     print("perimetri…")
-    cup_misura = misura_di_cup()
-    print("   %d CUP nei tre perimetri" % len(cup_misura))
 
     print("indice: %s" % CFG.cup_cig)
     con = sqlite3.connect("file:%s?mode=ro" % CFG.cup_cig, uri=True)
     righe = 0
-    con_misura = 0
     cup_distinti = set()
     with gzip.open(csv_gz, "wt", encoding="utf-8", newline="", compresslevel=9) as fh:
         w = csv.writer(fh, delimiter=";")
-        w.writerow(["cup", "cig", "misura"])
+        w.writerow(["cup", "cig"])
         for cup, cig in con.execute("select cup, cig from cup_cig"):
             if not cup or not cig:
                 continue
-            m = cup_misura.get(cup, "")
-            if m:
-                con_misura += 1
             cup_distinti.add(cup)
             righe += 1
-            w.writerow([cup, cig, m])
+            w.writerow([cup, cig])
             if righe % 1_000_000 == 0:
                 print("   %s coppie scritte" % format(righe, ","))
     con.close()
@@ -103,12 +76,9 @@ def main() -> int:
     byte = csv_gz.stat().st_size
     meta = {
         "cosa": "indice CUP→CIG: per ogni CUP i CIG delle sue gare",
-        "colonne": ["cup", "cig", "misura"],
-        "valori_di_misura": ["medie_opere", "rigenerazione_urbana", "pui", ""],
+        "colonne": ["cup", "cig"],
         "righe": righe,
         "cup_distinti": len(cup_distinti),
-        "righe_con_misura": con_misura,
-        "cup_con_misura": len(cup_misura),
         "file": csv_gz.name,
         "byte": byte,
         "sha256": impronta,
@@ -149,8 +119,6 @@ def pagina(meta: dict) -> str:
     righe.append("|---|---|")
     righe.append("| righe (coppie CUP–CIG) | **%s** |" % it(meta["righe"]))
     righe.append("| CUP distinti | **%s** |" % it(meta["cup_distinti"]))
-    righe.append("| righe che riguardano le tre misure | **%s** |" % it(meta["righe_con_misura"]))
-    righe.append("| CUP delle tre misure | **%s** |" % it(meta["cup_con_misura"]))
     righe.append("| peso del file | **%s MB** |" % it(meta["byte"] / 1e6, 1))
     righe.append("| impronta sha256 | `%s` |" % meta["sha256"])
     righe.append("| licenza | ANAC CC BY 4.0 — i dati sono di ANAC |")
@@ -162,8 +130,6 @@ def pagina(meta: dict) -> str:
     righe.append("|---|---|")
     righe.append("| `cup` | codice unico del progetto (15 caratteri) |")
     righe.append("| `cig` | codice identificativo della gara |")
-    righe.append("| `misura` | `medie_opere`, `rigenerazione_urbana`, `pui` se il CUP appartiene a una "
-                 "delle tre misure del Ministero dell'interno; vuoto se no |")
     righe.append("")
     righe.append("È un CSV con separatore `;`, compresso con gzip, codifica UTF-8. Si legge con "
                  "`pandas.read_csv(..., sep=\";\", dtype=str)` o con `csv` standard.")
@@ -176,8 +142,9 @@ def pagina(meta: dict) -> str:
                  "quadro, esecuzione in economia, affidamento sotto soglia senza CIG).")
     righe.append("- Non dice: che quell'appalto abbia un esito. Gli esiti stanno nel dataset «aggiudicazioni», "
                  "i ribassi e le offerte pure.")
-    righe.append("- Non contiene importi: la base d'asta e l'aggiudicato stanno in altre due fonti. "
-                 "I segnali incrociati che li usano sono in `bollettini/AAAA-MM-segnali.md`.")
+    righe.append("- Non contiene importi: la base d'asta (archivio ANAC dei bandi) e l'importo "
+                 "aggiudicato (dataset ANAC «aggiudicazioni») stanno in altre due fonti, confrontabili "
+                 "con questo indice tramite il CIG.")
     righe.append("")
     righe.append("## Come si rifà")
     righe.append("")

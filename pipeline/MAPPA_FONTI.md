@@ -26,7 +26,7 @@ Che cosa usa il monitoraggio CUP, da dove viene, a che domanda risponde e quanto
 
 | fonte | che cos'è | perché non si tiene | peso | licenza |
 |---|---|---|---|---|
-| **opencup_complessivo** | archivio OpenCUP completo: 12,2 milioni di CUP × 91 colonne | 3,4 GB — in locale restano l'estratto dei perimetri e i conteggi nazionali | 3,41 GB | CC BY |
+| **opencup_complessivo** | archivio OpenCUP completo: 12,2 milioni di CUP × 91 colonne | 3,4 GB — in locale restano i conteggi nazionali dei CUP nati per mese (6 KB) | 3,41 GB | CC BY |
 | **ispra_pai** | mosaicatura ISPRA della pericolosità da frana (PAI) | 0,75 GB — serve solo per il controllo geometrico delle frane | 0,75 GB | CC BY |
 
 Si riscaricano quando servono: l'indirizzo e l'impronta stanno nel catalogo. La sentinella controlla se sono cambiate senza scaricarle.
@@ -35,12 +35,9 @@ Si riscaricano quando servono: l'indirizzo e l'impronta stanno nel catalogo. La 
 
 | file | che cos'è | come nasce | a che domanda risponde |
 |---|---|---|---|
-| `perimetri/*.csv` | i CUP dei tre perimetri (medie opere, rigenerazione urbana, PUI), con regione e importo dove sta nell'allegato | gli allegati ai decreti del Ministero dell'interno | che cosa finanziano le tre misure |
-| `perimetri/_totali.json` | l'importo del perimetro quando non si ricava dai singoli CUP, con la provenienza | decreti e atti | quanto vale una misura |
 | `cup_generati_nazionali.json` | quanti CUP nascono ogni mese in tutta Italia (286 mesi) | archivio OpenCUP completo, campo DATA_GENERAZIONE_CUP | quanto è grande il flusso dei CUP |
-| `cup_generati_perimetri.csv.gz` | i CUP dei perimetri con la loro data di generazione | estratto OpenCUP dei perimetri | quanti CUP nuovi nascono nei perimetri |
 | `indici/anac_cup/cup_cig.sqlite3` | l'indice CUP→CIG (5,4 milioni di coppie) | fonti/anac/cup.zip, con `costruisci_indici.py` | — |
-| `indici/anac_bando_cig/archivio_gare.sqlite3` | le gare dei CIG dei perimetri, con esito e importo del lotto | i file mensili ANAC dei CIG, con `costruisci_indici.py` | — |
+| `indici/anac_bando_cig/archivio_gare.sqlite3` | le gare dei CIG collegati a un CUP, con esito e importo del lotto | i file mensili ANAC dei CIG, con `costruisci_indici.py` | — |
 
 ## Limiti noti e trappole
 
@@ -51,7 +48,7 @@ Si riscaricano quando servono: l'indirizzo e l'impronta stanno nel catalogo. La 
 - **ANAC risponde vuoto agli agenti utente corti** (269 byte di pagina): serve una stringa da browser, altrimenti si scarica un file vuoto senza nessun errore.
 - **ANAC e Italia Domani non rispondono ai server in cloud**: il 19/12/2026, provando a far girare il rinnovo su GitHub Actions, ANAC ha risposto 403 e il sito di Italia Domani non ha risposto. Su 105 file del catalogo, da lì 102 erano irraggiungibili; scaricava solo ISTAT. Il rinnovo perciò si fa da una rete normale, non da un datacenter.
 - **OpenBDAP non è raggiungibile** (19/12/2026): ogni indirizzo — CKAN compreso — restituisce la pagina del portale con l'avviso di manutenzione straordinaria. La fonte che funziona, quando c'è, è l'OData proxy.
-- **L'archivio OpenCUP completo (3,4 GB) non si tiene**: si tengono l'estratto dei perimetri e i conteggi nazionali. È una fonte «a richiesta».
+- **L'archivio OpenCUP completo (3,4 GB) non si tiene**: si tengono i conteggi nazionali dei CUP nati per mese (6 KB) e, dove servono, gli estratti. È una fonte «a richiesta».
 
 ---
 

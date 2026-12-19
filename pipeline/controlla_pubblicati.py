@@ -24,16 +24,16 @@ def main() -> int:
     args = ap.parse_args()
 
     if not V.ISTANTANEE.exists():
-        print("non c'è la cartella delle istantanee: %s" % V.ISTANTANEE)
-        return 1
+        print("non c'è la cartella delle istantanee: %s — niente da controllare." % V.ISTANTANEE)
+        return 0
     mesi = [p.name for p in sorted(V.ISTANTANEE.iterdir())
             if p.is_dir() and re.match(r"\d{4}-\d{2}$", p.name)
             and (p / "sintesi.json").exists()]
     if args.mese:
         mesi = [m for m in mesi if m == args.mese]
     if not mesi:
-        print("nessuna istantanea da controllare")
-        return 1
+        print("nessuna istantanea con una sintesi: niente da controllare.")
+        return 0
 
     rossi_totali = 0
     for mese in mesi:

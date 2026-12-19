@@ -5,9 +5,6 @@
   "cup_cig": "indici/anac_cup/cup_cig.sqlite3",
   "gare": "indici/anac_bando_cig/archivio_gare.sqlite3"
  },
- "perimetri": "perimetri",
- "istantanee": "istantanee",
- "bollettini": "bollettini",
  "manifest": "manifest.json",
  "sentinelle": "sentinelle.json"
 }
