@@ -17,8 +17,10 @@ vedere in fretta se i dati che ha davanti dicono la stessa cosa.
 
 ## Cos'è questo repository: la demo, non il tool
 
-Questo repository contiene **solo la demo statica** per GitHub Pages: niente server, solo **3 casi reali già
-verificati e precaricati** (uno per ciascun esito possibile).
+Questo repository contiene **la demo statica** per GitHub Pages: niente server, solo **3 casi reali già
+verificati e precaricati** (uno per ciascun esito possibile). In più, dalla cartella `pipeline/`, contiene il
+**monitoraggio mensile** dei CUP delle tre misure del Ministero dell'interno: codice, controlli, numeri e
+bollettini — descritto più sotto.
 
 > **La demo mostra confronti già generati e salvati** in `demo-data/`, prodotti da un'istanza locale del tool
 > completo. **Non** interroga le banche dati mentre la usi e **non** permette di analizzare un CUP arbitrario:
@@ -123,7 +125,11 @@ numeri si possono dire.
 - `pipeline/LEGGIMI.md` — che cosa fa, come si lancia, quali fonti usa (con licenza), che cosa non è
   incluso (le fonti grezze: 2 GB, si riscaricano dal catalogo `manifest.json` con URL e sha256).
 - `pipeline/istantanee/` e `pipeline/bollettini/` — i numeri di giugno e dicembre 2026 e il
-  bollettino del mese, con l'esito dei 17 controlli in `validazione.json`.
+  bollettino del mese, con l'esito dei 17 controlli in `validazione.json`. Sono **aggregati di fonti
+  pubbliche** (ANAC, Italia Domani, OpenCUP, decreti del Ministero dell'interno) sui CUP degli allegati
+  ai decreti, che sono elencati in `pipeline/perimetri/`: si possono rifare da zero con gli script qui
+  dentro. L'unico dato che non si ripubblica è l'importo per CUP delle medie opere, che viene da un file
+  di monitoraggio dell'ufficio: di quello c'è solo il totale del perimetro, con la provenienza scritta.
 - `pipeline/validatori.py` con `prova_validatori.py` — i controlli e le loro 12 prove: un controllo
   rosso blocca il bollettino, e le prove dicono che i controlli prendono davvero gli errori.
 - La libreria `FollowCUP` qui sopra (il confronto per singolo CUP) resta **privata**, come detto
