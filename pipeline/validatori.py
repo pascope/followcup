@@ -344,7 +344,9 @@ def controlla_flussi(mese: str) -> list:
     # 5. i CUP generati devono essere CUP, non righe: la somma dei mesi deve dare il totale dei
     #    CUP distinti scritto nel file dei conteggi. È l'errore del 19/12/2026 (i numeri del 2026
     #    erano gonfiati di quasi il doppio perché si contavano le righe dell'archivio OpenCUP).
-    percorso = FONTI / "opencup" / "cup_generati_nazionali.json"
+    percorsi = [FONTI / "opencup" / "cup_generati_nazionali.json",
+                PIPE / "cup_generati_nazionali.json"]
+    percorso = next((p for p in percorsi if p.exists()), percorsi[0])
     conteggi = leggi_json(percorso)
     if not conteggi:
         esiti.append(voce("cup_generati_coerenti", ATTENZIONE,

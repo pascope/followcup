@@ -12,9 +12,10 @@ numeri del mese sono in `istantanee/`, il bollettino in `bollettini/`.
 ## Come si usa
 
 ```powershell
-pip install requests duckdb
+pip install -r requirements.txt    # requests e duckdb, nient'altro
 
-python scarica_tutte.py            # scarica le fonti (ANAC, Italia Domani, ISTAT, OpenCUP)
+python scarica_tutte.py            # scarica le fonti (ANAC, Italia Domani, ISTAT)
+python scarica_tutte.py --rinnovo  # oppure: chiede al server se sono cambiate e scarica solo quelle
 python costruisci_indici.py        # i due indici SQLite dalle fonti appena scaricate
 python ciclo_mensile.py --sentinelle   # che cosa dichiarano le fonti (versioni, mesi nuovi, decreti)
 python ciclo_mensile.py --istantanea   # i numeri chiave delle tre misure -> istantanee/AAAAMM/
@@ -22,12 +23,25 @@ python ciclo_mensile.py --bollettino   # controlli, confronto col mese prima, bo
 python flussi.py --mesi 12         # che cosa è NUOVO mese per mese (CUP, CIG, gare, SAL)
 python validatori.py --mese 2026-12    # i controlli a mano
 python controlla_pubblicati.py     # i numeri pubblicati in istantanee/: si può fare anche senza fonti
-python prova_validatori.py         # 12 prove: i validatori prendono gli errori?
+python prova_validatori.py         # 14 prove: i validatori prendono gli errori?
 ```
 
-Il primo giro è lungo (le fonti sono circa 2 GB, gli indici una ventina di minuti). Dopo, un
+Il primo giro è lungo (le fonti sono circa 2,3 GB, gli indici una decina di minuti). Dopo, un
 ciclo mensile è questione di minuti. Non serve altro: `config.json` dice dove stanno le cose e
 tutti i percorsi sono relativi a questa cartella.
+
+## Si rinnova da solo, ogni mese
+
+`.github/workflows/rinnovo-mensile.yml` fa partire il ciclo **il 5 di ogni mese**: `scarica_tutte.py
+--rinnovo` (domanda al server per ogni fonte: se la firma — byte trasferiti e data di modifica —
+non è cambiata non si scarica niente, se è cambiata si riscarica solo quello), poi
+`costruisci_indici.py`, sentinelle, istantanea, flussi, validatori, bollettino. Se tutto va bene
+apre una **pull request** con i numeri del mese: si guarda e si approva. Se un controllo è rosso il
+bollettino non viene scritto e il lavoro fallisce, quindi non arriva nessuna proposta. Si può
+lanciare a mano da Actions → «Rinnovo mensile dei dati» → *Run workflow*.
+
+Il rinnovo non riscarica per forza: la prima volta registra la firma di ogni file senza scaricare
+nulla, e dai mesi dopo scarica solo ciò che è cambiato. L'esito sta in `fonti/novita.json`.
 
 ## Le fonti (tutte pubbliche)
 

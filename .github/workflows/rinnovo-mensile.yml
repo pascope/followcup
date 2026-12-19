@@ -1,0 +1,76 @@
+name: Rinnovo mensile dei dati
+
+# Il 5 di ogni mese, alle 6:20 UTC: scarica le fonti (solo quelle cambiate), ricostruisce gli
+# indici, rifà i numeri del mese e il bollettino, e propone il risultato con una pull request.
+# Si può lanciare anche a mano da Actions -> «Rinnovo mensile dei dati» -> Run workflow.
+
+on:
+  schedule:
+    - cron: "20 6 5 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  rinnovo:
+    name: Rinnovo del mese
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Dipendenze
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Mese di lavoro
+        id: mese
+        run: echo "mese=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+
+      - name: "1. Fonti: si chiede al server che cosa è cambiato"
+        run: python pipeline/scarica_tutte.py --rinnovo
+
+      - name: "2. Indici (CUP→CIG e archivio dei bandi)"
+        run: python pipeline/costruisci_indici.py
+
+      - name: "3. Sentinelle: che cosa dichiarano le fonti"
+        run: python pipeline/ciclo_mensile.py --sentinelle --mese ${{ steps.mese.outputs.mese }}
+
+      - name: "4. I numeri del mese"
+        run: python pipeline/ciclo_mensile.py --istantanea --mese ${{ steps.mese.outputs.mese }}
+
+      - name: "5. I flussi dell'anno"
+        run: python pipeline/flussi.py --mesi 12 --mese ${{ steps.mese.outputs.mese }}
+
+      - name: "6. Validatori e bollettino (si ferma se un controllo è rosso)"
+        run: python pipeline/ciclo_mensile.py --bollettino --mese ${{ steps.mese.outputs.mese }}
+
+      - name: "7. Cosa è cambiato nelle fonti"
+        run: cat pipeline/fonti/novita.json
+
+      - name: "8. Proposta: una pull request con i numeri nuovi"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MESE: ${{ steps.mese.outputs.mese }}
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pipeline/manifest.json pipeline/istantanee pipeline/bollettini pipeline/perimetri
+          if git diff --cached --quiet; then
+            echo "Nessuna variazione nei numeri: non c'è niente da proporre."
+            exit 0
+          fi
+          git checkout -b rinnovo-$MESE
+          git commit -m "Rinnovo mensile $MESE: fonti, numeri e bollettino"
+          git push origin HEAD
+          corpo=$(printf '%s\n' \
+            "Rinnovo automatico del $MESE." "" \
+            "Controlli: 17 (vedi pipeline/istantanee/$MESE/validazione.json). Se uno era rosso il bollettino non è stato scritto e questo lavoro sarebbe fallito." "" \
+            "Che cosa è cambiato nelle fonti: \`pipeline/fonti/novita.json\` (non committato: riguarda i file scaricati).")
+          gh pr create --title "Rinnovo mensile $MESE" --body "$corpo" --base main --head rinnovo-$MESE

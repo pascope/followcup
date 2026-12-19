@@ -9,7 +9,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ISTAT",
    "licenza": "CC BY 3.0 IT",
-   "cadenza": "annuale"
+   "cadenza": "annuale",
+   "byte_sorgente": 10450609,
+   "firma": {
+    "byte": 10450609,
+    "ultima_modifica": "Fri, 06 Mar 2026 09:47:09 GMT"
+   }
   },
   "istat_posas_2024_it_comuni": {
    "file": "fonti/istat/POSAS_2024_it_Comuni.zip",
@@ -19,7 +24,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ISTAT",
    "licenza": "CC BY 3.0 IT",
-   "cadenza": "annuale"
+   "cadenza": "annuale",
+   "byte_sorgente": 8517397,
+   "firma": {
+    "byte": 8517397,
+    "ultima_modifica": "Thu, 18 Dec 2025 09:09:17 GMT"
+   }
   },
   "istat_posas_2024_it_regioni": {
    "file": "fonti/istat/POSAS_2024_it_Regioni.zip",
@@ -29,33 +39,52 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ISTAT",
    "licenza": "CC BY 3.0 IT",
-   "cadenza": "annuale"
+   "cadenza": "annuale",
+   "byte_sorgente": 58866,
+   "firma": {
+    "byte": 58866,
+    "ultima_modifica": "Thu, 18 Dec 2025 09:09:17 GMT"
+   }
   },
   "italia_domani_pnrr_pagamenti_di_progetto": {
    "file": "fonti/italia_domani/PNRR_Pagamenti_di_Progetto.csv.gz",
-   "url": "https://www.italiadomani.gov.it/content/dam/sogei-ng/opendata_giugno26/PNRR_Pagamenti_di_Progetto.csv",
+   "url": "https://www.italiadomani.gov.it/content/dam/sogei-ng/opendata/PNRR_Pagamenti_di_Progetto.csv",
    "byte": 6375755,
-   "sha256": "49019e3603add084492387306fb1521b3bd1ceb2e337aa44202573dfd591de05",
+   "sha256": "0f5349f830a05d5de80ef9f6271e290c84ae0d4344cff588044ef20e4912924b",
    "scaricato_il": "2026-12-19",
    "titolare": "Presidenza del Consiglio — Italia Domani / ReGiS",
    "licenza": "CC BY 4.0",
    "cadenza": "a rilascio",
+   "byte_sorgente": 91437442,
+   "firma": {
+    "byte": 5111696,
+    "ultima_modifica": "Thu, 09 Jul 2026 11:42:10 GMT"
+   },
    "versione": "6.0",
    "osservazione": "13/06/26",
-   "cartella": "opendata_giugno26"
+   "cartella": "opendata_giugno26",
+   "versioni_in_pagina": 6,
+   "estrazione_file": "16/11/2026"
   },
   "italia_domani_pnrr_progetti": {
    "file": "fonti/italia_domani/PNRR_Progetti.csv.gz",
    "url": "https://www.italiadomani.gov.it/content/dam/sogei-ng/opendata_giugno26/PNRR_Progetti.csv",
    "byte": 22450955,
-   "sha256": "1853b5ede121cffbffcf2164e3c115b6249216c27da5163fafebdfbbd51a100d",
+   "sha256": "d5e5a3e0751d3b46a6c41cf9c768ff6c49dd47f104e02c8191b7ba0ffb486af4",
    "scaricato_il": "2026-12-19",
    "titolare": "Presidenza del Consiglio — Italia Domani / ReGiS",
    "licenza": "CC BY 4.0",
    "cadenza": "a rilascio",
+   "byte_sorgente": 317081316,
+   "firma": {
+    "byte": 22975048,
+    "ultima_modifica": "Wed, 02 Sep 2026 09:02:28 GMT"
+   },
    "versione": "6.0",
    "osservazione": "13/06/26",
-   "cartella": "opendata_giugno26"
+   "cartella": "opendata_giugno26",
+   "versioni_in_pagina": 6,
+   "estrazione_file": "13/06/2026"
   },
   "anac_subappalti": {
    "file": "fonti/anac/subappalti.zip",
@@ -65,7 +94,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 26741647,
+   "firma": {
+    "byte": 26741647,
+    "ultima_modifica": "Thu, 15 Jan 2026 14:21:36 GMT"
+   }
   },
   "anac_aggiudicatari": {
    "file": "fonti/anac/aggiudicatari.zip",
@@ -75,7 +109,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 151222321,
+   "firma": {
+    "byte": 151222321,
+    "ultima_modifica": "Fri, 23 Jan 2026 12:00:56 GMT"
+   }
   },
   "anac_fonti_finanziamento": {
    "file": "fonti/anac/fonti-finanziamento.zip",
@@ -85,7 +124,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 40523895,
+   "firma": {
+    "byte": 40523895,
+    "ultima_modifica": "Fri, 16 Jan 2026 15:39:51 GMT"
+   }
   },
   "anac_cup": {
    "file": "fonti/anac/cup.zip",
@@ -95,7 +139,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 84323105,
+   "firma": {
+    "byte": 84323105,
+    "ultima_modifica": "Thu, 03 Dec 2026 09:14:48 GMT"
+   }
   },
   "anac_lavorazioni": {
    "file": "fonti/anac/lavorazioni.zip",
@@ -105,7 +154,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 7835403,
+   "firma": {
+    "byte": 7835403,
+    "ultima_modifica": "Fri, 16 Jan 2026 15:39:59 GMT"
+   }
   },
   "anac_stati_avanzamento": {
    "file": "fonti/anac/stati-avanzamento.zip",
@@ -115,7 +169,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 29677429,
+   "firma": {
+    "byte": 29677429,
+    "ultima_modifica": "Thu, 15 Jan 2026 14:21:18 GMT"
+   }
   },
   "anac_aggiudicazioni": {
    "file": "fonti/anac/aggiudicazioni.zip",
@@ -125,7 +184,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 151402917,
+   "firma": {
+    "byte": 151402917,
+    "ultima_modifica": "Thu, 15 Jan 2026 14:11:37 GMT"
+   }
   },
   "anac_cig_2019_01": {
    "file": "fonti/anac/cig_2019_01.zip",
@@ -135,7 +199,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 4330197,
+   "firma": {
+    "byte": 4330197,
+    "ultima_modifica": "Thu, 15 Jan 2026 15:54:02 GMT"
+   }
   },
   "anac_cig_2019_02": {
    "file": "fonti/anac/cig_2019_02.zip",
@@ -145,7 +214,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 5022038,
+   "firma": {
+    "byte": 5022038,
+    "ultima_modifica": "Thu, 15 Jan 2026 15:54:35 GMT"
+   }
   },
   "anac_cig_2019_03": {
    "file": "fonti/anac/cig_2019_03.zip",
@@ -155,7 +229,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 5697956,
+   "firma": {
+    "byte": 5697956,
+    "ultima_modifica": "Thu, 15 Jan 2026 15:57:52 GMT"
+   }
   },
   "anac_cig_2019_04": {
    "file": "fonti/anac/cig_2019_04.zip",
@@ -165,7 +244,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 5603480,
+   "firma": {
+    "byte": 5603480,
+    "ultima_modifica": "Thu, 15 Jan 2026 15:58:00 GMT"
+   }
   },
   "anac_cig_2019_05": {
    "file": "fonti/anac/cig_2019_05.zip",
@@ -175,7 +259,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 5402348,
+   "firma": {
+    "byte": 5402348,
+    "ultima_modifica": "Thu, 15 Jan 2026 15:57:28 GMT"
+   }
   },
   "anac_cig_2019_06": {
    "file": "fonti/anac/cig_2019_06.zip",
@@ -185,7 +274,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 4683505,
+   "firma": {
+    "byte": 4683505,
+    "ultima_modifica": "Thu, 15 Jan 2026 15:57:39 GMT"
+   }
   },
   "anac_cig_2019_07": {
    "file": "fonti/anac/cig_2019_07.zip",
@@ -195,7 +289,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 5573157,
+   "firma": {
+    "byte": 5573157,
+    "ultima_modifica": "Thu, 15 Jan 2026 15:57:00 GMT"
+   }
   },
   "anac_cig_2019_08": {
    "file": "fonti/anac/cig_2019_08.zip",
@@ -205,7 +304,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 3598299,
+   "firma": {
+    "byte": 3598299,
+    "ultima_modifica": "Thu, 15 Jan 2026 15:57:04 GMT"
+   }
   },
   "anac_cig_2019_09": {
    "file": "fonti/anac/cig_2019_09.zip",
@@ -215,7 +319,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 4463242,
+   "firma": {
+    "byte": 4463242,
+    "ultima_modifica": "Thu, 15 Jan 2026 15:56:01 GMT"
+   }
   },
   "anac_cig_2019_10": {
    "file": "fonti/anac/cig_2019_10.zip",
@@ -225,7 +334,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 6491210,
+   "firma": {
+    "byte": 6491210,
+    "ultima_modifica": "Thu, 15 Jan 2026 15:54:38 GMT"
+   }
   },
   "anac_cig_2019_11": {
    "file": "fonti/anac/cig_2019_11.zip",
@@ -235,7 +349,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 5634383,
+   "firma": {
+    "byte": 5634383,
+    "ultima_modifica": "Thu, 15 Jan 2026 15:55:52 GMT"
+   }
   },
   "anac_cig_2019_12": {
    "file": "fonti/anac/cig_2019_12.zip",
@@ -245,7 +364,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 6631534,
+   "firma": {
+    "byte": 6631534,
+    "ultima_modifica": "Thu, 15 Jan 2026 15:54:04 GMT"
+   }
   },
   "anac_cig_2020_01": {
    "file": "fonti/anac/cig_2020_01.zip",
@@ -255,7 +379,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 4811166,
+   "firma": {
+    "byte": 4811166,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:04:02 GMT"
+   }
   },
   "anac_cig_2020_02": {
    "file": "fonti/anac/cig_2020_02.zip",
@@ -265,7 +394,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 5322018,
+   "firma": {
+    "byte": 5322018,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:03:52 GMT"
+   }
   },
   "anac_cig_2020_03": {
    "file": "fonti/anac/cig_2020_03.zip",
@@ -275,7 +409,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 4908069,
+   "firma": {
+    "byte": 4908069,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:02:35 GMT"
+   }
   },
   "anac_cig_2020_04": {
    "file": "fonti/anac/cig_2020_04.zip",
@@ -285,7 +424,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 4407669,
+   "firma": {
+    "byte": 4407669,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:02:11 GMT"
+   }
   },
   "anac_cig_2020_05": {
    "file": "fonti/anac/cig_2020_05.zip",
@@ -295,7 +439,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 5336284,
+   "firma": {
+    "byte": 5336284,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:02:52 GMT"
+   }
   },
   "anac_cig_2020_06": {
    "file": "fonti/anac/cig_2020_06.zip",
@@ -305,7 +454,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 5463096,
+   "firma": {
+    "byte": 5463096,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:02:45 GMT"
+   }
   },
   "anac_cig_2020_07": {
    "file": "fonti/anac/cig_2020_07.zip",
@@ -315,7 +469,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 6162410,
+   "firma": {
+    "byte": 6162410,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:03:14 GMT"
+   }
   },
   "anac_cig_2020_08": {
    "file": "fonti/anac/cig_2020_08.zip",
@@ -325,7 +484,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 4591447,
+   "firma": {
+    "byte": 4591447,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:03:02 GMT"
+   }
   },
   "anac_cig_2020_09": {
    "file": "fonti/anac/cig_2020_09.zip",
@@ -335,7 +499,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 6175950,
+   "firma": {
+    "byte": 6175950,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:03:25 GMT"
+   }
   },
   "anac_cig_2020_10": {
    "file": "fonti/anac/cig_2020_10.zip",
@@ -345,7 +514,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 6318223,
+   "firma": {
+    "byte": 6318223,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:03:49 GMT"
+   }
   },
   "anac_cig_2020_11": {
    "file": "fonti/anac/cig_2020_11.zip",
@@ -355,7 +529,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 7229465,
+   "firma": {
+    "byte": 7229465,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:03:43 GMT"
+   }
   },
   "anac_cig_2020_12": {
    "file": "fonti/anac/cig_2020_12.zip",
@@ -365,7 +544,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 7896908,
+   "firma": {
+    "byte": 7896908,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:04:01 GMT"
+   }
   },
   "anac_cig_2021_01": {
    "file": "fonti/anac/cig_2021_01.zip",
@@ -375,7 +559,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 4832237,
+   "firma": {
+    "byte": 4832237,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:08:09 GMT"
+   }
   },
   "anac_cig_2021_02": {
    "file": "fonti/anac/cig_2021_02.zip",
@@ -385,7 +574,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 5927582,
+   "firma": {
+    "byte": 5927582,
+    "ultima_modifica": "Fri, 16 Jan 2026 15:45:50 GMT"
+   }
   },
   "anac_cig_2021_03": {
    "file": "fonti/anac/cig_2021_03.zip",
@@ -395,7 +589,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 6766565,
+   "firma": {
+    "byte": 6766565,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:11:05 GMT"
+   }
   },
   "anac_cig_2021_04": {
    "file": "fonti/anac/cig_2021_04.zip",
@@ -405,7 +604,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 6941075,
+   "firma": {
+    "byte": 6941075,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:11:21 GMT"
+   }
   },
   "anac_cig_2021_05": {
    "file": "fonti/anac/cig_2021_05.zip",
@@ -415,7 +619,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 6779302,
+   "firma": {
+    "byte": 6779302,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:11:50 GMT"
+   }
   },
   "anac_cig_2021_06": {
    "file": "fonti/anac/cig_2021_06.zip",
@@ -425,7 +634,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 6298762,
+   "firma": {
+    "byte": 6298762,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:11:53 GMT"
+   }
   },
   "anac_cig_2021_07": {
    "file": "fonti/anac/cig_2021_07.zip",
@@ -435,7 +649,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 7137595,
+   "firma": {
+    "byte": 7137595,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:09:30 GMT"
+   }
   },
   "anac_cig_2021_08": {
    "file": "fonti/anac/cig_2021_08.zip",
@@ -445,7 +664,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 5297001,
+   "firma": {
+    "byte": 5297001,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:10:01 GMT"
+   }
   },
   "anac_cig_2021_09": {
    "file": "fonti/anac/cig_2021_09.zip",
@@ -455,7 +679,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 6900373,
+   "firma": {
+    "byte": 6900373,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:10:20 GMT"
+   }
   },
   "anac_cig_2021_10": {
    "file": "fonti/anac/cig_2021_10.zip",
@@ -465,7 +694,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 6435831,
+   "firma": {
+    "byte": 6435831,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:07:53 GMT"
+   }
   },
   "anac_cig_2021_11": {
    "file": "fonti/anac/cig_2021_11.zip",
@@ -475,7 +709,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 6721819,
+   "firma": {
+    "byte": 6721819,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:07:59 GMT"
+   }
   },
   "anac_cig_2021_12": {
    "file": "fonti/anac/cig_2021_12.zip",
@@ -485,7 +724,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 8558690,
+   "firma": {
+    "byte": 8558690,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:08:06 GMT"
+   }
   },
   "anac_cig_2022_01": {
    "file": "fonti/anac/cig_2022_01.zip",
@@ -495,7 +739,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 5147225,
+   "firma": {
+    "byte": 5147225,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:14:18 GMT"
+   }
   },
   "anac_cig_2022_02": {
    "file": "fonti/anac/cig_2022_02.zip",
@@ -505,7 +754,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 5911660,
+   "firma": {
+    "byte": 5911660,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:14:56 GMT"
+   }
   },
   "anac_cig_2022_03": {
    "file": "fonti/anac/cig_2022_03.zip",
@@ -515,7 +769,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 7670715,
+   "firma": {
+    "byte": 7670715,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:14:06 GMT"
+   }
   },
   "anac_cig_2022_04": {
    "file": "fonti/anac/cig_2022_04.zip",
@@ -525,7 +784,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 7130003,
+   "firma": {
+    "byte": 7130003,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:14:07 GMT"
+   }
   },
   "anac_cig_2022_05": {
    "file": "fonti/anac/cig_2022_05.zip",
@@ -535,7 +799,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 7565365,
+   "firma": {
+    "byte": 7565365,
+    "ultima_modifica": "Fri, 16 Jan 2026 15:47:27 GMT"
+   }
   },
   "anac_cig_2022_06": {
    "file": "fonti/anac/cig_2022_06.zip",
@@ -545,7 +814,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 7417742,
+   "firma": {
+    "byte": 7417742,
+    "ultima_modifica": "Fri, 16 Jan 2026 15:47:34 GMT"
+   }
   },
   "anac_cig_2022_07": {
    "file": "fonti/anac/cig_2022_07.zip",
@@ -555,7 +829,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 8452879,
+   "firma": {
+    "byte": 8452879,
+    "ultima_modifica": "Fri, 16 Jan 2026 15:47:13 GMT"
+   }
   },
   "anac_cig_2022_08": {
    "file": "fonti/anac/cig_2022_08.zip",
@@ -565,7 +844,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 6272208,
+   "firma": {
+    "byte": 6272208,
+    "ultima_modifica": "Fri, 16 Jan 2026 15:47:20 GMT"
+   }
   },
   "anac_cig_2022_09": {
    "file": "fonti/anac/cig_2022_09.zip",
@@ -575,7 +859,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 7720917,
+   "firma": {
+    "byte": 7720917,
+    "ultima_modifica": "Fri, 16 Jan 2026 15:47:10 GMT"
+   }
   },
   "anac_cig_2022_10": {
    "file": "fonti/anac/cig_2022_10.zip",
@@ -585,7 +874,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 7126589,
+   "firma": {
+    "byte": 7126589,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:14:58 GMT"
+   }
   },
   "anac_cig_2022_11": {
    "file": "fonti/anac/cig_2022_11.zip",
@@ -595,7 +889,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 8653260,
+   "firma": {
+    "byte": 8653260,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:15:44 GMT"
+   }
   },
   "anac_cig_2022_12": {
    "file": "fonti/anac/cig_2022_12.zip",
@@ -605,7 +904,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 11425011,
+   "firma": {
+    "byte": 11425011,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:14:22 GMT"
+   }
   },
   "anac_cig_2023_01": {
    "file": "fonti/anac/cig_2023_01.zip",
@@ -615,7 +919,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 7805075,
+   "firma": {
+    "byte": 7805075,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:22:01 GMT"
+   }
   },
   "anac_cig_2023_02": {
    "file": "fonti/anac/cig_2023_02.zip",
@@ -625,7 +934,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 9227617,
+   "firma": {
+    "byte": 9227617,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:22:29 GMT"
+   }
   },
   "anac_cig_2023_03": {
    "file": "fonti/anac/cig_2023_03.zip",
@@ -635,7 +949,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 11242786,
+   "firma": {
+    "byte": 11242786,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:18:43 GMT"
+   }
   },
   "anac_cig_2023_04": {
    "file": "fonti/anac/cig_2023_04.zip",
@@ -645,7 +964,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 7481244,
+   "firma": {
+    "byte": 7481244,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:18:51 GMT"
+   }
   },
   "anac_cig_2023_05": {
    "file": "fonti/anac/cig_2023_05.zip",
@@ -655,7 +979,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 10314991,
+   "firma": {
+    "byte": 10314991,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:18:58 GMT"
+   }
   },
   "anac_cig_2023_06": {
    "file": "fonti/anac/cig_2023_06.zip",
@@ -665,7 +994,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 15515897,
+   "firma": {
+    "byte": 15515897,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:19:10 GMT"
+   }
   },
   "anac_cig_2023_07": {
    "file": "fonti/anac/cig_2023_07.zip",
@@ -675,7 +1009,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 8437392,
+   "firma": {
+    "byte": 8437392,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:19:17 GMT"
+   }
   },
   "anac_cig_2023_08": {
    "file": "fonti/anac/cig_2023_08.zip",
@@ -685,7 +1024,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 6675848,
+   "firma": {
+    "byte": 6675848,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:19:34 GMT"
+   }
   },
   "anac_cig_2023_09": {
    "file": "fonti/anac/cig_2023_09.zip",
@@ -695,7 +1039,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 10233636,
+   "firma": {
+    "byte": 10233636,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:19:44 GMT"
+   }
   },
   "anac_cig_2023_10": {
    "file": "fonti/anac/cig_2023_10.zip",
@@ -705,7 +1054,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 10255429,
+   "firma": {
+    "byte": 10255429,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:20:30 GMT"
+   }
   },
   "anac_cig_2023_11": {
    "file": "fonti/anac/cig_2023_11.zip",
@@ -715,7 +1069,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 11199356,
+   "firma": {
+    "byte": 11199356,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:20:49 GMT"
+   }
   },
   "anac_cig_2023_12": {
    "file": "fonti/anac/cig_2023_12.zip",
@@ -725,7 +1084,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 13770060,
+   "firma": {
+    "byte": 13770060,
+    "ultima_modifica": "Thu, 15 Jan 2026 16:21:49 GMT"
+   }
   },
   "anac_cig_2024_01": {
    "file": "fonti/anac/cig_2024_01.zip",
@@ -735,7 +1099,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 6461968,
+   "firma": {
+    "byte": 6461968,
+    "ultima_modifica": "Fri, 16 Jan 2026 14:21:44 GMT"
+   }
   },
   "anac_cig_2024_02": {
    "file": "fonti/anac/cig_2024_02.zip",
@@ -745,7 +1114,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 15157271,
+   "firma": {
+    "byte": 15157271,
+    "ultima_modifica": "Fri, 16 Jan 2026 14:21:00 GMT"
+   }
   },
   "anac_cig_2024_03": {
    "file": "fonti/anac/cig_2024_03.zip",
@@ -755,7 +1129,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 15450070,
+   "firma": {
+    "byte": 15450070,
+    "ultima_modifica": "Fri, 16 Jan 2026 14:23:10 GMT"
+   }
   },
   "anac_cig_2024_04": {
    "file": "fonti/anac/cig_2024_04.zip",
@@ -765,7 +1144,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 16516958,
+   "firma": {
+    "byte": 16516958,
+    "ultima_modifica": "Fri, 16 Jan 2026 14:22:56 GMT"
+   }
   },
   "anac_cig_2024_05": {
    "file": "fonti/anac/cig_2024_05.zip",
@@ -775,7 +1159,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 19922526,
+   "firma": {
+    "byte": 19922526,
+    "ultima_modifica": "Fri, 16 Jan 2026 14:22:48 GMT"
+   }
   },
   "anac_cig_2024_06": {
    "file": "fonti/anac/cig_2024_06.zip",
@@ -785,7 +1174,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 19118654,
+   "firma": {
+    "byte": 19118654,
+    "ultima_modifica": "Fri, 16 Jan 2026 14:22:27 GMT"
+   }
   },
   "anac_cig_2024_07": {
    "file": "fonti/anac/cig_2024_07.zip",
@@ -795,7 +1189,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 20390614,
+   "firma": {
+    "byte": 20390614,
+    "ultima_modifica": "Fri, 16 Jan 2026 14:24:57 GMT"
+   }
   },
   "anac_cig_2024_08": {
    "file": "fonti/anac/cig_2024_08.zip",
@@ -805,7 +1204,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 13098230,
+   "firma": {
+    "byte": 13098230,
+    "ultima_modifica": "Fri, 16 Jan 2026 14:23:32 GMT"
+   }
   },
   "anac_cig_2024_09": {
    "file": "fonti/anac/cig_2024_09.zip",
@@ -815,7 +1219,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 18818013,
+   "firma": {
+    "byte": 18818013,
+    "ultima_modifica": "Fri, 16 Jan 2026 14:23:34 GMT"
+   }
   },
   "anac_cig_2024_10": {
    "file": "fonti/anac/cig_2024_10.zip",
@@ -825,7 +1234,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 24105388,
+   "firma": {
+    "byte": 24105388,
+    "ultima_modifica": "Fri, 16 Jan 2026 14:22:14 GMT"
+   }
   },
   "anac_cig_2024_11": {
    "file": "fonti/anac/cig_2024_11.zip",
@@ -835,7 +1249,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 23090511,
+   "firma": {
+    "byte": 23090511,
+    "ultima_modifica": "Fri, 16 Jan 2026 14:21:54 GMT"
+   }
   },
   "anac_cig_2024_12": {
    "file": "fonti/anac/cig_2024_12.zip",
@@ -845,7 +1264,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 27337899,
+   "firma": {
+    "byte": 27337899,
+    "ultima_modifica": "Fri, 16 Jan 2026 14:21:06 GMT"
+   }
   },
   "anac_cig_2025_01": {
    "file": "fonti/anac/cig_2025_01.zip",
@@ -855,7 +1279,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 20798988,
+   "firma": {
+    "byte": 20798988,
+    "ultima_modifica": "Fri, 16 Jan 2026 16:02:30 GMT"
+   }
   },
   "anac_cig_2025_02": {
    "file": "fonti/anac/cig_2025_02.zip",
@@ -865,7 +1294,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 21674004,
+   "firma": {
+    "byte": 21674004,
+    "ultima_modifica": "Fri, 16 Jan 2026 16:02:08 GMT"
+   }
   },
   "anac_cig_2025_03": {
    "file": "fonti/anac/cig_2025_03.zip",
@@ -875,7 +1309,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 22468395,
+   "firma": {
+    "byte": 22468395,
+    "ultima_modifica": "Fri, 16 Jan 2026 16:01:17 GMT"
+   }
   },
   "anac_cig_2025_04": {
    "file": "fonti/anac/cig_2025_04.zip",
@@ -885,7 +1324,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 23640461,
+   "firma": {
+    "byte": 23640461,
+    "ultima_modifica": "Fri, 16 Jan 2026 16:09:11 GMT"
+   }
   },
   "anac_cig_2025_05": {
    "file": "fonti/anac/cig_2025_05.zip",
@@ -895,7 +1339,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 23204302,
+   "firma": {
+    "byte": 23204302,
+    "ultima_modifica": "Fri, 16 Jan 2026 16:01:39 GMT"
+   }
   },
   "anac_cig_2025_06": {
    "file": "fonti/anac/cig_2025_06.zip",
@@ -905,7 +1354,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 22724612,
+   "firma": {
+    "byte": 22724612,
+    "ultima_modifica": "Fri, 16 Jan 2026 16:01:26 GMT"
+   }
   },
   "anac_cig_2025_07": {
    "file": "fonti/anac/cig_2025_07.zip",
@@ -915,7 +1369,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 24551620,
+   "firma": {
+    "byte": 24551620,
+    "ultima_modifica": "Fri, 16 Jan 2026 16:00:40 GMT"
+   }
   },
   "anac_cig_2025_08": {
    "file": "fonti/anac/cig_2025_08.zip",
@@ -925,7 +1384,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 14864424,
+   "firma": {
+    "byte": 14864424,
+    "ultima_modifica": "Fri, 16 Jan 2026 16:00:32 GMT"
+   }
   },
   "anac_cig_2025_09": {
    "file": "fonti/anac/cig_2025_09.zip",
@@ -935,7 +1399,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 22343431,
+   "firma": {
+    "byte": 22343431,
+    "ultima_modifica": "Fri, 16 Jan 2026 16:00:52 GMT"
+   }
   },
   "anac_cig_2025_10": {
    "file": "fonti/anac/cig_2025_10.zip",
@@ -945,7 +1414,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 25872938,
+   "firma": {
+    "byte": 25872938,
+    "ultima_modifica": "Fri, 16 Jan 2026 16:02:02 GMT"
+   }
   },
   "anac_cig_2025_11": {
    "file": "fonti/anac/cig_2025_11.zip",
@@ -955,7 +1429,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 21871608,
+   "firma": {
+    "byte": 21871608,
+    "ultima_modifica": "Fri, 16 Jan 2026 16:01:47 GMT"
+   }
   },
   "anac_cig_2025_12": {
    "file": "fonti/anac/cig_2025_12.zip",
@@ -965,7 +1444,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 32708524,
+   "firma": {
+    "byte": 32708524,
+    "ultima_modifica": "Fri, 16 Jan 2026 16:02:29 GMT"
+   }
   },
   "anac_cig_2026_04": {
    "file": "fonti/anac/cig_2026_04.zip",
@@ -975,7 +1459,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 122415625,
+   "firma": {
+    "byte": 122415625,
+    "ultima_modifica": "Thu, 02 Apr 2026 09:35:17 GMT"
+   }
   },
   "anac_cig_2026_05": {
    "file": "fonti/anac/cig_2026_05.zip",
@@ -985,7 +1474,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 247452968,
+   "firma": {
+    "byte": 247452968,
+    "ultima_modifica": "Fri, 22 May 2026 12:50:42 GMT"
+   }
   },
   "anac_cig_2026_06": {
    "file": "fonti/anac/cig_2026_06.zip",
@@ -995,7 +1489,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 85774124,
+   "firma": {
+    "byte": 85774124,
+    "ultima_modifica": "Thu, 11 Jun 2026 11:06:38 GMT"
+   }
   },
   "anac_cig_2026_07": {
    "file": "fonti/anac/cig_2026_07.zip",
@@ -1005,7 +1504,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 45644853,
+   "firma": {
+    "byte": 45644853,
+    "ultima_modifica": "Wed, 08 Jul 2026 13:52:40 GMT"
+   }
   },
   "anac_cig_2026_08": {
    "file": "fonti/anac/cig_2026_08.zip",
@@ -1015,7 +1519,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 60455938,
+   "firma": {
+    "byte": 60455938,
+    "ultima_modifica": "Thu, 06 Aug 2026 08:09:41 GMT"
+   }
   },
   "anac_cig_2026_09": {
    "file": "fonti/anac/cig_2026_09.zip",
@@ -1025,7 +1534,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 32639848,
+   "firma": {
+    "byte": 32639848,
+    "ultima_modifica": "Wed, 02 Sep 2026 11:04:34 GMT"
+   }
   },
   "anac_cig_2026_10": {
    "file": "fonti/anac/cig_2026_10.zip",
@@ -1035,7 +1549,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 107879691,
+   "firma": {
+    "byte": 107879691,
+    "ultima_modifica": "Mon, 05 Oct 2026 09:12:12 GMT"
+   }
   },
   "anac_cig_2026_11": {
    "file": "fonti/anac/cig_2026_11.zip",
@@ -1045,7 +1564,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 24556334,
+   "firma": {
+    "byte": 24556334,
+    "ultima_modifica": "Tue, 03 Nov 2026 13:34:49 GMT"
+   }
   },
   "anac_cig_2026_12": {
    "file": "fonti/anac/cig_2026_12.zip",
@@ -1055,7 +1579,12 @@
    "scaricato_il": "2026-12-19",
    "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
    "licenza": "CC BY 4.0",
-   "cadenza": "mensile"
+   "cadenza": "mensile",
+   "byte_sorgente": 46282474,
+   "firma": {
+    "byte": 46282474,
+    "ultima_modifica": "Thu, 03 Dec 2026 08:35:48 GMT"
+   }
   }
  },
  "a_richiesta": {

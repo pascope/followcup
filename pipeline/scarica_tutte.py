@@ -133,16 +133,117 @@ def scarica(url: str, destinazione: Path, session: requests.Session, minimo: int
 
 
 def registra(m: dict, chiave: str, percorso: Path, url: str, titolare: str, licenza: str,
-             cadenza: str, extra: dict = None) -> None:
+             cadenza: str, extra: dict = None, byte_sorgente: int = None) -> None:
     voce = {
         "file": str(percorso.relative_to(PIPE)).replace("\\", "/"),
         "url": url, "byte": percorso.stat().st_size, "sha256": sha256(percorso),
         "scaricato_il": date.today().isoformat(),
         "titolare": titolare, "licenza": licenza, "cadenza": cadenza,
     }
+    # `byte` è il file che teniamo (per Italia Domani è il .gz, più piccolo): `byte_sorgente` è
+    # quello che dichiara il server, ed è quello che serve per capire se è cambiato.
+    voce["byte_sorgente"] = byte_sorgente if byte_sorgente else percorso.stat().st_size
+    # la firma del server (byte trasferiti e data) si conserva fra un giro e l'altro: è il termine
+    # di confronto che dice se il file è cambiato. Chi riscarica la rinfresca dopo (aggiorna_firme).
+    firma_prima = ((m.get("file") or {}).get(chiave) or {}).get("firma")
+    if firma_prima:
+        voce["firma"] = firma_prima
     if extra:
         voce.update(extra)
     m["file"][chiave] = voce
+
+
+def testa(session: requests.Session, url: str, tentativi: int = 2):
+    """Che cosa dichiara il server su un file: (byte, ultima modifica). None se non risponde."""
+    for tentativo in range(tentativi):
+        try:
+            r = session.head(url, timeout=90, allow_redirects=True)
+            if r.status_code != 200:
+                return None
+            lunghezza = r.headers.get("Content-Length")
+            return (int(lunghezza) if lunghezza and lunghezza.isdigit() else None,
+                    r.headers.get("Last-Modified"))
+        except Exception:  # noqa: BLE001
+            if tentativo == tentativi - 1:
+                return None
+    return None
+
+
+def firma(session: requests.Session, url: str):
+    """La firma che il server dà di un file: (byte trasferiti, ultima modifica). None se non risponde.
+
+    I byte sono quelli che il server dichiara in HEAD: per i file che viaggiano compressi (Italia
+    Domani) sono i byte compressi, non quelli del CSV — per questo si confronta la firma con
+    un'altra firma, mai con la dimensione del file locale.
+    """
+    info = testa(session, url)
+    if info is None:
+        return None
+    return {"byte": info[0], "ultima_modifica": info[1]}
+
+
+def _uguali(a: dict, b: dict) -> bool:
+    if not a or not b:
+        return False
+    if a.get("ultima_modifica") and b.get("ultima_modifica"):
+        return (a.get("ultima_modifica") == b.get("ultima_modifica")
+                and a.get("byte") == b.get("byte"))
+    return a.get("byte") is not None and a.get("byte") == b.get("byte")
+
+
+def rinnovo(m: dict, forza: bool = False) -> dict:
+    """Guarda se le fonti sono cambiate e riscarica solo quelle.
+
+    Per ogni voce del catalogo si chiede al server la sua firma (byte trasferiti e ultima
+    modifica) e la si confronta con quella registrata quando il file è stato scaricato: se è la
+    stessa non si tocca niente, se è diversa il file locale si cancella e lo scaricatore lo
+    riprende. È il modo per far girare il ciclo ogni mese senza riprendere 1 GB di dati che non si
+    sono mossi — e senza accorgersi tardi che invece si erano mossi.
+    """
+    S = requests.Session()
+    S.headers.update(INTESTAZIONI_ANAC)     # il WAF di ANAC vuole un agente utente da browser
+    uguali, cambiate, sparite, senza_firma = [], [], [], []
+    for chiave, voce in sorted(m.get("file", {}).items()):
+        percorso = PIPE / voce["file"]
+        adesso = firma(S, voce["url"])
+        if adesso is None:
+            if percorso.exists():
+                sparite.append(chiave)       # il file c'è, il server non risponde: si tiene
+                print("   %-34s il server non risponde: tengo il file che c'è" % chiave)
+            else:
+                sparite.append(chiave)
+                print("   %-34s il server non risponde e il file non c'è" % chiave)
+            continue
+        prima = voce.get("firma")
+        if not prima:
+            senza_firma.append(chiave)       # primo giro: si registra la firma e non si scarica
+            voce["firma"] = adesso
+            continue
+        if _uguali(prima, adesso) and percorso.exists() and not forza:
+            uguali.append(chiave)
+            continue
+        cambiate.append({"chiave": chiave, "prima": prima, "dopo": adesso, "file": voce["file"]})
+        print("   %-34s %s  byte %s -> %s  ultima modifica %s -> %s"
+              % (chiave, "NUOVA" if not percorso.exists() else "CAMBIATA",
+                 format(prima.get("byte") or 0, ","), format(adesso.get("byte") or 0, ","),
+                 (prima.get("ultima_modifica") or "-")[:16], (adesso.get("ultima_modifica") or "-")[:16]))
+        for da_cancellare in (percorso, percorso.with_suffix(percorso.suffix + ".gz")):
+            if da_cancellare.exists():
+                da_cancellare.unlink()
+
+    # le fonti «a richiesta» non si scaricano: si guarda solo se sono cambiate (OpenCUP è a 3,4 GB)
+    a_richiesta = {}
+    for chiave, v in ALLA_RICHIESTA.items():
+        adesso = firma(S, v["url"])
+        if adesso and adesso.get("byte"):
+            a_richiesta[chiave] = {"url": v["url"], "firma": adesso,
+                                   "byte_dichiarati": v.get("byte")}
+            if v.get("byte") and adesso["byte"] != v["byte"]:
+                print("   %-34s a richiesta, CAMBIATA: %s -> %s byte"
+                      % (chiave, format(v["byte"], ","), format(adesso["byte"], ",")))
+    return {"controllate_il": date.today().isoformat(), "uguali": uguali,
+            "cambiate": cambiate, "senza_firma": senza_firma,
+            "non_raggiungibili": sparite, "a_richiesta": a_richiesta}
 
 
 def comprimi_gz(percorso: Path) -> Path:
@@ -260,6 +361,35 @@ def set_anac(m: dict, forza: bool) -> None:
     salva_manifest(m)
 
 
+def data_estrazione(percorso: Path):
+    """La data di estrazione scritta DENTRO il file di Italia Domani (colonna «Data di Estrazione»).
+
+    È l'unica data che conta: la pagina del catalogo e l'ultima modifica del server dicono altro.
+    Restituisce (data, righe_lette) — la data è 'gg/mm/aaaa' o None.
+    """
+    import csv as _csv
+    apertura = gzip.open if percorso.suffix == ".gz" else open
+    try:
+        with apertura(percorso, "rt", encoding="utf-8-sig", newline="") as fh:
+            lettore = _csv.DictReader(fh, delimiter=";")
+            for riga in lettore:
+                valore = (riga.get("Data di Estrazione") or "").strip()
+                if valore:
+                    return valore
+    except Exception:  # noqa: BLE001
+        return None
+    return None
+
+
+def _quando(data_it: str):
+    """'16/11/2026' -> (2026, 11, 16): per confrontare due date, non due stringhe."""
+    try:
+        g, m, a = (int(x) for x in data_it.split("/"))
+        return (a, m, g)
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def set_italia_domani(m: dict, forza: bool) -> None:
     print("ITALIA DOMANI — progetti e pagamenti del PNRR")
     S = requests.Session()
@@ -269,18 +399,27 @@ def set_italia_domani(m: dict, forza: bool) -> None:
           % (info.get("versione"), info.get("osservazione"), info.get("cartella")))
     cartella = FONTI / "italia_domani"
     cartella.mkdir(parents=True, exist_ok=True)
-    # I file stanno in una cartella datata (es. opendata_giugno26): se c'è si prende quella,
-    # altrimenti si ripiega sul percorso generico.
+    # ATTENZIONE: il percorso generico (`opendata/…`) è quello aggiornato; la cartella datata
+    # (`opendata_giugno26/…`) è l'archivio di quel rilascio e può essere più vecchia. Il 19/12/2026
+    # il generico dava un file estratto il 16/11/2026 e la cartella di giugno uno del 13/06/2026.
+    # Quindi: prima il generico, la cartella datata solo come ripiego (per i Progetti il generico
+    # risponde 404). E alla fine vince il file con la data di estrazione più recente.
     for nome, url_generico in ITALIA_DOMANI.items():
-        url = url_generico
+        candidati = [url_generico]
         if info.get("cartella"):
-            candidato = ("https://www.italiadomani.gov.it/content/dam/sogei-ng/%s/%s"
-                         % (info["cartella"], nome))
+            candidati.append("https://www.italiadomani.gov.it/content/dam/sogei-ng/%s/%s"
+                             % (info["cartella"], nome))
+        url = None
+        for candidato in candidati:
             try:
                 if S.head(candidato, timeout=60).status_code == 200:
                     url = candidato
+                    break
             except Exception:  # noqa: BLE001
-                pass
+                continue
+        if not url:
+            print("   %s: nessun indirizzo risponde" % nome)
+            continue
         grezzo = cartella / nome
         gz = cartella / (nome + ".gz")
         print("   %s\n      %s" % (nome, url.split("/content/dam/")[-1]))
@@ -289,15 +428,35 @@ def set_italia_domani(m: dict, forza: bool) -> None:
             gz.unlink(missing_ok=True)
         if gz.exists():
             print("      già presente compresso (%.0f MB)" % (gz.stat().st_size / 1e6))
-            registra(m, "italia_domani_%s" % nome.replace(".csv", "").lower(), gz, url,
+            chiave = "italia_domani_%s" % nome.replace(".csv", "").lower()
+            sorgente = (m.get("file", {}).get(chiave) or {}).get("byte_sorgente")
+            registra(m, chiave, gz, url,
                      "Presidenza del Consiglio — Italia Domani / ReGiS", "CC BY 4.0", "a rilascio",
-                     extra=info)
+                     extra=info, byte_sorgente=sorgente)
             continue
-        if scarica(url, grezzo, S, minimo=1_000_000):
-            gz = comprimi_gz(grezzo)
-            registra(m, "italia_domani_%s" % nome.replace(".csv", "").lower(), gz, url,
-                     "Presidenza del Consiglio — Italia Domani / ReGiS", "CC BY 4.0", "a rilascio",
-                     extra=info)
+
+        # si scarica su un file di prova: se porta una data di estrazione più vecchia di quella
+        # che abbiamo già, si tiene quella che abbiamo
+        prova = cartella / (nome + ".prova")
+        prova.unlink(missing_ok=True)
+        if not scarica(url, prova, S, minimo=1_000_000):
+            prova.unlink(missing_ok=True)
+            continue
+        nuova = data_estrazione(prova)
+        esistente = (cartella / (nome + ".csv.gz"))
+        vecchia = data_estrazione(esistente) if esistente.exists() else None
+        if nuova and vecchia and _quando(nuova) and _quando(vecchia) and _quando(nuova) < _quando(vecchia):
+            print("      il file del server è più vecchio (estrazione %s) di quello che abbiamo "
+                  "(%s): lo scarto" % (nuova, vecchia))
+            prova.unlink(missing_ok=True)
+            continue
+        sorgente = prova.stat().st_size            # quanto pesa il CSV che il server ci ha dato
+        prova.replace(grezzo)
+        gz = comprimi_gz(grezzo)
+        print("      data di estrazione del file: %s" % (nuova or "non dichiarata"))
+        registra(m, "italia_domani_%s" % nome.replace(".csv", "").lower(), gz, url,
+                 "Presidenza del Consiglio — Italia Domani / ReGiS", "CC BY 4.0", "a rilascio",
+                 extra=dict(info, estrazione_file=nuova), byte_sorgente=sorgente)
     salva_manifest(m)
 
 
@@ -318,16 +477,58 @@ def set_istat(m: dict, forza: bool) -> None:
     salva_manifest(m)
 
 
+def aggiorna_firme(m: dict) -> int:
+    """Rimette nel catalogo la firma dei file scaricati oggi o mai firmati.
+
+    Senza questo passo un file riscaricato oggi verrebbe considerato «cambiato» anche il mese
+    prossimo, e si riscaricherebbe ogni volta.
+    """
+    S = requests.Session()
+    S.headers.update(INTESTAZIONI_ANAC)
+    oggi = date.today().isoformat()
+    fatte = 0
+    for chiave, voce in sorted(m.get("file", {}).items()):
+        percorso = PIPE / voce["file"]
+        # conta il file scritto oggi (cioè davvero riscaricato), non la data del catalogo: il
+        # catalogo si aggiorna anche per i file che c'erano già
+        scritto_oggi = (percorso.exists()
+                        and date.fromtimestamp(percorso.stat().st_mtime).isoformat() == oggi)
+        if voce.get("firma") and not scritto_oggi:
+            continue
+        adesso = firma(S, voce["url"])
+        if adesso:
+            voce["firma"] = adesso
+            fatte += 1
+    return fatte
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Scarica e cataloga le fonti grezze della pipeline.")
     ap.add_argument("--set", default="essenziali",
                     choices=["essenziali", "anac", "italia_domani", "istat", "alla_richiesta"])
     ap.add_argument("--forza", action="store_true", help="riscarica anche ciò che c'è già")
     ap.add_argument("--verifica", action="store_true", help="non scarica: controlla impronte e stampa")
+    ap.add_argument("--rinnovo", action="store_true",
+                    help="chiede al server se le fonti sono cambiate e riscarica solo quelle")
     args = ap.parse_args()
 
     m = carica_manifest()
     FONTI.mkdir(parents=True, exist_ok=True)
+
+    if args.rinnovo:
+        print("RINNOVO — che cosa è cambiato nelle fonti (domanda al server, file per file)")
+        novita = rinnovo(m, forza=args.forza)
+        salva_manifest(m)
+        uscita = FONTI / "novita.json"
+        uscita.write_text(json.dumps(novita, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print("   uguali: %d · cambiate: %d · non raggiungibili: %d"
+              % (len(novita["uguali"]), len(novita["cambiate"]), len(novita["non_raggiungibili"])))
+        if novita["non_raggiungibili"]:
+            print("   non raggiungibili: %s" % ", ".join(novita["non_raggiungibili"]))
+        print("   esito in %s\n" % uscita)
+        # le fonti cambiate sono state cancellate: lo scaricatore qui sotto le riprende, e insieme
+        # a loro i mesi nuovi che nel frattempo sono comparsi negli elenchi dei dataset
+        args.set = "essenziali"
 
     if args.verifica:
         print("%-34s %10s  %s" % ("fonte", "MB", "sha256 (primi 16)"))
@@ -352,6 +553,9 @@ def main() -> int:
             print("   %-22s %s  (%.0f MB)" % (chiave, v["url"], v["byte"] / 1e6))
         print("\nPer scaricarne una: aprire l'URL col browser o aggiungerla come voce in fonti/.")
 
+    if args.rinnovo:
+        print("FIRME — registro la firma dei file appena scaricati (termine di confronto del mese prossimo)")
+        print("   firme registrate: %d" % aggiorna_firme(m))
     salva_manifest(m)
     tot = sum(v["byte"] for v in m["file"].values() if (PIPE / v["file"]).exists())
     print("\n[OK] fonti in locale: %.2f GB · voci nel manifest: %d" % (tot / 1e9, len(m["file"])))

@@ -74,27 +74,37 @@ def ultimi_mesi(quanti: int):
 def cup_generati_nazionali(finestra: list):
     """CUP generati per mese in tutta Italia (conteggio per CUP distinti).
 
-    Il conteggio viene da `fonti/opencup/cup_generati_nazionali.json`, prodotto una volta
-    dall'archivio OpenCUP completo (campo DATA_GENERAZIONE_CUP): l'archivio pesa 3,2 GB e non
-    si tiene in locale, il conteggio sì.
+    Il conteggio viene da `fonti/opencup/cup_generati_nazionali.json`, prodotto a parte
+    dall'archivio OpenCUP completo (campo DATA_GENERAZIONE_CUP): l'archivio pesa 3,4 GB e non
+    si tiene in locale, il conteggio sì (pochi KB). Se quel file non c'è — per esempio dove le
+    fonti non sono state scaricate — si usa la copia che sta accanto agli script.
     """
-    percorso = FONTI / "opencup" / "cup_generati_nazionali.json"
-    fonte = json.loads(percorso.read_text(encoding="utf-8")) if percorso.exists() else {}
+    percorsi = [FONTI / "opencup" / "cup_generati_nazionali.json",
+                PIPE / "cup_generati_nazionali.json"]
+    percorso = next((p for p in percorsi if p.exists()), None)
+    fonte = json.loads(percorso.read_text(encoding="utf-8")) if percorso else {}
     mesi = fonte.get("mesi", {})
     return {m: mesi.get(m, 0) for m in finestra}, fonte.get("scaricato_il")
 
 
 def cup_generati(finestra: list):
-    """CUP generati per mese, dall'estratto OpenCUP dei nostri perimetri."""
-    percorso = FONTI / "opencup" / "perimetri_opencup.csv.gz"
-    conta = defaultdict(int)
-    if percorso.exists():
-        with gzip.open(percorso, "rt", encoding="utf-8", newline="") as fh:
+    """CUP generati per mese nei nostri perimetri (CUP distinti, dalla data di generazione).
+
+    Si legge l'estratto OpenCUP dei perimetri; se non c'è (fonti non scaricate) si usa la copia
+    ridotta che sta accanto agli script: CUP e data di generazione, niente altro.
+    """
+    percorsi = [FONTI / "opencup" / "perimetri_opencup.csv.gz",
+                PIPE / "cup_generati_perimetri.csv.gz"]
+    percorso = next((p for p in percorsi if p.exists()), None)
+    per_mese = defaultdict(set)
+    if percorso:
+        with gzip.open(percorso, "rt", encoding="utf-8-sig", newline="") as fh:
             for r in csv.DictReader(fh, delimiter=";"):
+                cup = (r.get("CUP") or "").strip()
                 m = mese_da_data_generazione(r.get("DATA_GENERAZIONE_CUP"))
-                if m in finestra:
-                    conta[m] += 1
-    return {m: conta.get(m, 0) for m in finestra}
+                if cup and m in finestra:
+                    per_mese[m].add(cup)
+    return {m: len(per_mese.get(m, ())) for m in finestra}
 
 
 def cig_per_pubblicazione(finestra: list):

@@ -1,0 +1,5 @@
+# Dipendenze della pipeline di monitoraggio CUP.
+# requests: scaricare le fonti (tutte le altre librerie usate sono nella dotazione di Python).
+# duckdb:   solo per cup_generati_nazionali.py, che conta i CUP dell'archivio OpenCUP completo.
+requests>=2.31
+duckdb>=1.0
