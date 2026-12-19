@@ -65,10 +65,13 @@ if ($cigNuovi) {
     Scrivi "== archivio dei bandi: nessun CIG nuovo, non si ricostruisce"
 }
 
-# 3. il ciclo: sentinelle, numeri del mese, flussi, controlli e bollettino
+# 3. il ciclo: sentinelle, numeri del mese, flussi, segnali, aste, mappa, controlli e bollettino
 if (-not (Esegui "sentinelle" @("ciclo_mensile.py", "--sentinelle", "--mese", $Mese))) { exit 1 }
 if (-not (Esegui "istantanea" @("ciclo_mensile.py", "--istantanea", "--mese", $Mese))) { exit 1 }
 if (-not (Esegui "flussi" @("flussi.py", "--mesi", "12", "--mese", $Mese))) { exit 1 }
+if (-not (Esegui "segnali incrociati" @("segnali.py", "--mese", $Mese))) { exit 1 }
+if (-not (Esegui "aste mese per mese" @("aste.py", "--mese", $Mese))) { exit 1 }
+if (-not (Esegui "mappa delle fonti" @("mappa_fonti.py", "--mese", $Mese))) { exit 1 }
 if (-not (Esegui "validatori e bollettino" @("ciclo_mensile.py", "--bollettino", "--mese", $Mese))) { exit 1 }
 
 # 4. si mette da parte: il repository privato ha il gancio che rifà la suite dei test

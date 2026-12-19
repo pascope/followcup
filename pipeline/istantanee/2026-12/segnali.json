@@ -1,0 +1,366 @@
+{
+ "mese": "2026-12",
+ "generato_il": "2026-12-19",
+ "fonti": {
+  "perimetri": "perimetri/*.csv (allegati ai decreti)",
+  "cup_cig": "ANAC — dataset «cup» (indice CUP→CIG)",
+  "esiti": "ANAC — file mensili dei CIG (archivio dei bandi)",
+  "sal": "ANAC — stati di avanzamento",
+  "pagamenti": "Italia Domani — PNRR_Pagamenti_di_Progetto.csv.gz",
+  "costi": "OpenCUP — estratto dei perimetri"
+ },
+ "soglie": {
+  "costo_perc": 5.0,
+  "mesi_attesa": 18
+ },
+ "significato": {
+  "senza_gara": {
+   "che_cosa": "CUP finanziati per cui non risulta nessun CIG nell'indice CUP→CIG di ANAC",
+   "che_cosa_non_vuol_dire": "che i lavori non si facciano — può essere un accordo quadro, un'esecuzione in economia, o un CIG registrato sotto un altro CUP"
+  },
+  "gara_senza_esito": {
+   "che_cosa": "CUP con almeno un CIG, ma nessuno risulta aggiudicato",
+   "che_cosa_non_vuol_dire": "che la gara sia persa — l'aggiudicazione può non essere ancora comunicata, o essere in un dataset ANAC in ritardo"
+  },
+  "aggiudicato_senza_sal": {
+   "che_cosa": "CIG aggiudicati di cui non risulta nessuno stato di avanzamento",
+   "che_cosa_non_vuol_dire": "che il lavoro non sia in corso — i SAL vengono trasmessi alla banca dati ANAC dalle stazioni appaltanti, e la copertura è bassa"
+  },
+  "sal_senza_pagamenti": {
+   "che_cosa": "CUP con finanziamento PNRR e almeno un SAL, ma nessun pagamento PNRR",
+   "che_cosa_non_vuol_dire": "che nulla sia stato pagato — il pagamento PNRR può essere registrato con altro CUP o altro codice locale, o essere in corso"
+  },
+  "costo_diverso": {
+   "che_cosa": "costo del progetto in OpenCUP diverso dall'importo del decreto per più del 5 per cento",
+   "che_cosa_non_vuol_dire": "che i conti non tornino — l'importo del decreto è il contributo assegnato, il costo OpenCUP può comprendere altre fonti di finanziamento"
+  },
+  "assente_da_opencup": {
+   "che_cosa": "CUP del decreto che non compare nell'estratto OpenCUP dei perimetri",
+   "che_cosa_non_vuol_dire": "che il CUP non esista — può essere così recente da non essere ancora censito, o avere una diversa intestazione"
+  }
+ },
+ "misure": {
+  "medie_opere": {
+   "cup": 1739,
+   "cig": 7811,
+   "mesi_dal_decreto": 21,
+   "senza_gara": {
+    "cup": 57,
+    "quota": 3.3,
+    "per_regione": {
+     "LOMBARDIA": 17,
+     "MARCHE": 7,
+     "VENETO": 6,
+     "PIEMONTE": 4,
+     "SARDEGNA": 4,
+     "TOSCANA": 3,
+     "ABRUZZO": 3,
+     "LAZIO": 3,
+     "CALABRIA": 2,
+     "LIGURIA": 2,
+     "CAMPANIA": 2,
+     "BASILICATA": 1,
+     "UMBRIA": 1,
+     "EMILIA-ROMAGNA": 1,
+     "PUGLIA": 1
+    },
+    "cup_elenco": [
+     "B28H22019630001",
+     "B34D22002220006",
+     "B55F20002410002",
+     "B55F22000210001",
+     "B59J22001190002",
+     "B95F22000100001",
+     "C25F22000180001",
+     "C57H19003020001",
+     "C75E22000300006",
+     "C76F22000250006",
+     "C87H22000480001",
+     "D11B22000030001",
+     "D17H22000570001",
+     "D31J22000270001",
+     "D45I22000210006",
+     "D58H22001530001",
+     "D61B21009020006",
+     "D76F21000030001",
+     "D77H22000700001",
+     "D96F22000320001",
+     "D98H22001540001",
+     "D98H22001570001",
+     "E38H22000680001",
+     "E48E21000040001",
+     "E48H22000590006",
+     "E97H22002400001",
+     "E98E22000350001",
+     "E98H22000490001",
+     "F25F22001270001",
+     "F33D21005120001",
+     "F47H22000750005",
+     "G12D18000000001",
+     "G14E22000320001",
+     "G15F22000240001",
+     "G47H22000870001",
+     "G47H22001040001",
+     "G68H22000740001",
+     "G87H22000050001",
+     "H12B22003420004",
+     "H13E18000190005",
+     "H18H22000620001",
+     "H28H22000490001",
+     "H67H22000280001",
+     "H96F22000130001",
+     "I15F22000140001",
+     "I15F22000170001",
+     "I15F22000230001",
+     "I68H22000480001",
+     "I88H22000220005",
+     "J21J22002110001",
+     "J25F22000070001",
+     "J41B21011890004",
+     "J56F22000340001",
+     "J58H22000390001",
+     "J58H22000400001",
+     "J67H22003050001",
+     "J81B21014120001"
+    ]
+   },
+   "gara_senza_esito": {
+    "cup": 146,
+    "quota": 8.4,
+    "per_regione": {
+     "LOMBARDIA": 41,
+     "PIEMONTE": 21,
+     "LIGURIA": 15,
+     "EMILIA-ROMAGNA": 10,
+     "ABRUZZO": 7,
+     "SARDEGNA": 7,
+     "CALABRIA": 7,
+     "VENETO": 6,
+     "LAZIO": 6,
+     "CAMPANIA": 6,
+     "SICILIA": 5,
+     "TOSCANA": 5,
+     "TRENTINO-ALTO ADIGE/SÜDTIROL": 3,
+     "UMBRIA": 2,
+     "BASILICATA": 2,
+     "MARCHE": 2,
+     "PUGLIA": 1
+    }
+   },
+   "sal_copertura": {
+    "cig_con_sal": 168,
+    "cig": 7811,
+    "quota": 2.2
+   },
+   "aggiudicato_senza_sal": {
+    "cig": 4129,
+    "quota": 96.7,
+    "cig_aggiudicati": 4272
+   },
+   "sal_senza_pagamenti": {
+    "cup": 0,
+    "quota": 0.0,
+    "per_regione": {}
+   },
+   "costo_diverso": {
+    "cup": 0,
+    "confrontabili": 0,
+    "soglia_perc": 5.0,
+    "primi": []
+   },
+   "assente_da_opencup": {
+    "cup": 3,
+    "quota": 0.2
+   }
+  },
+  "rigenerazione_urbana": {
+   "cup": 2264,
+   "cig": 16464,
+   "mesi_dal_decreto": 21,
+   "senza_gara": {
+    "cup": 17,
+    "quota": 0.8,
+    "per_regione": {
+     "CAMPANIA": 4,
+     "SARDEGNA": 3,
+     "SICILIA": 3,
+     "LOMBARDIA": 2,
+     "VENETO": 2,
+     "MOLISE": 1,
+     "LAZIO": 1,
+     "CALABRIA": 1
+    },
+    "cup_elenco": [
+     "B61B21001970001",
+     "C34E12000300005",
+     "C38I21000220005",
+     "D37H21002510001",
+     "E69J21001550001",
+     "E81B17000100004",
+     "E82E10000320005",
+     "E89E19000760003",
+     "G94E21001000001",
+     "G94E21001020001",
+     "H21B21000750001",
+     "H25I19000020004",
+     "H29J20001620001",
+     "H29J21002640001",
+     "H39B07000180004",
+     "H93D21000670001",
+     "I33D21000450001"
+    ]
+   },
+   "gara_senza_esito": {
+    "cup": 22,
+    "quota": 1.0,
+    "per_regione": {
+     "CAMPANIA": 7,
+     "SICILIA": 6,
+     "LAZIO": 4,
+     "SARDEGNA": 2,
+     "PUGLIA": 1,
+     "LOMBARDIA": 1,
+     "EMILIA-ROMAGNA": 1
+    }
+   },
+   "sal_copertura": {
+    "cig_con_sal": 1483,
+    "cig": 16464,
+    "quota": 9.0
+   },
+   "aggiudicato_senza_sal": {
+    "cig": 9030,
+    "quota": 86.1,
+    "cig_aggiudicati": 10485
+   },
+   "sal_senza_pagamenti": {
+    "cup": 1,
+    "quota": 0.0,
+    "per_regione": {
+     "LOMBARDIA": 1
+    }
+   },
+   "costo_diverso": {
+    "cup": 0,
+    "confrontabili": 0,
+    "soglia_perc": 5.0,
+    "primi": []
+   },
+   "assente_da_opencup": {
+    "cup": 0,
+    "quota": 0.0
+   }
+  },
+  "pui": {
+   "cup": 608,
+   "cig": 4977,
+   "mesi_dal_decreto": 30,
+   "senza_gara": {
+    "cup": 2,
+    "quota": 0.3,
+    "per_regione": {
+     "CAMPANIA": 2
+    },
+    "cup_elenco": [
+     "I51B22000340005",
+     "I58I22000200005"
+    ]
+   },
+   "gara_senza_esito": {
+    "cup": 4,
+    "quota": 0.7,
+    "per_regione": {
+     "SICILIA": 2,
+     "PIEMONTE": 1,
+     "CAMPANIA": 1
+    }
+   },
+   "sal_copertura": {
+    "cig_con_sal": 372,
+    "cig": 4977,
+    "quota": 7.5
+   },
+   "aggiudicato_senza_sal": {
+    "cig": 2944,
+    "quota": 88.9,
+    "cig_aggiudicati": 3313
+   },
+   "sal_senza_pagamenti": {
+    "cup": 0,
+    "quota": 0.0,
+    "per_regione": {}
+   },
+   "costo_diverso": {
+    "cup": 115,
+    "confrontabili": 608,
+    "soglia_perc": 5.0,
+    "primi": [
+     {
+      "cup": "I68E22000020001",
+      "atto": 1634715.92,
+      "opencup": 16822319.0,
+      "scarto": 929.1
+     },
+     {
+      "cup": "J27H22001730009",
+      "atto": 365272.86,
+      "opencup": 1400000.0,
+      "scarto": 283.3
+     },
+     {
+      "cup": "I95I21000020005",
+      "atto": 882520.0,
+      "opencup": 2487200.0,
+      "scarto": 181.8
+     },
+     {
+      "cup": "I98C21000020005",
+      "atto": 902480.0,
+      "opencup": 2538800.0,
+      "scarto": 181.3
+     },
+     {
+      "cup": "I93C22000030001",
+      "atto": 2900000.0,
+      "opencup": 7136950.0,
+      "scarto": 146.1
+     },
+     {
+      "cup": "H39J22000770006",
+      "atto": 6500000.0,
+      "opencup": 15500000.0,
+      "scarto": 138.5
+     },
+     {
+      "cup": "F13D22000020005",
+      "atto": 5800000.0,
+      "opencup": 13800000.0,
+      "scarto": 137.9
+     },
+     {
+      "cup": "F27H22000150006",
+      "atto": 1925000.0,
+      "opencup": 4524520.0,
+      "scarto": 135.0
+     },
+     {
+      "cup": "H68I22000570004",
+      "atto": 906062.05,
+      "opencup": 1966279.0,
+      "scarto": 117.0
+     },
+     {
+      "cup": "B41I22000050006",
+      "atto": 600000.0,
+      "opencup": 1300000.0,
+      "scarto": 116.7
+     }
+    ]
+   },
+   "assente_da_opencup": {
+    "cup": 0,
+    "quota": 0.0
+   }
+  }
+ }
+}

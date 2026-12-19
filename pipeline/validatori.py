@@ -372,6 +372,93 @@ def controlla_flussi(mese: str) -> list:
     return esiti
 
 
+# --------------------------------------------------------------------------- segnali e aste
+def controlla_pipeline(mese: str) -> list:
+    """I controlli sulle pipeline nuove: segnali incrociati, aste, mappa delle fonti, indice."""
+    esiti = []
+
+    # --- segnali incrociati
+    segnali = leggi_json(ISTANTANEE / mese / "segnali.json")
+    if not segnali:
+        esiti.append(voce("segnali_presenti", ATTENZIONE,
+                          "nessun segnale per %s: lancia segnali.py" % mese))
+    else:
+        rotte = []
+        for etichetta in MISURE:
+            m = segnali.get("misure", {}).get(etichetta) or {}
+            cup = m.get("cup") or 0
+            if not cup:
+                rotte.append("%s: nessun CUP" % NOMI[etichetta])
+                continue
+            for campo in ("senza_gara", "gara_senza_esito", "sal_senza_pagamenti"):
+                quanti = (m.get(campo) or {}).get("cup") or 0
+                if quanti > cup:
+                    rotte.append("%s: %s %s > CUP %s" % (NOMI[etichetta], campo, it(quanti), it(cup)))
+            if ((m.get("senza_gara") or {}).get("cup") or 0) + ((m.get("gara_senza_esito") or {}).get("cup") or 0) > cup:
+                rotte.append("%s: senza gara + gara senza esito superano i CUP" % NOMI[etichetta])
+            agg = m.get("aggiudicato_senza_sal") or {}
+            if (agg.get("cig") or 0) > (agg.get("cig_aggiudicati") or 0):
+                rotte.append("%s: CIG senza SAL %s > CIG aggiudicati %s"
+                             % (NOMI[etichetta], it(agg.get("cig")), it(agg.get("cig_aggiudicati"))))
+            costo = m.get("costo_diverso") or {}
+            if (costo.get("cup") or 0) > (costo.get("confrontabili") or 0):
+                rotte.append("%s: scostamenti %s > confrontabili %s"
+                             % (NOMI[etichetta], it(costo.get("cup")), it(costo.get("confrontabili"))))
+        esiti.append(voce("segnali_coerenti", ROSSO if rotte else OK,
+                          "; ".join(rotte[:4]) if rotte else
+                          "i segnali stanno dentro i perimetri: nessuna somma impossibile"))
+
+    # --- aste
+    aste = leggi_json(ISTANTANEE / mese / "aste.json")
+    if not aste:
+        esiti.append(voce("aste_presenti", ATTENZIONE, "nessuna asta per %s: lancia aste.py" % mese))
+    else:
+        rotte = []
+        for etichetta in MISURE:
+            m = aste.get("misure", {}).get(etichetta) or {}
+            cig, coppie = m.get("cig") or 0, m.get("coppie") or 0
+            if coppie > cig:
+                rotte.append("%s: coppie %s > CIG %s" % (NOMI[etichetta], it(coppie), it(cig)))
+            if coppie and not (m.get("base_asta") or 0):
+                rotte.append("%s: coppie senza base d'asta" % NOMI[etichetta])
+            ribasso = m.get("ribasso_medio")
+            if ribasso is not None and (ribasso > 100 or ribasso < -50):
+                rotte.append("%s: ribasso medio fuori scala (%s%%)" % (NOMI[etichetta], it(ribasso, 1)))
+            if not m.get("serie_mensile"):
+                rotte.append("%s: serie mensile vuota" % NOMI[etichetta])
+        esiti.append(voce("aste_coerenti", ROSSO if rotte else OK,
+                          "; ".join(rotte[:4]) if rotte else
+                          "coppie dentro i CIG, ribassi in scala, serie mensile presente"))
+
+    # --- mappa delle fonti
+    mappa = PIPE / "MAPPA_FONTI.md"
+    manifest = leggi_json(MANIFEST) or {}
+    if not mappa.exists():
+        esiti.append(voce("mappa_fonti_allineata", ATTENZIONE,
+                          "manca MAPPA_FONTI.md: lancia mappa_fonti.py"))
+    else:
+        testo = mappa.read_text(encoding="utf-8")
+        trovato = re.search(r"\((\d+) file,", testo)
+        dichiarati = len(manifest.get("file", {}))
+        if trovato and int(trovato.group(1)) != dichiarati:
+            esiti.append(voce("mappa_fonti_allineata", ATTENZIONE,
+                              "la mappa dice %s file, il catalogo ne ha %d: rilancia mappa_fonti.py"
+                              % (trovato.group(1), dichiarati)))
+        else:
+            esiti.append(voce("mappa_fonti_allineata", OK,
+                              "la mappa cita %s file come il catalogo" % (dichiarati or "n.d.")))
+
+    # --- pagina di metodo dell'indice pubblico
+    pagina = PIPE / "INDICE_CUP_CIG.md"
+    if pagina.exists():
+        testo = pagina.read_text(encoding="utf-8")
+        impronte = re.findall(r"\b[0-9a-f]{64}\b", testo)
+        esiti.append(voce("indice_pagina_metodo", OK if impronte else ROSSO,
+                          "la pagina dichiara l'impronta del file" if impronte
+                          else "la pagina dell'indice non riporta l'impronta sha256 del file"))
+    return esiti
+
+
 # --------------------------------------------------------------------------- bollettino
 PAROLE_VIETATE = [r"\bNone\b", r"\bnan\b", r"\bNaN\b", r"\binf\b", r"[{}]"]
 
@@ -397,6 +484,7 @@ def controlla_tutto(mese: str, testo_bollettino: str = None, impronte: bool = Fa
     esiti += controlla_date_osservazione(mese)
     esiti += controlla_istantanea(mese)
     esiti += controlla_flussi(mese)
+    esiti += controlla_pipeline(mese)
     if testo_bollettino is not None:
         esiti += controlla_testo_bollettino(testo_bollettino)
     return esiti

@@ -390,6 +390,23 @@ def _quando(data_it: str):
         return None
 
 
+def set_cup(m: dict, forza: bool) -> None:
+    """Solo il dataset «cup» di ANAC: il ponte CUP→CIG (84 MB). Serve all'indice pubblico."""
+    print("ANAC — dataset «cup» (il ponte CUP → CIG)")
+    S = requests.Session()
+    S.headers.update(INTESTAZIONI_ANAC)
+    cartella = FONTI / "anac"
+    cartella.mkdir(parents=True, exist_ok=True)
+    destinazione = cartella / "cup.zip"
+    url = "%s/cup/filesystem/%s" % (ANAC_BASE, ANAC_SERVIZIO["cup"])
+    if forza and destinazione.exists():
+        destinazione.unlink()
+    if scarica(url, destinazione, S):
+        registra(m, "anac_cup", destinazione, url,
+                 "ANAC — Banca Dati Nazionale Contratti Pubblici", "CC BY 4.0", "mensile")
+    salva_manifest(m)
+
+
 def set_italia_domani(m: dict, forza: bool) -> None:
     print("ITALIA DOMANI — progetti e pagamenti del PNRR")
     S = requests.Session()
@@ -505,7 +522,7 @@ def aggiorna_firme(m: dict) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Scarica e cataloga le fonti grezze della pipeline.")
     ap.add_argument("--set", default="essenziali",
-                    choices=["essenziali", "anac", "italia_domani", "istat", "alla_richiesta"])
+                    choices=["essenziali", "anac", "cup", "italia_domani", "istat", "alla_richiesta"])
     ap.add_argument("--forza", action="store_true", help="riscarica anche ciò che c'è già")
     ap.add_argument("--verifica", action="store_true", help="non scarica: controlla impronte e stampa")
     ap.add_argument("--rinnovo", action="store_true",
@@ -547,6 +564,8 @@ def main() -> int:
         set_istat(m, args.forza)
     if args.set in ("essenziali", "anac"):
         set_anac(m, args.forza)
+    if args.set == "cup":
+        set_cup(m, args.forza)
     if args.set == "alla_richiesta":
         print("Fonti «a richiesta» (si scaricano solo quando servono):")
         for chiave, v in ALLA_RICHIESTA.items():

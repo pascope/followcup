@@ -151,6 +151,24 @@ numeri si possono dire.
 - La libreria `FollowCUP` qui sopra (il confronto per singolo CUP) resta **privata**, come detto
   sopra: quello che è pubblico è la demo e questo monitoraggio mensile.
 
+### Le quattro cose che produce ogni mese
+
+Oltre al bollettino, il rinnovo lascia quattro prodotti. Ognuno ha il suo script, il suo file e i
+suoi controlli:
+
+| prodotto | dove | che cosa risponde |
+|---|---|---|
+| **Segnali incrociati** | `pipeline/bollettini/AAAA-MM-segnali.md` | dove le fonti non dicono la stessa cosa: CUP finanziati senza nessuna gara, gare senza esito, CIG aggiudicati senza stato di avanzamento, SAL senza pagamenti, costo OpenCUP diverso dal decreto, CUP assenti da OpenCUP. Per misura e per regione, ognuno con la frase di che cosa **non** vuol dire |
+| **Dal bando all'aggiudicazione** | `pipeline/bollettini/AAAA-MM-aste.md` | base d'asta, aggiudicato, ribasso medio e mediano, offerte — per misura, per mese di pubblicazione del bando, per classe d'importo |
+| **La mappa delle fonti** | `pipeline/MAPPA_FONTI.md` | i 105 file in locale: che cosa ci si prende, a che domanda risponde, licenza, cadenza, freschezza; le fonti non tenute; i file derivati; i limiti noti e le trappole |
+| **L'indice pubblico CUP→CIG** | release «indice-cup-cig» + `pipeline/INDICE_CUP_CIG.md` | il legame CUP→CIG in un CSV compresso (5,4 milioni di coppie, 67 MB) con la colonna della misura, l'impronta sha256 e la pagina di metodo |
+
+I segnali non attribuiscono colpe: dicono dove guardare. Accanto a ognuno c'è scritto che cosa non
+vuol dire — un CUP senza CIG può avere i lavori in economia, un CIG senza SAL può avere una
+comunicazione che non è ancora arrivata — e ci sono i numeri che servono a leggere gli altri: per
+esempio la copertura degli stati di avanzamento, che è bassa (2,3 % dei CIG per le medie opere,
+7,5 % per i PUI, 9 % per la rigenerazione urbana).
+
 ## Vuoi contribuire, o rifarlo a casa tua
 
 - **Aprire la pagina in locale**: `python3 -m http.server 8000` nella cartella del repository, poi

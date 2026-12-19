@@ -81,6 +81,18 @@ jobs:
         if: steps.controllo.outputs.fatto != 'si'
         run: python pipeline/flussi.py --mesi 12 --mese ${{ steps.mese.outputs.mese }}
 
+      - name: "5b. I segnali incrociati delle tre misure"
+        if: steps.controllo.outputs.fatto != 'si'
+        run: python pipeline/segnali.py --mese ${{ steps.mese.outputs.mese }}
+
+      - name: "5c. Dal bando all'aggiudicazione, mese per mese"
+        if: steps.controllo.outputs.fatto != 'si'
+        run: python pipeline/aste.py --mese ${{ steps.mese.outputs.mese }}
+
+      - name: "5d. La mappa delle fonti"
+        if: steps.controllo.outputs.fatto != 'si'
+        run: python pipeline/mappa_fonti.py --mese ${{ steps.mese.outputs.mese }}
+
       - name: "6. Validatori e bollettino (si ferma se un controllo è rosso)"
         if: steps.controllo.outputs.fatto != 'si'
         run: python pipeline/ciclo_mensile.py --bollettino --mese ${{ steps.mese.outputs.mese }}

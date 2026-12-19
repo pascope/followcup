@@ -21,6 +21,10 @@ python ciclo_mensile.py --sentinelle   # che cosa dichiarano le fonti (versioni,
 python ciclo_mensile.py --istantanea   # i numeri chiave delle tre misure -> istantanee/AAAAMM/
 python ciclo_mensile.py --bollettino   # controlli, confronto col mese prima, bollettino
 python flussi.py --mesi 12         # che cosa è NUOVO mese per mese (CUP, CIG, gare, SAL)
+python segnali.py --mese 2026-12   # i segnali incrociati delle tre misure
+python aste.py --mese 2026-12      # dal bando all'aggiudicazione, mese per mese
+python mappa_fonti.py              # la mappa delle fonti (MAPPA_FONTI.md)
+python indice_pubblico.py          # l'indice CUP→CIG da pubblicare fra le release
 python validatori.py --mese 2026-12    # i controlli a mano
 python controlla_pubblicati.py     # i numeri pubblicati in istantanee/: si può fare anche senza fonti
 python prova_validatori.py         # 14 prove: i validatori prendono gli errori?
@@ -89,9 +93,24 @@ runner.
 `manifest.json` è il catalogo: per ogni file l'indirizzo, la data, i byte, lo sha256, il titolare
 e la licenza. Si può verificare tutto con `python scarica_tutte.py --verifica`.
 
+## Le quattro cose che questa pipeline produce ogni mese
+
+Oltre al bollettino dei numeri, ogni giro lascia quattro prodotti, ognuno con il suo file:
+
+| prodotto | file | che cosa risponde |
+|---|---|---|
+| **Segnali incrociati** | `bollettini/AAAAMM-segnali.md`, `istantanee/AAAAMM/segnali.json` | dove le fonti non dicono la stessa cosa: CUP senza gara, gare senza esito, CIG aggiudicati senza SAL, SAL senza pagamenti, costi diversi fra OpenCUP e decreto, CUP assenti da OpenCUP. Per misura e per regione, ognuno con la frase di che cosa **non** vuol dire |
+| **Dal bando all'aggiudicazione** | `bollettini/AAAAMM-aste.md`, `istantanee/AAAAMM/aste.json` | base d'asta, importo aggiudicato, ribasso medio e mediano, offerte: per misura, per mese di pubblicazione del bando e per classe di importo |
+| **La mappa delle fonti** | `MAPPA_FONTI.md` | che cosa abbiamo, da dove viene, che domanda risponde, licenza, quanto è fresco — e i limiti noti |
+| **L'indice pubblico CUP→CIG** | release «indice-cup-cig» + `INDICE_CUP_CIG.md` | il legame CUP→CIG in un CSV compresso (5,4 milioni di coppie) con l'impronta sha256 e la pagina di metodo |
+
+Tutti e quattro si rifanno da zero con gli script qui accanto; il rinnovo mensile li esegue in
+fila (`segnali.py`, `aste.py`, `mappa_fonti.py`) e l'indice ha un suo lavoro
+(`.github/workflows/indice-cup-cig.yml`) che lo pubblica fra le release.
+
 ## I tre livelli dei controlli
 
-`validatori.py` fa 17 controlli; ognuno risponde **ok**, **attenzione** o **rosso**. Se ce n'è
+`validatori.py` fa 21 controlli; ognuno risponde **ok**, **attenzione** o **rosso**. Se ce n'è
 almeno uno rosso, il bollettino **non viene scritto**: lo script stampa che cosa non torna ed
 esce con codice 1. Con `--forza` si scrive lo stesso, ma in testa porta il riquadro dei
 controlli rossi: chi lo legge deve saperlo. L'esito resta in

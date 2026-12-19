@@ -1,0 +1,111 @@
+name: Indice pubblico CUP→CIG
+
+# Costruisce l'indice CUP→CIG dal dataset ANAC «cup» e lo pubblica come allegato di una release.
+# Parte il 6 di ogni mese, dopo il rinnovo dei numeri; si può lanciare anche a mano.
+#
+# Il file non sta nel repository (67 MB): sta fra gli allegati della release «indice-cup-cig»,
+# insieme all'impronta sha256. La pagina di metodo è `pipeline/INDICE_CUP_CIG.md`.
+
+on:
+  schedule:
+    - cron: "40 6 6 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  indice:
+    name: Costruisce e pubblica l'indice
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Dipendenze
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Mese di lavoro
+        id: mese
+        run: echo "mese=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+
+      - name: "1. Il dataset ANAC «cup» (84 MB)"
+        run: python pipeline/scarica_tutte.py --set cup
+
+      - name: "2. L'indice CUP→CIG"
+        run: python pipeline/costruisci_indici.py --cosa cup_cig
+
+      - name: "3. Il file da pubblicare e la pagina di metodo"
+        run: python pipeline/indice_pubblico.py --mese ${{ steps.mese.outputs.mese }} --cartella dist
+
+      - name: "4. Controlli sul file prima di pubblicarlo"
+        env:
+          MESE: ${{ steps.mese.outputs.mese }}
+        run: |
+          python - <<'EOF'
+          import csv, gzip, json, os, pathlib, sys
+          mese = os.environ["MESE"]
+          meta = json.loads(pathlib.Path("dist/INDICE_CUP_CIG.json").read_text(encoding="utf-8"))
+          righe = 0
+          cup = set()
+          with gzip.open("dist/cup_cig_%s.csv.gz" % mese, "rt", encoding="utf-8", newline="") as fh:
+              lettore = csv.reader(fh, delimiter=";")
+              intestazione = next(lettore)
+              for r in lettore:
+                  righe += 1
+                  cup.add(r[0])
+          print("intestazione:", intestazione, "| righe:", righe, "| CUP distinti:", len(cup))
+          errori = []
+          if intestazione != ["cup", "cig", "misura"]:
+              errori.append("intestazione inattesa")
+          if righe != meta["righe"]:
+              errori.append("righe %d diverse da quelle dichiarate %d" % (righe, meta["righe"]))
+          if len(cup) != meta["cup_distinti"]:
+              errori.append("CUP distinti %d diversi da quelli dichiarati %d" % (len(cup), meta["cup_distinti"]))
+          if len(cup) < 1_000_000:
+              errori.append("troppo pochi CUP: %d" % len(cup))
+          if errori:
+              print("CONTROLLI ROSSI:", "; ".join(errori))
+              sys.exit(1)
+          print("Il file dell'indice tiene: si può pubblicare.")
+          EOF
+
+      - name: "5. Pubblica la release con l'indice"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MESE: ${{ steps.mese.outputs.mese }}
+        run: |
+          set -e
+          TAG="indice-cup-cig"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "dist/cup_cig_$MESE.csv.gz" "dist/INDICE_CUP_CIG.json" --clobber
+            gh release edit "$TAG" --notes-file dist/INDICE_CUP_CIG.md
+          else
+            gh release create "$TAG" "dist/cup_cig_$MESE.csv.gz" "dist/INDICE_CUP_CIG.json" \
+              --title "Indice CUP→CIG" --notes-file dist/INDICE_CUP_CIG.md
+          fi
+          echo "Release «$TAG» aggiornata con il file di $MESE."
+
+      - name: "6. La pagina di metodo, se è cambiata, va nel repository"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MESE: ${{ steps.mese.outputs.mese }}
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pipeline/INDICE_CUP_CIG.md
+          if git diff --cached --quiet; then
+            echo "La pagina di metodo non è cambiata."
+            exit 0
+          fi
+          git checkout -b indice-$MESE
+          git commit -m "Indice CUP→CIG: pagina di metodo aggiornata ($MESE)"
+          git push origin HEAD
+          gh pr create --title "Indice CUP→CIG: pagina di metodo ($MESE)" \
+            --body "Aggiornamento automatico della pagina di metodo dopo la pubblicazione dell'indice." \
+            --base main --head indice-$MESE
