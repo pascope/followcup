@@ -138,6 +138,8 @@ testo color crema, accento arancione, etichette in monospazio. La genera `pipeli
 dai JSON del mese (niente JavaScript, niente librerie) e il rinnovo la rifà ogni volta. Il
 collegamento è anche nella pagina della demo.
 
+![La pagina dei numeri di FollowCUP](screenshot-numeri.png)
+
 ### Cinque cose che escono ogni mese, tutte fuori dal perimetro dell'ufficio
 
 | | dove | che cosa risponde |
@@ -152,7 +154,7 @@ Due cose imparate leggendo i dati: **gli importi ANAC non sono affidabili** (in 
 sopra il miliardo, valori ripetuti a milioni: per questo si mostra la mediana e non la somma), e
 **i file mensili non contengono il CUP** — il legame CUP→CIG si fa solo dal dataset «cup».
 
-- `pipeline/validatori.py` con `prova_validatori.py` — **26 controlli** e **18 prove**: un controllo
+- `pipeline/validatori.py` con `prova_validatori.py` — **26 controlli** e **23 prove**: un controllo
   rosso blocca la pubblicazione, e le prove dicono che i controlli prendono davvero gli errori
   (costruiscono dati sbagliati apposta e verificano che vengano fermati).
 - `pipeline/` è **autosufficiente**: gli indici (CUP→CIG e archivio dei bandi, 1,2 GB) si

@@ -25,7 +25,7 @@ python chi_vince.py                # concentrazione degli aggiudicatari
 python indice_pubblico.py          # l'indice CUP→CIG da pubblicare (CSV compresso + pagina di metodo)
 python mappa_fonti.py              # la mappa delle fonti (MAPPA_FONTI.md)
 python validatori.py --mese 2026-12    # i controlli a mano
-python prova_validatori.py         # 18 prove: i controlli prendono gli errori?
+python prova_validatori.py         # 23 prove: i controlli prendono gli errori?
 ```
 
 Il primo giro è lungo (le fonti sono circa 2,3 GB, gli indici una decina di minuti). Dopo, un
@@ -136,7 +136,7 @@ vogliono il **BOM UTF-8** (PowerShell 5.1 altrimenti li legge come ANSI), e dopo
 variabile non si può mettere `:` senza graffe (`"${cartella}: fatto"`).
 
 Il controllo automatico `pipeline-windows` esegue i due script in **sola lettura** su
-`windows-latest` a ogni push; `pipeline-validatori` esegue le 18 prove.
+`windows-latest` a ogni push; `pipeline-validatori` esegue le 23 prove.
 
 ## Che cosa non sta qui
 

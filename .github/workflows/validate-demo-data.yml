@@ -71,6 +71,23 @@ jobs:
       - name: "Controlla i numeri pubblicati (senza le fonti: solo istantanea e flussi)"
         run: python3 pipeline/controlla_pubblicati.py
 
+      # la pagina dei numeri si genera dai JSON del mese: se qualcuno aggiorna i numeri e non la
+      # rigenera, la pagina resta indietro. Qui si rigenera e si guarda se cambia qualcosa.
+      - name: "La pagina dei numeri corrisponde ai dati?"
+        run: |
+          set -e
+          python3 pipeline/pagina_numeri.py --uscita /tmp/numeri.html
+          # la riga con la data di generazione cambia ogni giorno: si toglie dal confronto
+          grep -v "Pagina generata il" /tmp/numeri.html > /tmp/numeri_senza_data.html
+          grep -v "Pagina generata il" numeri.html > /tmp/committata_senza_data.html
+          if ! diff -q /tmp/numeri_senza_data.html /tmp/committata_senza_data.html > /dev/null; then
+            echo "numeri.html non corrisponde ai dati in pipeline/istantanee/: rigenerala con"
+            echo "  python3 pipeline/pagina_numeri.py --uscita numeri.html"
+            diff /tmp/numeri_senza_data.html /tmp/committata_senza_data.html | head -30
+            exit 1
+          fi
+          echo "numeri.html corrisponde ai dati del mese."
+
   pipeline-windows:
     name: Pipeline — il turno del computer (script di Windows)
     runs-on: windows-latest
