@@ -8,9 +8,9 @@ Fonti usate: Italia Domani — **estrazione del file 16/11/2026** (la pagina del
 
 | misura | CUP | assegnato | base d'asta dei lotti aggiudicati | importo aggiudicato | pagato PNRR | quota pagata | SAL |
 |---|---|---|---|---|---|---|---|
-| **Medie opere (comma 139)** | 1.739 | 1.203,6 M€ | 806,8 M€ | 628,9 M€ | — | — | 273 |
-| **Rigenerazione urbana** | 2.264 | 4.212,4 M€ | 4.262,2 M€ | 3.860,3 M€ | 1.645,4 M€ | 82,7 % | 4.008 |
-| **Piani Urbani Integrati** | 608 | 2.555,1 M€ | 2.081,3 M€ | 1.688,5 M€ | 632,2 M€ | 70,3 % | 997 |
+| **Medie opere (comma 139)** | 1.739 | 1.203,6 M€ | 840,7 M€ | 631,5 M€ | — | — | 273 |
+| **Rigenerazione urbana** | 2.264 | 4.212,4 M€ | 4.700,3 M€ | 3.863,1 M€ | 1.645,4 M€ | 82,7 % | 4.012 |
+| **Piani Urbani Integrati** | 608 | 2.555,1 M€ | 2.122,0 M€ | 1.691,8 M€ | 632,2 M€ | 70,3 % | 999 |
 
 _La «base d'asta dei lotti aggiudicati» è l'importo dei lotti che l'archivio ANAC dei bandi dà per aggiudicati (cioè il prezzo di partenza); l'«importo aggiudicato» è il prezzo di aggiudicazione del dataset ANAC «aggiudicazioni». Sono due grandezze diverse: il secondo è più basso del primo della misura del ribasso._
 
@@ -37,4 +37,4 @@ _La «base d'asta dei lotti aggiudicati» è l'importo dei lotti che l'archivio 
 
 ---
 
-_Numeri calcolati da `ciclo_mensile.py` sulle fonti in `PIPELINE/fonti` e sugli indici del backend. Le variazioni sotto lo 0,5 per cento sugli importi e sotto un CUP sui conteggi non vengono segnalate: sono rumore di aggiornamento._
+_Numeri calcolati da `ciclo_mensile.py` sulle fonti in `PIPELINE/fonti` e sugli indici in indici/. Le variazioni sotto lo 0,5 per cento sugli importi e sotto un CUP sui conteggi non vengono segnalate: sono rumore di aggiornamento._

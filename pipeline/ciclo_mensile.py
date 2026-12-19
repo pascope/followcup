@@ -600,61 +600,60 @@ def valida_e_scrivi_bollettino(mese: str, forza: bool = False) -> tuple:
 
 
 def costruisci_baseline(mese: str = "2026-06") -> dict:
-    """Istantanea ricostruita dagli aggregati delle analisi complete (lettura del 28/10/2026,
-    pagamenti con osservazione 13/06/2026): serve da termine di confronto per il primo bollettino.
+    """L'istantanea di partenza (giugno 2026), per avere un termine di confronto.
 
-    Gli importi di aggiudicazione sono invece riletti dal dataset ANAC «aggiudicazioni» di oggi:
-    gli aggregati delle analisi non li conservano per esteso, e il confronto con il mese in corso
-    ha senso solo se i due numeri vengono dalla stessa fonte.
+    Perimetro e importi dagli atti restano quelli di giugno; i **pagamenti** sono quelli del file
+    di Italia Domani con osservazione 13/06/2026 (gli aggregati delle analisi complete). Tutto ciò
+    che viene dalle fonti ANAC (CIG, gare, aggiudicazioni, SAL) si legge con gli **stessi indici e
+    gli stessi file di oggi**: se il termine di confronto venisse da una lettura più vecchia, la
+    differenza fra i due mesi sarebbe in parte solo l'aggiornamento dell'indice, non un fatto nuovo.
     """
     XD = _cartella_analisi()
     print("baseline: perimetri e CIG…")
     perim = perimetri()
     conn_cup_cig = sqlite3.connect(f"file:{CFG.cup_cig}?mode=ro", uri=True)
+    conn_gare = sqlite3.connect(f"file:{CFG.gare}?mode=ro", uri=True)
     cig_di = {PROGRAMMI[n]: cig_del_perimetro(perim[n]["cup"], conn_cup_cig) for n in PROGRAMMI}
     conn_cup_cig.close()
+    tutti_cig = set().union(*cig_di.values())
     print("baseline: importi di aggiudicazione (ANAC «aggiudicazioni»)…")
-    AGG = leggi_aggiudicazioni(set().union(*cig_di.values()))
+    AGG = leggi_aggiudicazioni(tutti_cig)
+    print("baseline: stati di avanzamento ANAC…")
     misure = {}
     for nome, etichetta in PROGRAMMI.items():
         o = XD / nome / "_output"
         A = json.loads((o / "aggregati.json").read_text(encoding="utf-8"))
         PG = leggi_json(o / "pagamenti.json") or {}
-        AV = leggi_json(o / "avanzamento.json") or {}
-        O = A["opendata"]
         if nome.startswith("01"):
             perim_imp = A["ciclo_2023"]["importo_aggiornato"]
         elif nome.startswith("02"):
             perim_imp = A["prima"]["pnrr"]["importo"] + A["prima"]["nazionale"]["importo"]
         else:
             perim_imp = A["prima"]["totale"]["importo"]
+        cup = perim[nome]["cup"]
         cig = cig_di[etichetta]
-        misure[etichetta] = {
-            "cup": O["cup_perimetro"], "importo_assegnato": round(perim_imp, 2),
-            "cig": O["cig_distinti"], "gare": O["gare_pubblicate"],
-            "gare_aggiudicate": O["gare_aggiudicate"],
-            # l'aggregato `importo_aggiudicato` delle analisi è l'importo dei lotti aggiudicati
-            # secondo l'archivio dei bandi, cioè la base d'asta (vedi la nota del 4 novembre 2026)
-            "base_asta_lotti_aggiudicati": O["importo_aggiudicato"],
-            "cig_con_aggiudicazione": sum(1 for c in cig if c in AGG),
-            "aggiudicato": round(sum(AGG.get(c, 0.0) for c in cig), 2),
-            "cig_con_sal": AV.get("cig_con_sal", 0), "sal": AV.get("sal_emessi", 0),
-            "sal_in_ritardo": AV.get("sal_in_ritardo", 0),
-            "certificato_pagamento": AV.get("certificato_pagamento", 0.0),
-            "pagato_pnrr": PG.get("pagato_pnrr", 0.0),
-            "finanziamento_pnrr": PG.get("finanziamento_pnrr", 0.0),
-            "cup_con_pagamenti": PG.get("cup_con_pagamenti", 0),
-            "quota_pagata": PG.get("quota_pnrr"),
-        }
+        d = numeri_misura(cup, cig, perim[nome]["assegnato"], conn_gare, AGG)
+        S = leggi_sal(cig)
+        d.update({"cup": len(cup), "importo_assegnato": round(perim_imp, 2),
+                  "cig_con_sal": S["cig_con_sal"], "sal": S["sal"], "sal_in_ritardo": S["in_ritardo"],
+                  "certificato_pagamento": S["certificato"],
+                  # i pagamenti sono quelli di giugno: è l'unico pezzo che non si può rileggere oggi
+                  "pagato_pnrr": PG.get("pagato_pnrr", 0.0),
+                  "finanziamento_pnrr": PG.get("finanziamento_pnrr", 0.0),
+                  "cup_con_pagamenti": PG.get("cup_con_pagamenti", 0),
+                  "quota_pagata": PG.get("quota_pnrr")})
+        misure[etichetta] = d
+    conn_gare.close()
     sintesi = {
         "mese": mese,
         "generato_il": "2026-11-04T00:00:00Z",
-        "nota": "istantanea ricostruita dagli aggregati delle analisi complete (perimetro letto al "
-                "28/10/2026, pagamenti con osservazione 13/06/2026, importo aggiudicato riletto "
-                "dal file ANAC «aggiudicazioni»)",
+        "nota": "istantanea ricostruita: perimetro e importi dagli atti, pagamenti dal file di "
+                "Italia Domani con osservazione 13/06/2026 (aggregati delle analisi complete), "
+                "tutto ciò che viene da ANAC (CIG, gare, aggiudicazioni, SAL) riletto con gli "
+                "indici e i file di oggi",
         "fonti_usate": {"italia_domani_osservazione_file": "13/06/2026",
                         "italia_domani_osservazione_pagina": "13/06/26",
-                        "anac_cig_mesi": ["cig_2026_10.zip"],
+                        "anac_cig_mesi": sorted(p.name for p in (FONTI / "anac").glob("cig_*.zip"))[-1:],
                         "anac_aggiudicazioni_file": "fonti/anac/aggiudicazioni.zip"},
         "misure": misure,
     }

@@ -340,6 +340,27 @@ def controlla_flussi(mese: str) -> list:
     esiti.append(voce("flussi_importi_coerenti",
                       ROSSO if rotte else OK,
                       "; ".join(rotte[:4]) if rotte else "gli importi seguono le aggiudicazioni"))
+
+    # 5. i CUP generati devono essere CUP, non righe: la somma dei mesi deve dare il totale dei
+    #    CUP distinti scritto nel file dei conteggi. È l'errore del 19/12/2026 (i numeri del 2026
+    #    erano gonfiati di quasi il doppio perché si contavano le righe dell'archivio OpenCUP).
+    percorso = FONTI / "opencup" / "cup_generati_nazionali.json"
+    conteggi = leggi_json(percorso)
+    if not conteggi:
+        esiti.append(voce("cup_generati_coerenti", ATTENZIONE,
+                          "non c'è il file dei conteggi OpenCUP: %s" % percorso))
+    else:
+        somma = sum((conteggi.get("mesi") or {}).values())
+        dichiarati = conteggi.get("cup_distinti") or 0
+        if dichiarati and somma != dichiarati:
+            esiti.append(voce("cup_generati_coerenti", ROSSO,
+                              "la somma dei mesi (%s) non torna con i CUP distinti dichiarati (%s): "
+                              "indizio che si stanno contando le righe invece dei CUP"
+                              % (it(somma), it(dichiarati))))
+        else:
+            esiti.append(voce("cup_generati_coerenti", OK,
+                              "%d mesi, somma %s = CUP distinti %s"
+                              % (len(conteggi.get("mesi") or {}), it(somma), it(dichiarati))))
     return esiti
 
 

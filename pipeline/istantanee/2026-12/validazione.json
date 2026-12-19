@@ -1,8 +1,8 @@
 {
  "mese": "2026-12",
- "controllato_il": "2026-12-19T11:21:42Z",
+ "controllato_il": "2026-12-19T13:09:20Z",
  "riepilogo": {
-  "ok": 15,
+  "ok": 16,
   "attenzione": 1,
   "rosso": 0
  },
@@ -76,6 +76,11 @@
    "nome": "flussi_importi_coerenti",
    "livello": "ok",
    "dettaglio": "gli importi seguono le aggiudicazioni"
+  },
+  {
+   "nome": "cup_generati_coerenti",
+   "livello": "ok",
+   "dettaglio": "286 mesi, somma 12.208.256 = CUP distinti 12.208.256"
   },
   {
    "nome": "bollettino_testo_pulito",

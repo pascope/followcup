@@ -43,15 +43,17 @@ def flussi_buoni():
                        "certificato": {m: 0.0 for m in mesi}}}
 
 
-def esegui(istantanee: Path, mese=MESE, flussi=None, testo=None):
-    vecchio = V.ISTANTANEE
+def esegui(istantanee: Path, mese=MESE, flussi=None, testo=None, fonti: Path = None):
+    vecchio_i, vecchio_f = V.ISTANTANEE, V.FONTI
     V.ISTANTANEE = istantanee
+    if fonti is not None:
+        V.FONTI = fonti
     try:
         # senza i controlli sulle fonti: qui si provano le regole dell'istantanea e dei flussi,
         # e le fonti vere possono non esserci (chi clona il repository non le ha ancora scaricate)
         return V.controlla_tutto(mese, testo_bollettino=testo, con_fonti=False)
     finally:
-        V.ISTANTANEE = vecchio
+        V.ISTANTANEE, V.FONTI = vecchio_i, vecchio_f
 
 
 def livello(esiti, nome):
@@ -174,6 +176,35 @@ def main() -> int:
         print("   [%-7s] %-42s pagamenti_data_osservazione: %s (atteso %s)"
               % ("ok" if bene else "FALLITO", "pagina e file con date diverse",
                  livello(esiti, "pagamenti_data_osservazione"), V.ATTENZIONE))
+        tutti.append(bene)
+
+    # 13. i CUP generati contati come righe invece che come CUP (l'errore del 19/12/2026):
+    #     la somma dei mesi non torna con il totale dei CUP distinti
+    with tempfile.TemporaryDirectory() as tmp:
+        cartella, fonti = Path(tmp), Path(tmp) / "fonti"
+        (fonti / "opencup").mkdir(parents=True)
+        (fonti / "opencup" / "cup_generati_nazionali.json").write_text(json.dumps(
+            {"cup_distinti": 1000, "mesi": {"2026-11": 900, "2026-12": 800}}), encoding="utf-8")
+        scrivi(cartella, buona(), flussi_buoni())
+        esiti = esegui(cartella, fonti=fonti)
+        bene = livello(esiti, "cup_generati_coerenti") == V.ROSSO
+        print("   [%-7s] %-42s cup_generati_coerenti: %s (atteso %s)"
+              % ("ok" if bene else "FALLITO", "CUP contati come righe (numeri gonfiati)",
+                 livello(esiti, "cup_generati_coerenti"), V.ROSSO))
+        tutti.append(bene)
+
+    # 14. gli stessi conteggi quando tornano: verde
+    with tempfile.TemporaryDirectory() as tmp:
+        cartella, fonti = Path(tmp), Path(tmp) / "fonti"
+        (fonti / "opencup").mkdir(parents=True)
+        (fonti / "opencup" / "cup_generati_nazionali.json").write_text(json.dumps(
+            {"cup_distinti": 1700, "mesi": {"2026-11": 900, "2026-12": 800}}), encoding="utf-8")
+        scrivi(cartella, buona(), flussi_buoni())
+        esiti = esegui(cartella, fonti=fonti)
+        bene = livello(esiti, "cup_generati_coerenti") == V.OK
+        print("   [%-7s] %-42s cup_generati_coerenti: %s (atteso %s)"
+              % ("ok" if bene else "FALLITO", "conteggi dei CUP che tornano",
+                 livello(esiti, "cup_generati_coerenti"), V.OK))
         tutti.append(bene)
 
     print()

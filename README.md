@@ -122,6 +122,10 @@ urbani integrati): si scaricano le fonti pubbliche, si calcolano i numeri del me
 bollettino di **che cosa è cambiato**, e prima di pubblicarlo una batteria di controlli decide se i
 numeri si possono dire.
 
+- `pipeline/` è **autosufficiente**: gli indici (CUP→CIG e archivio dei bandi, 1,2 GB in tutto) si
+  ricostruiscono dalle fonti con `costruisci_indici.py`. Provato il 19/12/2026: indice CUP→CIG in 65
+  secondi, archivio dei bandi in 9 minuti, e l'istantanea di dicembre rifatta così, da zero, è quella
+  pubblicata qui.
 - `pipeline/LEGGIMI.md` — che cosa fa, come si lancia, quali fonti usa (con licenza), che cosa non è
   incluso (le fonti grezze: 2 GB, si riscaricano dal catalogo `manifest.json` con URL e sha256).
 - `pipeline/istantanee/` e `pipeline/bollettini/` — i numeri di giugno e dicembre 2026 e il

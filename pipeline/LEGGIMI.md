@@ -59,9 +59,9 @@ del catalogo che dichiara una data diversa da quella scritta dentro il file.
 
 | misura | CUP | assegnato | base d'asta dei lotti aggiudicati | importo aggiudicato | pagato PNRR | quota pagata |
 |---|---|---|---|---|---|---|
-| Medie opere (comma 139) | 1.739 | 1.203,6 M€ | 806,8 M€ | 628,9 M€ | — | — |
-| Rigenerazione urbana | 2.264 | 4.212,4 M€ | 4.262,2 M€ | 3.860,3 M€ | 1.645,4 M€ | 82,7 % |
-| Piani Urbani Integrati | 608 | 2.555,1 M€ | 2.081,3 M€ | 1.688,5 M€ | 632,2 M€ | 70,3 % |
+| Medie opere (comma 139) | 1.739 | 1.203,6 M€ | 840,7 M€ | 631,5 M€ | — | — |
+| Rigenerazione urbana | 2.264 | 4.212,4 M€ | 4.700,3 M€ | 3.863,1 M€ | 1.645,4 M€ | 82,7 % |
+| Piani Urbani Integrati | 608 | 2.555,1 M€ | 2.122,0 M€ | 1.691,8 M€ | 632,2 M€ | 70,3 % |
 
 I numeri del mese stanno in `istantanee/2026-12/sintesi.json`, il confronto con giugno nel
 bollettino, i flussi dell'anno in `bollettini/2026-12-flussi.md`.
@@ -85,3 +85,7 @@ scaricato riportava `Data di Estrazione 16/11/2026`. L'istantanea registra tutte
 E i conteggi sono **flussi**, non giacenze: `flussi.py` conta le cose nuove mese per mese (CUP
 generati, CIG pubblicati, gare aggiudicate, SAL emessi). Il dataset ANAC «aggiudicazioni» è in
 ritardo sul 2026: i mesi recenti si riempiono quando ANAC lo aggiorna, e il bollettino lo dice.
+I CUP generati si contano come **CUP distinti**, non come righe dell'archivio OpenCUP (che ha più
+righe che CUP): il controllo `cup_generati_coerenti` verifica che la somma dei mesi dia esattamente
+il totale dei CUP distinti — è l'errore trovato e corretto il 19/12/2026, quando i numeri del 2026
+erano gonfiati di quasi il doppio.
