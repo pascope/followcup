@@ -21,6 +21,7 @@ python ciclo_mensile.py --istantanea   # i numeri chiave delle tre misure -> ist
 python ciclo_mensile.py --bollettino   # controlli, confronto col mese prima, bollettino
 python flussi.py --mesi 12         # che cosa è NUOVO mese per mese (CUP, CIG, gare, SAL)
 python validatori.py --mese 2026-12    # i controlli a mano
+python controlla_pubblicati.py     # i numeri pubblicati in istantanee/: si può fare anche senza fonti
 python prova_validatori.py         # 12 prove: i validatori prendono gli errori?
 ```
 
