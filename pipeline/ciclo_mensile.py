@@ -137,6 +137,12 @@ def controlla_sentinelle() -> dict:
                 voce["ultimo_mese"] = mesi[-1] if mesi else None
             elif regola.get("tutte"):
                 voce[regola["nome"]] = trovati
+            else:
+                # regola «sì o no»: dice se nel testo c'è quella scritta (es. l'avviso di
+                # manutenzione del catalogo BDAP), con il pezzo di testo trovato
+                voce[regola["nome"]] = bool(trovati)
+                if trovati:
+                    voce[regola["nome"] + "_testo"] = str(trovati[0])[:120]
         esito[s["chiave"]] = voce
     return esito
 

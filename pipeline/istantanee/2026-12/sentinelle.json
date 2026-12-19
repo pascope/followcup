@@ -51,8 +51,11 @@
   ]
  },
  "bdap_mop": {
-  "cosa": "data di ultima modifica del dataset «Pagamenti Opere Pubbliche MOP»",
-  "quando": "periodico"
+  "cosa": "il catalogo OpenBDAP risponde? (OData, dataset MOP «Progetti Opere Pubbliche - Totale»)",
+  "quando": "ogni mese",
+  "manutenzione": true,
+  "manutenzione_testo": "manutenzione straordinaria",
+  "json": false
  },
  "decreti_dait": {
   "cosa": "nuovi decreti del Ministero dell'interno: è l'evento che cambia il perimetro (da guardare a mano)",

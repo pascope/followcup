@@ -1,9 +1,9 @@
 {
  "mese": "2026-12",
- "controllato_il": "2026-12-19T13:09:20Z",
+ "controllato_il": "2026-12-19T16:54:45Z",
  "riepilogo": {
-  "ok": 16,
-  "attenzione": 1,
+  "ok": 15,
+  "attenzione": 2,
   "rosso": 0
  },
  "esiti": [
@@ -19,8 +19,8 @@
   },
   {
    "nome": "sentinelle_esito",
-   "livello": "ok",
-   "dettaglio": "6 sentinelle hanno risposto (a mano: nessuna)"
+   "livello": "attenzione",
+   "dettaglio": "6 sentinelle hanno risposto (1 in manutenzione: bdap_mop)"
   },
   {
    "nome": "anac_cig_freschezza",

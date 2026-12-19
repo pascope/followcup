@@ -51,13 +51,22 @@
   },
   {
    "chiave": "bdap_mop",
-   "cosa": "data di ultima modifica del dataset «Pagamenti Opere Pubbliche MOP»",
-   "url": "https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/action/package_show?id=bcaca701-28d8-455b-aa9a-c840c5e12b75",
+   "cosa": "il catalogo OpenBDAP risponde? (OData, dataset MOP «Progetti Opere Pubbliche - Totale»)",
+   "url": "https://bdap-opendata.rgs.mef.gov.it/ODataProxy/MdData('bda1676b-62ab-44b7-8f9a-ca93b8534488%40rgs')/DataRows?%24format=json&%24top=1",
    "intestazioni": "json",
-   "metodo": "manuale",
-   "regole": [],
-   "quando": "periodico",
-   "nota": "la pagina del dataset si apre a mano (https://bdap-opendata.rgs.mef.gov.it/opendata/spd_mop_sal_mon_reg00_01_9999): mostra «Dati osservati al …»"
+   "metodo": "get",
+   "regole": [
+    {
+     "nome": "manutenzione",
+     "regex": "(?i)manutenzione straordinaria"
+    },
+    {
+     "nome": "json",
+     "regex": "(?s)^\\s*\\{"
+    }
+   ],
+   "quando": "ogni mese",
+   "nota": "Il 19/12/2026 il catalogo rispondeva a ogni indirizzo (CKAN compreso) con la pagina del portale: «il catalogo Open Data non è disponibile per attività di manutenzione straordinaria». Se manutenzione è falso e json è vero, il catalogo è tornato. Lo stesso OData è quello che usa il backend (tools/dvns.py) e l'API CKAN del catalogo non risponde più dal novembre 2026."
   },
   {
    "chiave": "decreti_dait",

@@ -120,12 +120,18 @@ def controlla_fonti(mese: str, impronte: bool = False) -> list:
                           "nessun esito di sentinella per %s: lancia --sentinelle" % mese))
     else:
         con_errori = [k for k, v in sent.items() if v.get("errori")]
-        manuali = [k for k, v in sent.items() if v.get("manuale")]
-        esiti.append(voce("sentinelle_esito",
-                          ATTENZIONE if con_errori else OK,
-                          ("%d sentinelle non hanno risposto: %s" % (len(con_errori), ", ".join(con_errori[:4])))
-                          if con_errori else "%d sentinelle hanno risposto (a mano: %s)"
-                          % (len(sent), ", ".join(manuali) if manuali else "nessuna")))
+        in_manutenzione = [k for k, v in sent.items() if v.get("manutenzione")]
+        if con_errori:
+            esiti.append(voce("sentinelle_esito", ATTENZIONE,
+                              "%d sentinelle non hanno risposto: %s"
+                              % (len(con_errori), ", ".join(con_errori[:4]))))
+        elif in_manutenzione:
+            esiti.append(voce("sentinelle_esito", ATTENZIONE,
+                              "%d sentinelle hanno risposto (%s in manutenzione: %s)"
+                              % (len(sent), len(in_manutenzione), ", ".join(in_manutenzione[:3]))))
+        else:
+            esiti.append(voce("sentinelle_esito", OK,
+                              "%d sentinelle hanno risposto" % len(sent)))
 
         # freschezza dei file ANAC dei CIG: sono la fonte dei conteggi mensili
         ultimo = sent.get("anac_cig", {}).get("ultimo_mese")
