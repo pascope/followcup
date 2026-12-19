@@ -53,8 +53,6 @@ def main() -> int:
     uscita_dir.mkdir(parents=True, exist_ok=True)
     csv_gz = uscita_dir / ("cup_cig_%s.csv.gz" % args.mese)
 
-    print("perimetri…")
-
     print("indice: %s" % CFG.cup_cig)
     con = sqlite3.connect("file:%s?mode=ro" % CFG.cup_cig, uri=True)
     righe = 0
