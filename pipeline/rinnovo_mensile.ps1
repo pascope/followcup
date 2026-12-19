@@ -1,9 +1,10 @@
-﻿# Rinnovo mensile dei dati: fonti -> indici -> numeri -> bollettino -> commit.
+﻿# Rinnovo mensile dei dati: fonti -> indici -> numeri -> bollettino -> pubblicazione.
 #
-# È il «primo turno» del rinnovo: il 5 di ogni mese alle 18:00, sul computer, con l'Utilità di
-# pianificazione (vedi pianifica_mensile.ps1). Se il computer non lo fa, il 6 lo fa il controllo
-# automatico in cloud (.github/workflows/rinnovo-mensile.yml): chi arriva primo lo fa, l'altro lo
-# salta — perché il segnale che il lavoro è fatto è il mese pubblicato in questo repository.
+# È **il** rinnovo: gira sul computer, il 5 di ogni mese alle 18:00, con l'Utilità di pianificazione
+# (vedi pianifica_mensile.ps1). Non può girare in cloud: il 19/12/2026 si è provato e i server di
+# ANAC rispondono 403 ai runner di GitHub (102 file su 105 irraggiungibili da lì, solo ISTAT
+# scarica). Il controllo in cloud (.github/workflows/controllo-mensile.yml) perciò non rinnova:
+# il 6 guarda se il mese è pubblicato e, se non lo è, apre una segnalazione.
 #
 # Ogni passo scrive nel registro del mese: logs\AAAAMM.log. Se un passo fallisce si ferma lì: un
 # bollettino fatto su dati a metà non si pubblica.
@@ -87,16 +88,15 @@ if (-not $SoloProva) {
         Scrivi "   niente di nuovo da committare"
     }
 
-    # 5. si pubblica nel repository pubblico. Serve anche come segnale: il controllo automatico su
-    #    GitHub guarda se il mese è già lì e, se c'è, non rifà niente. Se questo passo non riesce
-    #    (per esempio perché git non ha le credenziali) il rinnovo in cloud rifà il mese da capo.
+    # 5. si pubblica nel repository pubblico: è anche il segnale che il mese è stato fatto (il
+    #    controllo in cloud del 6 guarda se il mese è lì e, se manca, apre una segnalazione).
     #    In un clone singolo la cartella `followcup` non c'è e questo passo si salta da solo.
     Scrivi "== pubblicazione nel repository pubblico"
     $pubblico = Join-Path $repo "followcup"
     if (-not (Test-Path $pubblico)) {
         Scrivi "   non c'è la cartella ${pubblico}: salto la pubblicazione (in un clone singolo è normale)"
     } elseif (-not (Esegui "copia in followcup/pipeline" @("_pubblica_pipeline.py"))) {
-        Scrivi "   pubblicazione non riuscita: il mese lo rifarà il controllo automatico su GitHub"
+        Scrivi "   pubblicazione non riuscita: il mese resta solo in locale"
     } else {
         & git -C $pubblico add -A 2>&1 | Out-Null
         $daPub = & git -C $pubblico status --porcelain
@@ -105,15 +105,26 @@ if (-not $SoloProva) {
             $spinto = & git -C $pubblico push origin main 2>&1 | ForEach-Object { "$_" }
             $spinto | ForEach-Object { Add-Content -Path $log -Value "   $_" -Encoding UTF8 }
             if ($LASTEXITCODE -eq 0) { Scrivi "   pubblicato su GitHub" }
-            else { Scrivi "   push non riuscito: il mese lo rifarà il controllo automatico su GitHub" }
+            else { Scrivi "   push non riuscito: il mese resta solo in locale" }
         } else {
             Scrivi "   niente di nuovo da pubblicare"
         }
     }
+
+    # 6. l'indice pubblico CUP->CIG: si costruisce qui (in cloud ANAC non risponde) e si pubblica
+    #    fra le release di GitHub. Il file pesa 67 MB e non entra nel repository; gli allegati
+    #    vecchi della release si tolgono da soli.
+    Scrivi "== indice pubblico CUP->CIG"
+    if (-not (Esegui "indice pubblico" @("indice_pubblico.py", "--mese", $Mese))) {
+        Scrivi "   indice non costruito: la release resta quella del mese scorso"
+    } elseif (-not (Esegui "pubblicazione della release" @("pubblica_indice.py", "--mese", $Mese))) {
+        Scrivi "   indice non pubblicato: la release resta quella del mese scorso"
+    }
 }
 
 if ($SoloProva) {
-    Scrivi "   (prova) commit nel repository privato, _pubblica_pipeline.py, commit e push in quello pubblico"
+    Scrivi "   (prova) commit nel repository privato, _pubblica_pipeline.py, commit e push in quello pubblico,"
+    Scrivi "   (prova) indice_pubblico.py e pubblica_indice.py (la release con l'indice CUP->CIG)"
 }
 
 Scrivi "RINNOVO FINITO — registro in $log"

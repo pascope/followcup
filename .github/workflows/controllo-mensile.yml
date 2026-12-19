@@ -1,0 +1,93 @@
+name: Controllo mensile del rinnovo
+
+# Non rinnova: controlla. Il rinnovo dei dati lo fa il computer, perché i server di ANAC
+# rispondono 403 ai runner di GitHub e il sito di Italia Domani non risponde affatto (verificato
+# il 19/12/2026: 102 file su 105 irraggiungibili da qui, solo ISTAT scarica). Un rinnovo in cloud
+# non potrebbe quindi funzionare: questo lavoro dice se il mese è stato fatto, e se non lo è
+# apre una segnalazione con le istruzioni.
+#
+# Gira il 6 di ogni mese alle 5:00 UTC, cioè dopo il turno del computer (il 5 alle 18:00).
+# Si può lanciare a mano da Actions → «Controllo mensile del rinnovo» → Run workflow.
+
+on:
+  schedule:
+    - cron: "0 5 6 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  controllo:
+    name: Il mese è stato pubblicato?
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Mese di lavoro
+        id: mese
+        run: echo "mese=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+
+      - name: "1. C'è il mese?"
+        id: presenza
+        env:
+          MESE: ${{ steps.mese.outputs.mese }}
+        run: |
+          if [ -f "pipeline/istantanee/$MESE/sintesi.json" ]; then
+            echo "c_e=si" >> "$GITHUB_OUTPUT"
+            echo "Il mese $MESE è pubblicato."
+          else
+            echo "c_e=no" >> "$GITHUB_OUTPUT"
+            echo "Il mese $MESE NON è pubblicato."
+          fi
+
+      - name: "2. I numeri pubblicati tengono"
+        run: python3 pipeline/controlla_pubblicati.py
+
+      - name: "3. Se il mese manca, apri una segnalazione"
+        if: steps.presenza.outputs.c_e == 'no'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MESE: ${{ steps.mese.outputs.mese }}
+        run: |
+          set -e
+          TITOLO="Rinnovo di $MESE non pubblicato"
+          if gh issue list --state open --search "$TITOLO in:title" --json title --jq '.[].title' | grep -q "$TITOLO"; then
+            echo "Segnalazione già aperta: non ne apro un'altra."
+            exit 0
+          fi
+          cat > corpo.md <<EOF
+          Il rinnovo di **$MESE** non risulta pubblicato: \`pipeline/istantanee/$MESE/sintesi.json\` non c'è.
+
+          Il rinnovo gira **sul computer** (il 5 di ogni mese alle 18:00), non qui: i server di ANAC
+          rispondono \`403\` ai runner di GitHub e il sito di Italia Domani non risponde affatto, quindi
+          da questo ambiente i dati non si possono scaricare (verificato il 19/12/2026: 102 file su
+          105 irraggiungibili, solo ISTAT scarica).
+
+          Che cosa fare, in ordine:
+
+          1. accendere il computer: se era spento, il rinnovo parte al primo avvio utile
+             (\`StartWhenAvailable\`), e questo mese si sistema da solo;
+          2. se non parte, lanciarlo a mano:
+             \`powershell -File C:\\...\\CUP\\PIPELINE\\rinnovo_mensile.ps1\`
+             (con \`-SoloProva\` dice che cosa farebbe, senza farlo);
+          3. se l'attività non è registrata:
+             \`powershell -File C:\\...\\CUP\\PIPELINE\\pianifica_mensile.ps1\`
+             (con \`-Guarda\` si vede com'è registrata).
+
+          Il registro del mese è in \`CUP\\PIPELINE\\logs\\$MESE.log\`.
+          EOF
+          gh issue create --title "$TITOLO" --body-file corpo.md
+          echo "Segnalazione aperta."
+
+      - name: "4. Se il mese manca, il lavoro si dichiara rosso"
+        if: steps.presenza.outputs.c_e == 'no'
+        run: |
+          echo "Il mese ${{ steps.mese.outputs.mese }} non è pubblicato: vedi la segnalazione aperta."
+          exit 1

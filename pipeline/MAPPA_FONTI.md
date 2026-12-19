@@ -49,6 +49,7 @@ Si riscaricano quando servono: l'indirizzo e l'impronta stanno nel catalogo. La 
 - **Il dataset ANAC «aggiudicazioni» è in ritardo sul 2026**: 16.666 record datati 2026 contro 1,2 milioni nel 2025. I mesi recenti si riempiono quando ANAC lo aggiorna.
 - **La base d'asta non è l'aggiudicato.** L'importo del lotto che sta nell'archivio dei bandi è il prezzo di partenza; l'importo aggiudicato sta solo nel dataset «aggiudicazioni». Sono due campi distinti (`base_asta_lotti_aggiudicati` e `aggiudicato`) e vanno confrontati, non confusi.
 - **ANAC risponde vuoto agli agenti utente corti** (269 byte di pagina): serve una stringa da browser, altrimenti si scarica un file vuoto senza nessun errore.
+- **ANAC e Italia Domani non rispondono ai server in cloud**: il 19/12/2026, provando a far girare il rinnovo su GitHub Actions, ANAC ha risposto 403 e il sito di Italia Domani non ha risposto. Su 105 file del catalogo, da lì 102 erano irraggiungibili; scaricava solo ISTAT. Il rinnovo perciò si fa da una rete normale, non da un datacenter.
 - **OpenBDAP non è raggiungibile** (19/12/2026): ogni indirizzo — CKAN compreso — restituisce la pagina del portale con l'avviso di manutenzione straordinaria. La fonte che funziona, quando c'è, è l'OData proxy.
 - **L'archivio OpenCUP completo (3,4 GB) non si tiene**: si tengono l'estratto dei perimetri e i conteggi nazionali. È una fonte «a richiesta».
 

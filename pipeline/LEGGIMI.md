@@ -34,25 +34,31 @@ Il primo giro è lungo (le fonti sono circa 2,3 GB, gli indici una decina di min
 ciclo mensile è questione di minuti. Non serve altro: `config.json` dice dove stanno le cose e
 tutti i percorsi sono relativi a questa cartella.
 
-## Si rinnova da solo, ogni mese
+## Il rinnovo gira sul computer, non in cloud — e il perché
 
-`.github/workflows/rinnovo-mensile.yml` è il **turno di riserva** del rinnovo: il 6 di ogni mese
-alle 5:00 UTC guarda se il mese è già pubblicato qui (lo fa il computer il 5 alle 18:00, con la sua
-pianificazione) e, se non c'è, lo fa lui. Cioè: `scarica_tutte.py --rinnovo` (domanda al server per
-ogni fonte: se la firma — byte trasferiti e data di modifica — non è cambiata non si scarica
-niente, se è cambiata si riscarica solo quello), poi `costruisci_indici.py`, sentinelle, istantanea,
-flussi, validatori, bollettino. Se tutto va bene apre una **pull request** con i numeri del mese: si
-guarda e si approva. Se un controllo è rosso il bollettino non viene scritto e il lavoro fallisce,
-quindi non arriva nessuna proposta.
+Il 19/12/2026 si è provato a far girare il rinnovo su GitHub Actions: **non si può**. I server di
+ANAC rispondono `403` ai runner di GitHub e il sito di Italia Domani non risponde affatto. Su 105
+file del catalogo, da lì, **102 sono irraggiungibili**; scarica solo ISTAT. Non è un problema di
+codice: è che le banche dati pubbliche italiane non si fanno scaricare da un datacenter.
 
-Si può lanciare a mano da Actions → «Rinnovo mensile dei dati» → *Run workflow* (l'opzione «forza»
-rifà il mese anche se è già pubblicato). Il rinnovo non riscarica per forza: la prima volta registra
-la firma di ogni file senza scaricare nulla, e dai mesi dopo scarica solo ciò che è cambiato.
-L'esito sta in `fonti/novita.json`.
+Quindi:
+
+- **il rinnovo è locale**: `rinnovo_mensile.ps1`, il 5 di ogni mese alle 18:00, con la sua
+  pianificazione (vedi sotto). Se il computer è spento, Windows lo fa partire al primo avvio utile;
+- **il cloud controlla**: `.github/workflows/controllo-mensile.yml`, il 6 alle 5:00 UTC, guarda se
+  il mese è pubblicato qui e, se manca, **apre una segnalazione** con le istruzioni per farlo (e il
+  lavoro si dichiara rosso, così si vede);
+- **l'indice CUP→CIG si pubblica da qui**: `indice_pubblico.py` + `pubblica_indice.py` costruiscono
+  il file e lo caricano fra gli allegati della release `indice-cup-cig`, togliendo l'allegato del
+  mese prima (67 MB al mese, se no si accumulano).
+
+Il rinnovo non riscarica per forza: chiede al server la firma di ogni file (byte trasferiti e data
+di modifica) e scarica solo ciò che è cambiato. La prima volta registra le firme senza scaricare
+nulla. L'esito sta in `fonti/novita.json`.
 
 ### Il turno del computer (Windows)
 
-Il primo turno del rinnovo sta in due script PowerShell, qui accanto:
+Il rinnovo sta in due script PowerShell, qui accanto:
 
 ```powershell
 powershell -File pianifica_mensile.ps1     # registra l'attività: il 5 di ogni mese alle 18:00
@@ -62,11 +68,12 @@ powershell -File pianifica_mensile.ps1 -Guarda    # com'è registrata; -Togli la
 ```
 
 `rinnovo_mensile.ps1` fa in fila: fonti (`--rinnovo`) → indice CUP→CIG → archivio dei bandi **solo
-se sono arrivati CIG nuovi** → sentinelle → istantanea → flussi → validatori e bollettino → commit.
-Scrive un registro per mese in `logs\AAAAMM.log` e **si ferma al primo passo che fallisce**: un
-bollettino su dati a metà non si pubblica. Se dopo il rinnovo esiste una cartella `followcup`
-accanto al repository, ci copia dentro la pipeline e la pubblica — è il segnale che il turno del
-computer ce l'ha fatta; se quella cartella non c'è (clone singolo), il passo si salta da solo.
+se sono arrivati CIG nuovi** → sentinelle → istantanea → flussi → segnali → aste → mappa delle fonti
+→ validatori e bollettino → commit → pubblicazione qui → indice pubblico nella release. Scrive un
+registro per mese in `logs\AAAAMM.log` e **si ferma al primo passo che fallisce**: un bollettino su
+dati a metà non si pubblica. Se accanto al repository esiste una cartella `followcup`, ci copia
+dentro la pipeline e la pubblica; se quella cartella non c'è (clone singolo), il passo si salta da
+solo.
 
 `pianifica_mensile.ps1` registra l'attività con un trigger **mensile** (classe CIM
 `MSFT_TaskMonthlyTrigger`), `StartWhenAvailable` (se il computer è spento recupera al primo avvio),
