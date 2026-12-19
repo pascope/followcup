@@ -337,12 +337,13 @@ def pagina(mese: str) -> str:
         corpo.append(grafico([(x["mese"][5:], x["cig"]) for x in ultimi]))
         comuni = appalti.get("comuni") or []
         if comuni:
-            corpo.append('<p class="etichetta">Dove si bandisce di più — %s</p>' % appalti.get("mese_classifica"))
+            corpo.append('<p class="etichetta">Dove si bandisce di più — %s</p>'
+                         % mese_in_parole(appalti.get("mese_classifica") or mese))
             corpo.append(barre([(c["comune"], c["cig"], it(c["cig"]),
                                  "%s ab. · %s%% diretti" % (it(c["popolazione"]),
                                                             it(c["quota_affidamenti_diretti"], 0)))
                                 for c in comuni[:8]]))
-        righe = [[x["mese"], it(x["cig"]), it(x["importo_mediano"]) + " €",
+        righe = [[mese_in_parole(x["mese"]), it(x["cig"]), it(x["importo_mediano"]) + " €",
                   it(x["quota_affidamenti_diretti"], 1) + " %", it(x["quota_gare_aperte"], 1) + " %"]
                  for x in reversed(ultimi)]
         corpo.append(chiuso("Tutti i numeri, mese per mese",
@@ -445,7 +446,8 @@ def pagina(mese: str) -> str:
         ultimo = qualita["mesi"][-1]
         corpo = [verdetto(
             "Nel file di %s, il <b>%s%%</b> delle righe è ripetuto: lo stesso CIG scritto più volte."
-            % (ultimo["mese"], it(100 * ultimo["righe_ripetute"] / (ultimo["righe"] or 1), 1)),
+            % (mese_in_parole(ultimo["mese"].replace("_", "-")),
+               it(100 * ultimo["righe_ripetute"] / (ultimo["righe"] or 1), 1)),
             "E il %s%% dei CIG di quel mese era già comparso in un altro file: dal 2026 i file "
             "sono delta. Chi somma i mesi senza togliere i doppioni gonfia i numeri."
             % it(100 * ultimo["gia_visti_altrove"] / (ultimo["cig_distinti"] or 1), 1))]
@@ -460,7 +462,7 @@ def pagina(mese: str) -> str:
                                 "%s%% delle aggiudicate"
                                 % it(100 * (agg.get("senza_importo") or 0) / (agg.get("aggiudicate") or 1), 1)))
         corpo.append("</div>")
-        righe = [[m["mese"], it(m["righe"]), it(m["cig_distinti"]),
+        righe = [[mese_in_parole(m["mese"].replace("_", "-")), it(m["righe"]), it(m["cig_distinti"]),
                   it(100 * m["righe_ripetute"] / (m["righe"] or 1), 1) + " %",
                   it(100 * m["senza_luogo"] / (m["cig_distinti"] or 1), 1) + " %",
                   it(100 * m["gia_visti_altrove"] / (m["cig_distinti"] or 1), 1) + " %"]
@@ -482,7 +484,7 @@ def pagina(mese: str) -> str:
         ultimo = chiusi[-1] if chiusi else finestra[-1]
         in_corso = finestra[-1] if finestra[-1] != ultimo else None
         corpo = [verdetto(
-            "In %s sono stati pubblicati <b>%s CIG</b> e <b>%s CUP</b> nuovi in tutta Italia."
+            "A %s sono stati pubblicati <b>%s CIG</b> e <b>%s CUP</b> nuovi in tutta Italia."
             % (mese_in_parole(ultimo), it(f.get("cig", {}).get(ultimo, 0)),
                it(f.get("cup_generati", {}).get(ultimo, 0))),
             "Flussi, non giacenze: quello che nasce nel mese. Gare aggiudicate: %s, per %s.%s"
@@ -492,7 +494,7 @@ def pagina(mese: str) -> str:
                 % (mese_in_parole(in_corso), it(f.get("cig", {}).get(in_corso, 0)),
                    copertura.get(in_corso) or "n.d.")) if in_corso else ""))]
         corpo.append(grafico([(m[5:], f.get("cig", {}).get(m, 0)) for m in finestra]))
-        righe = [[m, it(f.get("cup_generati", {}).get(m, 0)), it(f.get("cig", {}).get(m, 0)),
+        righe = [[mese_in_parole(m), it(f.get("cup_generati", {}).get(m, 0)), it(f.get("cig", {}).get(m, 0)),
                   it(f.get("gare_aggiudicate", {}).get(m, 0)),
                   milioni(f.get("importo_aggiudicato", {}).get(m, 0)),
                   it(f.get("sal", {}).get(m, 0))] for m in reversed(finestra)]
@@ -509,7 +511,11 @@ def pagina(mese: str) -> str:
     if sent:
         voci = []
         if sent.get("anac_cig"):
-            voci.append(("ANAC — CIG mensili", "ultimo mese presente: %s" % (sent["anac_cig"].get("ultimo_mese") or "n.d."), "ok", "ok"))
+            ultimo_mese = sent["anac_cig"].get("ultimo_mese") or "n.d."
+            voci.append(("ANAC — CIG mensili",
+                         "ultimo file: %s (%s)"
+                         % (mese_in_parole(ultimo_mese.replace("_", "-")) if "_" in ultimo_mese else ultimo_mese,
+                            ultimo_mese), "ok", "ok"))
         if sent.get("anac_aggiudicazioni"):
             versioni = sent["anac_aggiudicazioni"].get("versioni") or []
             voci.append(("ANAC — aggiudicazioni", "ultima versione: %s" % (versioni[-1] if versioni else "n.d."),
