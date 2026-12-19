@@ -68,6 +68,6 @@ jobs:
       - name: Prova dei validatori
         run: python3 pipeline/prova_validatori.py
 
-      - name: Controlla i numeri pubblicati (senza le fonti: solo istantanea e flussi)
+      - name: "Controlla i numeri pubblicati (senza le fonti: solo istantanea e flussi)"
         run: python3 pipeline/controlla_pubblicati.py
 
