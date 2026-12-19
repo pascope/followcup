@@ -69,17 +69,5 @@ jobs:
         run: python3 pipeline/prova_validatori.py
 
       - name: Controlla i numeri pubblicati (senza le fonti: solo istantanea e flussi)
-        run: |
-          python3 - <<'EOF'
-          import sys, pathlib
-          sys.path.insert(0, "pipeline")
-          import validatori as V
-          esiti = V.controlla_tutto("2026-12", con_fonti=False)
-          V.stampa(esiti)
-          rossi = [e for e in esiti if e["livello"] == V.ROSSO]
-          if rossi:
-              print("Controlli rossi sui numeri pubblicati:", [e["nome"] for e in rossi])
-              sys.exit(1)
-          print("I numeri pubblicati in istantanee/ e bollettini/ tengono.")
-          EOF
+        run: python3 pipeline/controlla_pubblicati.py
 
