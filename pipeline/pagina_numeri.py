@@ -3,11 +3,14 @@
 
 Come è fatta. Ogni sezione dice **una frase con il numero dentro** (la tessera con la barra
 arancione, come il verdetto della demo), poi mostra il grafico o le barre, e solo alla fine mette
-le tabelle complete — chiuse, dietro un «mostra tutti i numeri» che è HTML nativo (`<details>`),
+le tabelle complete, chiuse dietro un «mostra tutti i numeri» che è HTML nativo (`<details>`),
 senza JavaScript. I numeri grandi sono in Space Grotesk, le etichette in monospazio maiuscolo.
 
-Si genera dai file del mese (`istantanee/AAAAMM/`): flussi, qualità, PNRR, appalti, aggiudicatari,
-sentinelle. Tavolozza e caratteri sono quelli di `index.html`: le due pagine sono la stessa cosa.
+Dopo una revisione di design (19/12/2026): le barre delle classifiche sono una griglia sola (le
+colonne combaciano fra una riga e l'altra), le tabelle scorrono invece di essere tagliate, il
+grafico è in HTML e non in SVG (il testo resta leggibile anche da telefono), ogni blocco ha un
+titolo vero per chi naviga per intestazioni, e le tabelle hanno `scope`, `caption` e intestazioni
+di riga.
 
 Uso: python pagina_numeri.py [--mese 2026-12] [--uscita .../followcup/numeri.html]
 """
@@ -28,6 +31,7 @@ REPO = "https://github.com/pascope/followcup"
 
 MESI_IT = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto",
            "settembre", "ottobre", "novembre", "dicembre"]
+MESI_BREVI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"]
 NOMI_MISSIONI = {
     "M1": "Digitalizzazione", "M2": "Rivoluzione verde", "M3": "Mobilità sostenibile",
     "M4": "Istruzione e ricerca", "M5": "Inclusione e coesione", "M6": "Salute",
@@ -45,6 +49,11 @@ def milioni(v):
     return "n.d." if v is None else it(v / 1e6, 1) + " M€"
 
 
+def pc(v, dec=1):
+    """Percentuale come si scrive in italiano: numero, virgola, spazio, simbolo."""
+    return "n.d." if v is None else it(v, dec) + " %"
+
+
 def carica(percorso: Path):
     return json.loads(percorso.read_text(encoding="utf-8")) if percorso.exists() else None
 
@@ -57,15 +66,38 @@ def mese_in_parole(mese: str) -> str:
         return mese
 
 
+def data_in_parole(iso) -> str:
+    """'2026-12-01' -> '1° dicembre 2026'."""
+    try:
+        a, m, g = (int(x) for x in str(iso)[:10].split("-"))
+        return "%d%s %s %d" % (g, "°" if g == 1 else "", MESI_IT[m - 1], a)
+    except Exception:  # noqa: BLE001
+        return str(iso or "n.d.")
+
+
+def mese_breve(mese: str) -> str:
+    try:
+        _, m = (int(x) for x in mese.split("-"))
+        return MESI_BREVI[m - 1]
+    except Exception:  # noqa: BLE001
+        return mese
+
+
 # --------------------------------------------------------------------------- stile
 CSS = """
 :root{
   --cream:#13120F; --ink:#EDE9DD; --surface:#1C1A15; --muted:#A39E8F;
   --border:rgba(243,241,234,0.12); --accent:#FF4D1C; --accent-text:#FFA06B;
-  --accent-soft:#2E1B10; --ok:#5FD98A; --parziale:#D4C9A8; --radius:14px;
+  --accent-soft:#2E1B10; --ok:#5FD98A; --ok-soft:#15261C;
+  --danger:#FF6F61; --danger-soft:#2B1512;
+  --parziale:#D4C9A8; --parziale-soft:#26231A;
+  --radius:14px; --radius-sm:10px;
+  --ease-out:cubic-bezier(.16,1,.3,1); --dur-fast:200ms;
+  color-scheme:dark;
 }
 *{box-sizing:border-box;}
-html{scroll-behavior:smooth;}
+html{scroll-behavior:smooth; scrollbar-color:var(--border) var(--surface);}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} .scroll-meter{display:none;} }
 body{margin:0; padding-top:36px; background:var(--cream); color:var(--ink);
   font-family:'Inter',system-ui,sans-serif; font-size:17px; line-height:1.6;
   -webkit-font-smoothing:antialiased;}
@@ -76,137 +108,201 @@ body::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:non
     linear-gradient(rgba(255,77,28,0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,77,28,0.05) 1px, transparent 1px);
   background-size:28px 28px, 72px 72px, 64px 64px, 64px 64px;}
+.visually-hidden{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+  clip:rect(0,0,0,0); white-space:nowrap; border:0;}
 .console-bar{position:fixed; top:0; left:0; right:0; height:36px; z-index:50; display:flex;
   justify-content:space-between; align-items:center; padding:0 20px;
-  font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.04em;
-  background:rgba(19,18,15,.92); border-bottom:1px solid var(--border); backdrop-filter:blur(8px);}
+  font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.08em;
+  text-transform:uppercase; background:rgba(19,18,15,.92); border-bottom:1px solid var(--border);
+  backdrop-filter:blur(8px);}
 .console-wordmark{color:var(--ink); font-weight:600;}
 .console-section{color:var(--muted);}
+.scroll-meter{position:fixed; top:36px; left:0; right:0; height:2px; background:transparent;
+  z-index:49; pointer-events:none;}
+.scroll-meter-fill{display:block; height:100%; width:100%; background:var(--accent);
+  transform-origin:left; transform:scaleX(0);}
+@supports (animation-timeline: scroll()){
+  .scroll-meter-fill{animation:scrollGrow linear; animation-timeline:scroll(root);}
+  @keyframes scrollGrow{to{transform:scaleX(1);}}
+}
 .dentro{max-width:1080px; margin:0 auto; padding:0 48px;}
 @media (max-width:680px){ .dentro{padding:0 20px;} body{font-size:16px;} }
+a:focus-visible, summary:focus-visible, details .corpo:focus-visible{
+  outline:2px solid var(--ink); outline-offset:3px; border-radius:4px;}
+summary:focus-visible{outline-offset:-2px;}
 header.hero{padding:104px 0 64px; border-bottom:1px solid var(--border);}
 .occhiello{font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.14em;
   text-transform:uppercase; color:var(--accent-text); margin:0 0 20px;}
 h1{font-family:'Space Grotesk',sans-serif; font-size:clamp(2.5rem,5.4vw,4.4rem); font-weight:700;
   line-height:1.03; letter-spacing:-.025em; margin:0 0 22px; max-width:17ch;}
-h1 em{font-style:normal; color:var(--muted); display:block; font-size:.44em; font-weight:600;
+h1 .riga-2{display:block; color:var(--muted); font-size:.48em; font-weight:600;
   letter-spacing:-.005em; margin-top:.4em;}
 p.sotto{max-width:60ch; color:var(--muted); margin:0; font-size:18px;}
-.agganci{display:grid; grid-template-columns:repeat(auto-fit,minmax(205px,1fr)); gap:16px; margin:44px 0 0;}
+.agganci{display:grid; grid-template-columns:repeat(auto-fit,minmax(205px,1fr)); gap:14px; margin:44px 0 0;}
 .aggancio{border:1px solid var(--border); border-radius:var(--radius); padding:20px 22px;
   background:var(--surface); text-decoration:none; color:inherit; display:block;
-  transition:border-color 180ms, transform 180ms;}
+  transition:border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);}
 .aggancio:hover{border-color:var(--accent); transform:translateY(-2px);}
-.aggancio span{display:block; font-family:'JetBrains Mono',monospace; font-size:11px;
-  letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:10px;}
-.aggancio strong{display:block; font-family:'Space Grotesk',sans-serif; font-size:26px;
-  font-weight:700; letter-spacing:-.02em; line-height:1.15;}
-.aggancio em{font-style:normal; display:block; margin-top:6px; font-size:13.5px; color:var(--muted);}
-section{padding:84px 0; border-bottom:1px solid var(--border);}
+.aggancio span{display:block; font-family:'JetBrains Mono',monospace; font-size:13px;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:10px;}
+.aggancio strong{display:block; font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(1.75rem,3.2vw,2.6rem); font-weight:700; letter-spacing:-.02em; line-height:1.1;
+  font-variant-numeric:tabular-nums;}
+.aggancio em{font-style:normal; display:block; margin-top:8px; font-size:13.5px; color:var(--muted);}
+section{padding:84px 0; border-bottom:1px solid var(--border); scroll-margin-top:56px;}
+@media (max-width:680px){
+  header.hero{padding:56px 0 40px;} section{padding:56px 0;} footer{padding:44px 0 56px;}
+}
 .etichetta{font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.14em;
-  text-transform:uppercase; color:var(--accent-text); margin:0 0 12px;}
+  text-transform:uppercase; color:var(--accent-text); margin:0 0 12px; font-weight:400;}
 h2{font-family:'Space Grotesk',sans-serif; font-size:clamp(1.7rem,2.8vw,2.5rem); font-weight:600;
   letter-spacing:-.018em; margin:0 0 18px; max-width:24ch;}
 .verdetto{position:relative; border:1px solid var(--border); border-radius:var(--radius);
-  background:var(--surface); padding:30px 32px; margin:0 0 28px; max-width:840px; overflow:hidden;}
+  background:var(--surface); padding:30px 32px; margin:0 0 28px; overflow:hidden;}
 .verdetto::before{content:""; position:absolute; top:0; left:0; width:100%; height:3px;
   background:var(--accent);}
+@media (max-width:680px){ .verdetto{padding:22px 20px;} }
 .verdetto strong{display:block; font-family:'Space Grotesk',sans-serif;
   font-size:clamp(1.35rem,2.2vw,1.9rem); font-weight:600; letter-spacing:-.015em; line-height:1.25;}
-.verdetto strong b{color:var(--accent-text); font-weight:700;}
+.verdetto strong b{color:var(--accent-text); font-weight:700; font-variant-numeric:tabular-nums;}
 .verdetto span{display:block; margin-top:12px; color:var(--muted); font-size:15.5px;}
 .colonne{display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:14px; margin:0 0 30px;}
 .numero{border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); padding:18px 20px;}
-.numero span{display:block; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.1em;
+.numero span{display:block; font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:.08em;
   text-transform:uppercase; color:var(--muted); margin-bottom:8px;}
-.numero strong{display:block; font-family:'Space Grotesk',sans-serif; font-size:25px; font-weight:700;
-  letter-spacing:-.02em; line-height:1.1;}
-.numero em{font-style:normal; display:block; margin-top:8px; font-size:12.5px; color:var(--muted);}
-.grafico{width:100%; height:auto; margin:0 0 30px;}
-.grafico .asse{font-family:'JetBrains Mono',monospace; font-size:10.5px; fill:var(--muted);}
-.grafico .valore{font-family:'JetBrains Mono',monospace; font-size:11px; fill:var(--ink);}
-.barre{margin:0 0 30px;}
-.barra{display:grid; grid-template-columns:minmax(120px,1.1fr) 3fr minmax(88px,auto);
-  gap:14px; align-items:center; padding:9px 0; border-bottom:1px solid var(--border); font-size:15px;}
-.barra:last-child{border-bottom:none;}
-.barra .nome{color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-.barra .pista{height:9px; background:rgba(243,241,234,.07); border-radius:999px; overflow:hidden;}
+.numero strong{display:block; font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(1.75rem,3.2vw,2.6rem); font-weight:700; letter-spacing:-.02em; line-height:1.1;
+  font-variant-numeric:tabular-nums;}
+.numero em{font-style:normal; display:block; margin-top:8px; font-size:13px; color:var(--muted);}
+/* il grafico è fatto di colonne in HTML: si adatta da sé e il testo resta del corpo della pagina */
+.grafico{margin:0 0 30px;}
+.colonne-barra{display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr);
+  gap:8px; align-items:end;}
+.colonna{display:flex; flex-direction:column; align-items:center; gap:6px;}
+.colonna .pista-v{width:100%; max-width:46px; height:170px; display:flex; flex-direction:column;
+  justify-content:flex-end; align-items:center; border-bottom:1px solid var(--border);}
+.colonna .valore{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink);
+  white-space:nowrap; margin-bottom:5px;}
+.colonna .pieno-v{width:100%; background:var(--accent); border-radius:3px 3px 0 0; min-height:2px;
+  flex:0 0 auto;}
+.colonna .mese{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted);}
+@media (max-width:680px){ .colonna .pista-v{height:120px;} .colonna .valore{font-size:11px;} }
+/* barre orizzontali: una griglia sola per tutte le righe, così le colonne combaciano */
+.barre{display:grid; grid-template-columns:minmax(110px,1.1fr) minmax(0,3fr) max-content;
+  column-gap:14px; margin:0 0 30px;}
+.barra{display:contents;}
+.barra > div{padding:10px 0; border-bottom:1px solid var(--border); align-self:center;}
+.barra:last-child > div{border-bottom:none;}
+.barra .nome{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.barra .pista{height:9px; background:rgba(243,241,234,.12); border-radius:999px; overflow:hidden;}
 .barra .pieno{height:100%; background:var(--accent); border-radius:999px; opacity:.85;}
 .barra .val{font-family:'JetBrains Mono',monospace; font-size:13.5px; color:var(--ink);
-  text-align:right; font-variant-numeric:tabular-nums;}
-.barra .val small{display:block; color:var(--muted); font-size:11.5px;}
+  text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap;}
+.barra .val small{display:block; color:var(--muted); font-size:12px;}
+@media (max-width:680px){
+  .barre{display:block;}
+  .barra{display:grid; grid-template-columns:1fr auto; grid-template-areas:"nome val" "pista pista";
+    gap:7px 12px; padding:12px 0; border-bottom:1px solid var(--border);}
+  .barra > div{border-bottom:none; padding:0;}
+  .barra:last-child{border-bottom:none;}
+  .barra .nome{grid-area:nome; white-space:normal;}
+  .barra .val{grid-area:val;}
+  .barra .pista{grid-area:pista;}
+}
 details{border:1px solid var(--border); border-radius:var(--radius); background:var(--surface);
-  margin:0 0 22px; overflow:hidden;}
+  margin:0 0 22px;}
 details summary{cursor:pointer; padding:16px 20px; font-family:'JetBrains Mono',monospace;
   font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted);
-  list-style:none; display:flex; justify-content:space-between; align-items:center;}
+  list-style:none; display:flex; justify-content:space-between; align-items:center; gap:14px;}
 details summary::-webkit-details-marker{display:none;}
-details summary::after{content:"+"; color:var(--accent-text); font-size:16px;}
-details[open] summary::after{content:"\2013";}
+details summary::after{content:"+"; color:var(--accent-text); font-size:16px; flex:none;}
+details[open] summary::after{content:"\\2212";}
 details summary:hover{color:var(--ink);}
-details .corpo{padding:0 20px 6px;}
-table{border-collapse:collapse; width:100%; font-size:14.5px; margin:6px 0 18px;}
-th{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.09em; text-transform:uppercase;
-  color:var(--muted); text-align:left; padding:10px 10px; border-bottom:1px solid var(--border); font-weight:500;}
-td{padding:10px 10px; border-bottom:1px solid var(--border);}
-tr:last-child td{border-bottom:none;}
+/* le tabelle scorrono invece di essere tagliate: sul telefono sono più larghe del foglio */
+details .corpo{padding:0 20px 6px; overflow-x:auto;}
+@media (max-width:680px){ details .corpo{padding:0 12px 6px;} }
+table{border-collapse:collapse; width:100%; min-width:max-content; font-size:14.5px; margin:6px 0 18px;}
+th{font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--muted); text-align:left; padding:11px 12px; border-bottom:1px solid var(--border);
+  font-weight:500; white-space:nowrap;}
+td{padding:11px 12px; border-bottom:1px solid var(--border);}
+tbody th{font-family:'Inter',sans-serif; font-size:14.5px; letter-spacing:0; text-transform:none;
+  color:var(--ink); font-weight:500; white-space:normal;}
+tr:last-child td, tr:last-child th{border-bottom:none;}
 td.num,th.num{text-align:right; font-variant-numeric:tabular-nums; font-family:'JetBrains Mono',monospace; font-size:13.5px;}
 .nota{border-left:2px solid var(--accent); padding:16px 20px; margin:0 0 24px;
   background:rgba(46,27,16,.5); border-radius:0 var(--radius) var(--radius) 0; font-size:15px;}
-.nota b{display:block; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.1em;
-  text-transform:uppercase; color:var(--accent-text); margin-bottom:8px;}
-.fonti{display:grid; gap:2px;}
-.fonte{display:grid; grid-template-columns:minmax(150px,1fr) 2fr auto; gap:16px; align-items:center;
-  padding:14px 0; border-bottom:1px solid var(--border); font-size:15px;}
-.fonte:last-child{border-bottom:none;}
-.fonte .dettaglio{color:var(--muted);}
-.fonte .stato{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.08em;
-  text-transform:uppercase; padding:5px 11px; border-radius:999px; border:1px solid var(--border); color:var(--muted);
-  white-space:nowrap;}
-.fonte .stato.ok{color:var(--ok); border-color:rgba(95,217,138,.4);}
-.fonte .stato.ko{color:var(--accent-text); border-color:rgba(255,160,107,.45); background:var(--accent-soft);}
+.fonti + .nota{margin-top:26px;}
+.nota b{display:block; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--accent-text); margin-bottom:8px; font-weight:400;}
+.fonti{display:table; width:100%; border-collapse:collapse;}
+.fonte{display:table-row;}
+.fonte > div{display:table-cell; padding:15px 16px 15px 0; border-bottom:1px solid var(--border);
+  vertical-align:middle; font-size:15px;}
+.fonte:last-child > div{border-bottom:none;}
+.fonte > div:first-child{width:30%; color:var(--ink); padding-left:2px;}
+.fonte > div:nth-child(2){color:var(--muted);}
+.fonte > .stato-cella{text-align:right; padding-right:2px; white-space:nowrap;}
+.fonte .stato{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:12px;
+  letter-spacing:.06em; text-transform:uppercase; padding:6px 12px; border-radius:999px;
+  border:1px solid transparent; white-space:nowrap;}
+.fonte .stato.ok{color:var(--ok); background:var(--ok-soft);}
+.fonte .stato.ko{color:var(--danger); background:var(--danger-soft);}
+.fonte .stato.attesa{color:var(--parziale); background:var(--parziale-soft);}
+@media (max-width:680px){
+  .fonti, .fonte, .fonte > div{display:block; width:auto;}
+  .fonte{padding:16px 0; border-bottom:1px solid var(--border);}
+  .fonte > div{border-bottom:none; padding:2px 0; width:auto !important;}
+  .fonte > .stato-cella{text-align:left; padding-top:10px;}
+}
 footer{padding:64px 0 80px; color:var(--muted); font-size:14px;}
 footer a{color:var(--accent-text); text-decoration:none; border-bottom:1px solid rgba(255,160,107,.35);}
 footer a:hover{border-bottom-color:var(--accent-text);}
-.indietro{display:inline-block; margin-top:30px; font-family:'JetBrains Mono',monospace; font-size:12.5px;
+.indietro{display:inline-block; margin-top:30px; font-family:'JetBrains Mono',monospace; font-size:13px;
   letter-spacing:.06em; text-transform:uppercase; color:var(--ink); text-decoration:none;
-  border:1px solid var(--border); border-radius:999px; padding:10px 18px;}
+  border:1px solid var(--border); border-radius:999px; padding:10px 18px;
+  transition:border-color var(--dur-fast) var(--ease-out);}
 .indietro:hover{border-color:var(--accent); color:var(--accent-text);}
 """
 
 
 # --------------------------------------------------------------------------- pezzi
-def grafico(valori):
+def grafico(valori, etichetta, descrizione):
+    """Grafico a colonne in HTML: valori = [(mese, numero)], con la descrizione per chi non vede."""
     if not valori:
         return ""
     massimo = max(v for _, v in valori) or 1
-    n = len(valori)
-    L, H = 860, 170
-    passo = L / max(n, 1)
-    barra = min(passo * 0.5, 46)
-    pezzi = ['<svg viewBox="0 0 %d %d" class="grafico" role="img">' % (L, H),
-             '<line x1="0" y1="%d" x2="%d" y2="%d" stroke="rgba(243,241,234,0.12)"/>' % (H - 24, L, H - 24)]
-    for i, (etichetta, valore) in enumerate(valori):
-        h = max(2, (H - 40) * valore / massimo)
-        x = i * passo + (passo - barra) / 2
-        y = H - 24 - h
-        pezzi.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#FF4D1C" rx="2" opacity="%.2f"/>'
-                     % (x, y, barra, h, 0.35 + 0.65 * (valore / massimo)))
-        pezzi.append('<text x="%.1f" y="%d" text-anchor="middle" class="asse">%s</text>'
-                     % (x + barra / 2, H - 8, html.escape(etichetta)))
-        if valore == massimo or i == n - 1:
-            pezzi.append('<text x="%.1f" y="%.1f" text-anchor="middle" class="valore">%s</text>'
-                         % (x + barra / 2, max(12, y - 6), html.escape(it(valore))))
-    pezzi.append("</svg>")
+    pezzi = ['<div class="grafico" role="img" aria-label="%s">' % html.escape(descrizione),
+             '<h3 class="etichetta">%s</h3>' % html.escape(etichetta),
+             '<div class="colonne-barra">']
+    ultimo = len(valori) - 1
+    for i, (mese, valore) in enumerate(valori):
+        altezza = max(1.5, 88 * valore / massimo)
+        mostra = valore == massimo or i == ultimo
+        pezzi.append('<div class="colonna">'
+                     '<div class="pista-v">'
+                     '<span class="valore">%s</span>'
+                     '<div class="pieno-v" style="height:%.1f%%"></div>'
+                     '</div>'
+                     '<span class="mese">%s</span></div>'
+                     % (html.escape(it(valore)) if mostra else "&nbsp;",
+                        altezza, html.escape(mese_breve(mese))))
+    pezzi.append("</div></div>")
     return "\n".join(pezzi)
 
 
-def barre(voci):
-    """voci = [(nome, valore, testo, nota)] — barre orizzontali, come una classifica."""
-    massimo = max((v for _, v, _, _ in voci), default=1) or 1
+def barre(voci, massimo=None):
+    """voci = [(nome, valore, testo, nota)] — barre orizzontali in una griglia sola.
+
+    Con `massimo` la scala è fissa (per esempio 100 per le percentuali); senza, si scala al valore
+    più grande.
+    """
+    if not voci:
+        return ""
+    tetto = massimo or max((v for _, v, _, _ in voci), default=1) or 1
     pezzi = ['<div class="barre">']
     for nome, valore, testo, nota in voci:
-        larghezza = max(2, 100 * valore / massimo)
+        larghezza = max(2, min(100, 100 * valore / tetto))
         pezzi.append('<div class="barra"><div class="nome">%s</div>'
                      '<div class="pista"><div class="pieno" style="width:%.1f%%"></div></div>'
                      '<div class="val">%s%s</div></div>'
@@ -216,22 +312,33 @@ def barre(voci):
     return "\n".join(pezzi)
 
 
-def tabella(intestazioni, righe, numeriche=()):
-    pezzi = ["<table><thead><tr>"]
+def tabella(intestazioni, righe, numeriche=(), didascalia=None):
+    pezzi = ["<table>"]
+    if didascalia:
+        pezzi.append('<caption class="visually-hidden">%s</caption>' % html.escape(didascalia))
+    pezzi.append("<thead><tr>")
     for i, h in enumerate(intestazioni):
-        pezzi.append('<th class="num">%s</th>' % h if i in numeriche else "<th>%s</th>" % h)
+        pezzi.append('<th scope="col" class="num">%s</th>' % html.escape(h) if i in numeriche
+                     else '<th scope="col">%s</th>' % html.escape(h))
     pezzi.append("</tr></thead><tbody>")
     for riga in righe:
-        pezzi.append("<tr>" + "".join(
-            ('<td class="num">%s</td>' % c) if i in numeriche else ("<td>%s</td>" % c)
-            for i, c in enumerate(riga)) + "</tr>")
+        celle = []
+        for i, c in enumerate(riga):
+            if i == 0:
+                celle.append('<th scope="row">%s</th>' % c)
+            elif i in numeriche:
+                celle.append('<td class="num">%s</td>' % c)
+            else:
+                celle.append("<td>%s</td>" % c)
+        pezzi.append("<tr>" + "".join(celle) + "</tr>")
     pezzi.append("</tbody></table>")
     return "\n".join(pezzi)
 
 
 def chiuso(titolo, corpo):
-    return '<details><summary>%s</summary><div class="corpo">%s</div></details>' % (
-        html.escape(titolo), corpo)
+    return ('<details><summary>%s</summary><div class="corpo" tabindex="0" role="group" '
+            'aria-label="tabella, scorre in orizzontale">%s</div></details>'
+            % (html.escape(titolo), corpo))
 
 
 def numero(etichetta, valore, nota=""):
@@ -244,11 +351,11 @@ def verdetto(frase, sotto):
     return '<div class="verdetto"><strong>%s</strong><span>%s</span></div>' % (frase, sotto)
 
 
-def sezione(etichetta, titolo, corpo):
+def sezione(ancora, occhiello, titolo, corpo):
     return "\n".join([
-        "<section><div class=\"dentro\">",
-        '<p class="etichetta">%s</p>' % html.escape(etichetta),
-        "<h2>%s</h2>" % html.escape(titolo),
+        '<section id="%s" aria-labelledby="tit-%s"><div class="dentro">' % (ancora, ancora),
+        '<p class="etichetta">%s</p>' % html.escape(occhiello),
+        '<h2 id="tit-%s">%s</h2>' % (ancora, html.escape(titolo)),
         corpo,
         "</div></section>",
     ])
@@ -264,14 +371,15 @@ def pagina(mese: str) -> str:
     sent = carica(CFG.istantanee / mese / "sentinelle.json") or {}
 
     serie = appalti.get("serie_nazionale") or []
-    # il mese dei titoli è l'ultimo **chiuso**: i file ANAC sono delta pubblicati il 1° del mese
-    # dopo, quindi il mese in corso ha uno o due giorni di dati (a dicembre: il 1° dicembre)
     mese_pieno = appalti.get("mese_pieno") or mese
     parziale = appalti.get("mese_in_corso") or None
     mese_voce = next((x for x in serie if x["mese"] == mese_pieno), None)
     etichetta_mese = mese_in_parole(mese_pieno)
+    copertura = (parziale or {}).get("copertura")
     t_pnrr = pnrr.get("totale") or {}
     c_vince = vince.get("concentrazione") or {}
+    agg = qualita.get("aggiudicazioni") or {}
+    oggi = date.today()
 
     p = ["<!doctype html>", '<html lang="it">', "<head>", '<meta charset="utf-8" />',
          '<meta name="viewport" content="width=device-width, initial-scale=1" />',
@@ -279,103 +387,116 @@ def pagina(mese: str) -> str:
          '<meta name="description" content="Gli appalti pubblici, il PNRR e i loro aggiudicatari nei '
          'dati aperti italiani: quanti bandi, quanto vale quello tipico, quanta parte è affidamento '
          'diretto." />',
+         '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' '
+         'viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' rx=\'20\' fill=\'%2313120F\'/%3E'
+         '%3Ccircle cx=\'50\' cy=\'50\' r=\'28\' fill=\'%23FF4D1C\'/%3E%3C/svg%3E" />',
          '<link rel="preconnect" href="https://fonts.googleapis.com">',
          '<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">',
          "<style>%s</style>" % CSS, "</head>", "<body>"]
 
-    p.append('<div class="console-bar"><span class="console-wordmark">FollowCUP</span>'
-             '<span class="console-section">numeri · al %s</span></div>'
-             % date.today().strftime("%d/%m/%Y"))
+    p.append('<div class="console-bar" aria-hidden="true">'
+             '<span class="console-wordmark">FollowCUP</span>'
+             '<span class="console-section">numeri · %s</span></div>' % etichetta_mese)
+    p.append('<div class="scroll-meter" aria-hidden="true"><span class="scroll-meter-fill"></span></div>')
 
     # ---------------------------------------------------------------- testata
     p.append('<header class="hero"><div class="dentro">')
     p.append('<p class="occhiello">I numeri, mese per mese</p>')
-    p.append("<h1>Quello che i dati aperti dicono.<em>dati al %s</em></h1>"
-             % date.today().strftime("%d/%m/%Y"))
+    p.append('<h1>Quello che i dati aperti dicono.'
+             '<span class="riga-2">numeri di %s%s</span></h1>'
+             % (etichetta_mese, ", aggiornati al %s" % data_in_parole(copertura) if copertura else ""))
     p.append('<p class="sotto">Appalti, PNRR, aggiudicatari: tutto da fonti pubbliche, lette dai nostri '
              'script e passate da 26 controlli prima di essere pubblicate. Ogni numero ha accanto '
              'che cosa vuol dire e che cosa no.</p>')
-    p.append('<div class="agganci">')
+    p.append('<nav class="agganci" aria-label="Le sezioni della pagina">')
     if mese_voce:
-        p.append('<a class="aggancio" href="#appalti"><span>appalti · %s</span><strong>%s €</strong>'
-                 '<em>il bando tipico</em></a>' % (etichetta_mese, it(mese_voce["importo_mediano"])))
-        p.append('<a class="aggancio" href="#appalti"><span>affidamenti diretti</span><strong>%s%%</strong>'
-                 '<em>dei bandi pubblicati</em></a>' % it(mese_voce["quota_affidamenti_diretti"], 1))
+        p.append('<a class="aggancio" href="#appalti"><span>CIG pubblicati</span><strong>%s</strong>'
+                 '<em>nel mese di %s</em></a>' % (it(mese_voce["cig"]), etichetta_mese))
     if t_pnrr:
-        p.append('<a class="aggancio" href="#pnrr"><span>PNRR pagato</span><strong>%s</strong>'
-                 '<em>%s%% del finanziato</em></a>'
-                 % (milioni(t_pnrr.get("pagato")), it(pnrr.get("totale_quota_pagata"), 1)))
+        p.append('<a class="aggancio" href="#pnrr"><span>PNRR finanziato</span><strong>%s</strong>'
+                 '<em>milioni di euro, su %s progetti</em></a>'
+                 % (it((t_pnrr.get("finanziamento_pnrr") or 0) / 1e6, 1), it(t_pnrr.get("cup"))))
     if c_vince:
-        p.append('<a class="aggancio" href="#vince"><span>chi vince</span><strong>%s %%</strong>'
-                 '<em>dei CIG alle prime 100 imprese</em></a>'
-                 % it((c_vince.get("primi_100") or {}).get("quota"), 1))
-    p.append("</div>")
-    p.append('<a class="indietro" href="index.html">&larr; la verifica di un CUP</a>')
+        p.append('<a class="aggancio" href="#vince"><span>imprese aggiudicatarie</span><strong>%s</strong>'
+                 '<em>su %s CIG</em></a>' % (it(vince.get("imprese")), it(vince.get("cig_aggiudicati"))))
+    if agg:
+        p.append('<a class="aggancio" href="#qualita"><span>righe ANAC</span>'
+                 '<strong>%s</strong><em>aggiudicazioni, tutte le annualità</em></a>' % it(agg.get("righe")))
+    p.append("</nav>")
+    p.append('<a class="indietro" href="index.html">&larr; Torna alla verifica di un CUP</a>')
     p.append("</div></header>")
     p.append("<main>")
 
     # ---------------------------------------------------------------- appalti
     if mese_voce:
         corpo = [verdetto(
-            "Il bando tipico vale <b>%s euro</b>, e il <b>%s%%</b> dei bandi è affidamento diretto."
-            % (it(mese_voce["importo_mediano"]), it(mese_voce["quota_affidamenti_diretti"], 1)),
+            "Il bando tipico vale <b>%s euro</b>, e il <b>%s</b> dei bandi è affidamento diretto."
+            % (it(mese_voce["importo_mediano"]), pc(mese_voce["quota_affidamenti_diretti"])),
             "Nel mese chiuso di %s: %s CIG pubblicati, di cui %s senza gara; con procedura aperta "
-            "solo il %s%%.%s"
+            "solo il %s.%s"
             % (etichetta_mese, it(mese_voce["cig"]), it(mese_voce["affidamenti_diretti"]),
-               it(mese_voce["quota_gare_aperte"], 1),
+               pc(mese_voce["quota_gare_aperte"]),
                (" Il mese in corso (%s) ha per ora %s CIG: i dati arrivano al %s."
-                % (mese_in_parole(parziale["mese"]), it(parziale["cig"]), parziale["copertura"]))
+                % (mese_in_parole(parziale["mese"]), it(parziale["cig"]), data_in_parole(parziale["copertura"])))
                if parziale else ""))]
         corpo.append('<div class="colonne">')
-        corpo.append(numero("CIG pubblicati", it(mese_voce["cig"]), "nel mese"))
-        corpo.append(numero("importo mediano", it(mese_voce["importo_mediano"]) + " €", "metà dei bandi sta sotto"))
-        corpo.append(numero("oltre 50 milioni", it(mese_voce["bandi_oltre_50_milioni"]),
-                            "%s%% dei bandi" % it(mese_voce["quota_oltre_50_milioni"], 1)))
-        corpo.append(numero("senza comune", it(mese_voce["quota_senza_luogo"], 1) + " %", "fuori dalla classifica"))
+        corpo.append(numero("comuni con almeno un bando", it(appalti.get("comuni_con_bandi")),
+                            "nel mese chiuso"))
+        corpo.append(numero("bandi oltre 50 milioni", it(mese_voce["bandi_oltre_50_milioni"]),
+                            "%s dei bandi" % pc(mese_voce["quota_oltre_50_milioni"])))
+        corpo.append(numero("senza luogo dichiarato", pc(mese_voce["quota_senza_luogo"]),
+                            "resta fuori dalle classifiche per comune"))
         corpo.append("</div>")
         ultimi = serie[-12:]
-        corpo.append(grafico([(x["mese"][5:], x["cig"]) for x in ultimi]))
+        corpo.append(grafico([(x["mese"], x["cig"]) for x in ultimi],
+                             "CIG pubblicati, mese per mese",
+                             "CIG pubblicati nei dodici mesi: minimo %s, massimo %s, in %s."
+                             % (it(min(x["cig"] for x in ultimi)), it(max(x["cig"] for x in ultimi)),
+                                mese_in_parole(max(ultimi, key=lambda x: x["cig"])["mese"]))))
         comuni = appalti.get("comuni") or []
         if comuni:
-            corpo.append('<p class="etichetta">Dove si bandisce di più · %s</p>'
+            corpo.append('<h3 class="etichetta">Dove si bandisce di più · %s</h3>'
                          % mese_in_parole(appalti.get("mese_classifica") or mese))
             corpo.append(barre([(c["comune"], c["cig"], it(c["cig"]),
-                                 "%s ab. · %s%% diretti" % (it(c["popolazione"]),
-                                                            it(c["quota_affidamenti_diretti"], 0)))
+                                 "%s abitanti · %s diretti" % (it(c["popolazione"]),
+                                                              pc(c["quota_affidamenti_diretti"], 0)))
                                 for c in comuni[:8]]))
         righe = [[mese_in_parole(x["mese"]), it(x["cig"]), it(x["importo_mediano"]) + " €",
-                  it(x["quota_affidamenti_diretti"], 1) + " %", it(x["quota_gare_aperte"], 1) + " %"]
+                  pc(x["quota_affidamenti_diretti"]), pc(x["quota_gare_aperte"])]
                  for x in reversed(ultimi)]
         corpo.append(chiuso("Tutti i numeri, mese per mese",
                             tabella(["mese", "CIG", "importo mediano", "affidamenti diretti",
-                                     "gare aperte"], righe, numeriche=(1, 2, 3, 4))))
-        righe = [[k, it(v), it(100 * v / (mese_voce["cig"] or 1), 1) + " %"]
+                                     "gare aperte"], righe, numeriche=(1, 2, 3, 4),
+                                    didascalia="CIG pubblicati per mese, importo mediano e quota di "
+                                              "affidamenti diretti")))
+        righe = [[k, it(v), pc(100 * v / (mese_voce["cig"] or 1))]
                  for k, v in (mese_voce.get("per_classe") or {}).items()]
         corpo.append(chiuso("Come sono fatti i bandi del mese",
-                            tabella(["classe di importo", "CIG", "quota"], righe, numeriche=(1, 2))))
+                            tabella(["classe di importo", "CIG", "quota"], righe, numeriche=(1, 2),
+                                    didascalia="Bandi del mese per classe di importo")))
         if comuni:
             righe = [[c["comune"], it(c["popolazione"]), it(c["cig"]),
                       it(c["cig_per_10mila_abitanti"], 1) if c["cig_per_10mila_abitanti"] else "n.d.",
-                      it(c["importo_mediano"]) + " €", it(c["quota_affidamenti_diretti"], 1) + " %"]
+                      it(c["importo_mediano"]) + " €", pc(c["quota_affidamenti_diretti"])]
                      for c in comuni[:20]]
             corpo.append(chiuso("Classifica dei comuni, per numero di bandi",
                                 tabella(["comune", "abitanti", "CIG", "CIG ogni 10mila",
                                          "importo mediano", "affidamenti diretti"], righe,
-                                        numeriche=(1, 2, 3, 4, 5))))
+                                        numeriche=(1, 2, 3, 4, 5),
+                                        didascalia="I venti comuni con più bandi nel mese chiuso")))
         corpo.append('<div class="nota"><b>Perché la mediana e non il totale</b>Nella banca dati ANAC '
                      'ci sono importi impossibili: in un solo mese 833 bandi sopra il miliardo di euro, '
-                     'con valori ripetuti a milioni. Le somme risultano alterate, mentre la mediana non cambia: '
-                     'la classifica dei comuni va per numero di bandi, non per importo.</div>')
-        p.append('<a id="appalti"></a>')
-        p.append(sezione("01 · appalti pubblici", "Quanto si spende, e come viene affidato",
+                     'con valori ripetuti a milioni. Le somme risultano alterate, mentre la mediana non '
+                     'cambia: la classifica dei comuni va per numero di bandi, non per importo.</div>')
+        p.append(sezione("appalti", "01 · appalti pubblici", "Quanto si spende, e come viene affidato",
                          "\n".join(corpo)))
 
     # ---------------------------------------------------------------- PNRR
     if pnrr.get("missioni"):
         corpo = [verdetto(
-            "Su <b>%s</b> finanziati dal PNRR ne sono pagati <b>%s</b>: il <b>%s%%</b>."
+            "Su <b>%s</b> finanziati dal PNRR ne sono pagati <b>%s</b>: il <b>%s</b>."
             % (milioni(t_pnrr.get("finanziamento_pnrr")), milioni(t_pnrr.get("pagato")),
-               it(pnrr.get("totale_quota_pagata"), 1)),
+               pc(pnrr.get("totale_quota_pagata"))),
             "%s progetti in %d missioni. %s hanno già passato la data di fine prevista senza una "
             "data effettiva." % (it(t_pnrr.get("cup")), len(pnrr["missioni"]), it(t_pnrr.get("scaduti"))))]
         corpo.append('<div class="colonne">')
@@ -384,47 +505,47 @@ def pagina(mese: str) -> str:
         corpo.append(numero("in corso", it(t_pnrr.get("in_corso")), "conclusi: %s" % it(t_pnrr.get("conclusi"))))
         corpo.append(numero("scaduti", it(t_pnrr.get("scaduti")), "fine prevista passata"))
         corpo.append("</div>")
-        corpo.append('<p class="etichetta">Quanto è pagato, missione per missione</p>')
+        corpo.append('<h3 class="etichetta">Quanto è pagato, missione per missione</h3>')
         corpo.append(barre([("%s %s" % (k, NOMI_MISSIONI.get(k, "")), m["quota_pagata"] or 0,
-                             it(m["quota_pagata"], 1) + " %",
+                             pc(m["quota_pagata"]),
                              "%s su %s" % (milioni(m["pagato"]), milioni(m["finanziamento_pnrr"])))
-                            for k, m in pnrr["missioni"].items()]))
-        righe = [[k, NOMI_MISSIONI.get(k, k), it(m["cup"]), milioni(m["finanziamento_pnrr"]),
-                  milioni(m["pagato"]), it(m["quota_pagata"], 1) + " %", it(m["scaduti"])]
+                            for k, m in pnrr["missioni"].items()], massimo=100))
+        righe = [["%s %s" % (k, NOMI_MISSIONI.get(k, "")), it(m["cup"]), milioni(m["finanziamento_pnrr"]),
+                  milioni(m["pagato"]), pc(m["quota_pagata"]), it(m["scaduti"])]
                  for k, m in pnrr["missioni"].items()]
         corpo.append(chiuso("La tabella delle missioni",
-                            tabella(["", "missione", "progetti", "finanziato", "pagato", "quota pagata",
-                                     "scaduti"], righe, numeriche=(2, 3, 4, 5, 6))))
+                            tabella(["missione", "progetti", "finanziato", "pagato", "quota pagata",
+                                     "scaduti"], righe, numeriche=(1, 2, 3, 4, 5),
+                                    didascalia="PNRR per missione: progetti, finanziato, pagato e scaduti")))
         corpo.append('<div class="nota"><b>Attenzione alla data dell\'anagrafica</b>I progetti sono del '
                      'file con estrazione %s; i pagamenti di un altro rilascio (%s). Un progetto la cui '
                      'fine prevista cade dopo quella data risulta «scaduto» anche se nel frattempo è '
                      'stato chiuso.</div>'
                      % (html.escape(pnrr["fonti"].get("estrazione_progetti") or "n.d."),
                         html.escape(pnrr["fonti"].get("estrazione_pagamenti") or "n.d.")))
-        p.append('<a id="pnrr"></a>')
-        p.append(sezione("02 · PNRR", "Finanziato, pagato, e a che punto", "\n".join(corpo)))
+        p.append(sezione("pnrr", "02 · PNRR", "Finanziato, pagato, e a che punto", "\n".join(corpo)))
 
     # ---------------------------------------------------------------- chi vince
     if vince.get("imprese"):
         prima = (vince.get("primi") or [{}])[0]
         corpo = [verdetto(
-            "Il <b>%s%%</b> delle imprese ha vinto un solo CIG; le prime cento prendono il "
-            "<b>%s%%</b> dei contratti."
-            % (it(c_vince.get("quota_imprese_con_un_solo_cig"), 0), it(c_vince["primi_100"]["quota"], 0)),
+            "Il <b>%s</b> delle imprese ha vinto un solo CIG; le prime cento prendono il <b>%s</b> "
+            "dei contratti." % (pc(c_vince.get("quota_imprese_con_un_solo_cig")),
+                                pc(c_vince["primi_100"]["quota"])),
             "%s imprese su %s CIG aggiudicati. In testa %s: %s CIG vinti, importo mediano %s euro."
             % (it(vince["imprese"]), it(vince["cig_aggiudicati"]),
                html.escape((prima.get("denominazione") or "")[:40]),
                it(prima.get("cig_vinti")), it(prima.get("importo_mediano"))))]
-        corpo.append('<p class="etichetta">Le prime imprese per CIG vinti</p>')
+        corpo.append('<h3 class="etichetta">Le prime imprese per CIG vinti</h3>')
         corpo.append(barre([(v["denominazione"][:36], v["cig_vinti"], it(v["cig_vinti"]),
                              "mediana %s €" % it(v["importo_mediano"]))
                             for v in (vince.get("primi") or [])[:8]]))
         corpo.append('<div class="colonne">')
-        corpo.append(numero("prime 10 imprese", it(c_vince["primi_10"]["quota"], 1) + " %", "dei CIG"))
-        corpo.append(numero("prime 100", it(c_vince["primi_100"]["quota"], 1) + " %", "dei CIG"))
-        corpo.append(numero("prime 1.000", it(c_vince["primi_1000"]["quota"], 1) + " %", "dei CIG"))
-        corpo.append(numero("un solo CIG vinto", it(c_vince["quota_imprese_con_un_solo_cig"], 1) + " %",
-                            it(c_vince["imprese_con_un_solo_cig"]) + " imprese"))
+        corpo.append(numero("CIG aggiudicati", it(vince["cig_aggiudicati"]), "in tutto il dataset"))
+        corpo.append(numero("prime 10 imprese", pc(c_vince["primi_10"]["quota"]), "dei CIG"))
+        corpo.append(numero("prime 1.000", pc(c_vince["primi_1000"]["quota"]), "dei CIG"))
+        corpo.append(numero("con un solo CIG", it(c_vince["imprese_con_un_solo_cig"]),
+                            "imprese"))
         corpo.append("</div>")
         righe = [[v["denominazione"][:46], it(v["cig_vinti"]),
                   it(v["importo_mediano"]) + " €" if v["importo_mediano"] is not None else "n.d.",
@@ -432,57 +553,60 @@ def pagina(mese: str) -> str:
                  for v in (vince.get("primi") or [])]
         corpo.append(chiuso("Le %d imprese in testa" % len(vince.get("primi") or []),
                             tabella(["impresa", "CIG vinti", "importo mediano", "importo totale"],
-                                    righe, numeriche=(1, 2, 3))))
+                                    righe, numeriche=(1, 2, 3),
+                                    didascalia="Prime imprese per numero di CIG vinti")))
         corpo.append('<div class="nota"><b>Vincere molti CIG non è un illecito</b>Ci sono imprese che '
                      'forniscono materiale sanitario o servizi e prendono migliaia di affidamenti '
-                     'piccoli: per questo accanto al numero c\'è la mediana, che distingue molti contratti di '
-                     'piccolo importo da poche opere di grande dimensione.</div>')
-        p.append('<a id="vince"></a>')
-        p.append(sezione("03 · aggiudicatari", "Chi vince gli appalti", "\n".join(corpo)))
+                     'piccoli: per questo accanto al numero c\'è la mediana, che distingue molti '
+                     'contratti di piccolo importo da poche opere di grande dimensione.</div>')
+        p.append(sezione("vince", "03 · aggiudicatari", "Chi vince gli appalti", "\n".join(corpo)))
 
     # ---------------------------------------------------------------- qualità del dato
     if qualita.get("mesi"):
-        agg = qualita.get("aggiudicazioni") or {}
         ultimo = qualita["mesi"][-1]
         corpo = [verdetto(
-            "Nel file di %s, il <b>%s%%</b> delle righe è ripetuto: lo stesso CIG scritto più volte."
+            "Nel file di %s, il <b>%s</b> delle righe è ripetuto: lo stesso CIG scritto più volte."
             % (mese_in_parole(ultimo["mese"].replace("_", "-")),
-               it(100 * ultimo["righe_ripetute"] / (ultimo["righe"] or 1), 1)),
-            "E il %s%% dei CIG di quel mese era già comparso in un altro file: dal 2026 i file "
-            "sono delta. Chi somma i mesi senza togliere i doppioni gonfia i numeri."
-            % it(100 * ultimo["gia_visti_altrove"] / (ultimo["cig_distinti"] or 1), 1))]
+               pc(100 * ultimo["righe_ripetute"] / (ultimo["righe"] or 1))),
+            "E l'%s dei CIG di quel mese era già comparso in un altro file: dal 2026 i file sono "
+            "delta. Chi somma i mesi senza togliere i doppioni gonfia i numeri."
+            % pc(100 * ultimo["gia_visti_altrove"] / (ultimo["cig_distinti"] or 1)))]
         corpo.append('<div class="colonne">')
         corpo.append(numero("file mensili guardati", it(len(qualita["mesi"])), "gli ultimi della serie"))
         if agg:
-            corpo.append(numero("righe nelle aggiudicazioni", it(agg.get("righe")), "tutte le annualità"))
             corpo.append(numero("date illeggibili",
-                                it(100 * (agg.get("data_illeggibile") or 0) / (agg.get("righe") or 1), 1) + " %",
+                                pc(100 * (agg.get("data_illeggibile") or 0) / (agg.get("righe") or 1)),
                                 "non nella forma AAAA-MM-GG"))
             corpo.append(numero("senza importo", it(agg.get("senza_importo")),
-                                "%s%% delle aggiudicate"
-                                % it(100 * (agg.get("senza_importo") or 0) / (agg.get("aggiudicate") or 1), 1)))
+                                "il %s delle aggiudicate"
+                                % pc(100 * (agg.get("senza_importo") or 0) / (agg.get("aggiudicate") or 1))))
+            corpo.append(numero("aggiudicate", it(agg.get("aggiudicate")),
+                                "il %s delle righe"
+                                % pc(100 * (agg.get("aggiudicate") or 0) / (agg.get("righe") or 1))))
         corpo.append("</div>")
         righe = [[mese_in_parole(m["mese"].replace("_", "-")), it(m["righe"]), it(m["cig_distinti"]),
-                  it(100 * m["righe_ripetute"] / (m["righe"] or 1), 1) + " %",
-                  it(100 * m["senza_luogo"] / (m["cig_distinti"] or 1), 1) + " %",
-                  it(100 * m["gia_visti_altrove"] / (m["cig_distinti"] or 1), 1) + " %"]
+                  pc(100 * m["righe_ripetute"] / (m["righe"] or 1)),
+                  pc(100 * m["senza_luogo"] / (m["cig_distinti"] or 1)),
+                  pc(100 * m["gia_visti_altrove"] / (m["cig_distinti"] or 1))]
                  for m in qualita["mesi"]]
         corpo.append(chiuso("Le misure, mese per mese",
                             tabella(["mese del file", "righe", "CIG distinti", "righe ripetute",
-                                     "senza luogo", "già visti altrove"], righe, numeriche=(1, 2, 3, 4, 5))))
+                                     "senza luogo", "già visti altrove"], righe, numeriche=(1, 2, 3, 4, 5),
+                                    didascalia="Misure di qualità dei file mensili ANAC")))
         corpo.append('<div class="nota"><b>Che cosa dicono queste misure</b>Riguardano la qualità '
                      'della fonte, non l\'andamento della spesa: dicono quanto pesare un dato quando '
                      'lo si usa in un incrocio. I file mensili dei CIG, inoltre, non contengono il '
                      'CUP: il collegamento con il progetto si trova nel dataset «cup», pubblicato a '
                      'parte.</div>')
-        p.append(sezione("04 · qualità del dato", "Quanto ci si può fidare della fonte", "\n".join(corpo)))
+        p.append(sezione("qualita", "04 · qualità del dato", "Quanto ci si può fidare della fonte",
+                         "\n".join(corpo)))
 
     # ---------------------------------------------------------------- flussi
     f = flussi.get("flussi") or {}
     finestra = flussi.get("finestra") or []
     if finestra:
-        copertura = flussi.get("copertura_cig") or {}
-        chiusi = [m for m in finestra if copertura.get(m) and int(copertura[m][8:10]) >= 28]
+        copertura_cig = flussi.get("copertura_cig") or {}
+        chiusi = [m for m in finestra if copertura_cig.get(m) and int(copertura_cig[m][8:10]) >= 28]
         ultimo = chiusi[-1] if chiusi else finestra[-1]
         in_corso = finestra[-1] if finestra[-1] != ultimo else None
         corpo = [verdetto(
@@ -494,22 +618,27 @@ def pagina(mese: str) -> str:
                milioni(f.get("importo_aggiudicato", {}).get(ultimo, 0)),
                (" Il mese in corso (%s) ha per ora %s CIG: i file ANAC arrivano al %s."
                 % (mese_in_parole(in_corso), it(f.get("cig", {}).get(in_corso, 0)),
-                   copertura.get(in_corso) or "n.d.")) if in_corso else ""))]
-        corpo.append(grafico([(m[5:], f.get("cig", {}).get(m, 0)) for m in finestra]))
-        righe = [[mese_in_parole(m), it(f.get("cup_generati", {}).get(m, 0)), it(f.get("cig", {}).get(m, 0)),
-                  it(f.get("gare_aggiudicate", {}).get(m, 0)),
-                  milioni(f.get("importo_aggiudicato", {}).get(m, 0)),
-                  it(f.get("sal", {}).get(m, 0))] for m in reversed(finestra)]
+                   data_in_parole(copertura_cig.get(in_corso)))) if in_corso else ""))]
+        corpo.append(grafico([(m, f.get("cup_generati", {}).get(m, 0)) for m in finestra],
+                             "CUP generati in Italia, mese per mese",
+                             "CUP generati in Italia nei dodici mesi: massimo %s in %s."
+                             % (it(max(f.get("cup_generati", {}).get(m, 0) for m in finestra)),
+                                mese_in_parole(max(finestra, key=lambda m: f.get("cup_generati", {}).get(m, 0))))))
+        righe = [[mese_in_parole(m), it(f.get("cup_generati", {}).get(m, 0)),
+                  it(f.get("cig", {}).get(m, 0)), it(f.get("gare_aggiudicate", {}).get(m, 0)),
+                  milioni(f.get("importo_aggiudicato", {}).get(m, 0)), it(f.get("sal", {}).get(m, 0))]
+                 for m in reversed(finestra)]
         corpo.append(chiuso("I dodici mesi, in tabella",
                             tabella(["mese", "CUP generati in Italia", "CIG pubblicati",
                                      "gare aggiudicate", "importo aggiudicato", "SAL emessi"],
-                                    righe, numeriche=(1, 2, 3, 4, 5))))
+                                    righe, numeriche=(1, 2, 3, 4, 5),
+                                    didascalia="Flussi nazionali per mese: CUP, CIG, gare, SAL")))
         corpo.append('<div class="nota"><b>Il dataset delle aggiudicazioni arriva più tardi</b>'
                      'Le aggiudicazioni di un mese compaiono nel dataset ANAC quando questo viene '
                      'aggiornato: i mesi più recenti dell\'anno in corso sono quindi incompleti. I '
                      'CIG pubblicati, che arrivano dai file mensili, sono invece aggiornati di mese '
                      'in mese.</div>')
-        p.append(sezione("05 · flussi", "Che cosa è nuovo, mese per mese", "\n".join(corpo)))
+        p.append(sezione("flussi", "05 · flussi", "Che cosa è nuovo, mese per mese", "\n".join(corpo)))
 
     # ---------------------------------------------------------------- stato delle fonti
     if sent:
@@ -522,45 +651,49 @@ def pagina(mese: str) -> str:
                             ultimo_mese), "ok", "ok"))
         if sent.get("anac_aggiudicazioni"):
             versioni = sent["anac_aggiudicazioni"].get("versioni") or []
-            voci.append(("ANAC · aggiudicazioni", "ultima versione: %s" % (versioni[-1] if versioni else "n.d."),
-                         "in ritardo sul 2026", "ko"))
+            voci.append(("ANAC · aggiudicazioni",
+                         "ultima versione: %s" % (versioni[-1] if versioni else "n.d."),
+                         "in ritardo sul 2026", "attesa"))
         if sent.get("italia_domani_pagamenti"):
             oss = sent["italia_domani_pagamenti"].get("osservazioni") or []
-            voci.append(("Italia Domani · pagamenti", "osservazione dichiarata: %s" % (oss[0] if oss else "n.d."), "ok", "ok"))
+            voci.append(("Italia Domani · pagamenti",
+                         "osservazione dichiarata: %s" % (oss[0] if oss else "n.d."), "ok", "ok"))
         if sent.get("opencup_complessivo"):
             byte = sent["opencup_complessivo"].get("byte")
-            voci.append(("OpenCUP · archivio completo", "%s GB" % it(byte / 1e9, 2) if byte else "n.d.",
-                         "a richiesta", "ok"))
+            voci.append(("OpenCUP · archivio completo",
+                         "%s GB" % it(byte / 1e9, 2) if byte else "n.d.", "a richiesta", "attesa"))
         if sent.get("bdap_mop"):
             manutenzione = bool(sent["bdap_mop"].get("manutenzione"))
             voci.append(("OpenBDAP · opere pubbliche",
                          "manutenzione straordinaria" if manutenzione else "risponde",
                          "non risponde" if manutenzione else "ok", "ko" if manutenzione else "ok"))
-        corpo = ['<div class="fonti">']
+        corpo = ['<p class="etichetta">verde: disponibile · giallo: da sapere · rosso: non risponde</p>',
+                 '<div class="fonti">']
         for nome, dettaglio, stato, classe in voci:
             corpo.append('<div class="fonte"><div>%s</div><div class="dettaglio">%s</div>'
-                         '<div class="stato %s">%s</div></div>'
+                         '<div class="stato-cella"><span class="stato %s">%s</span></div></div>'
                          % (html.escape(nome), html.escape(dettaglio), classe, html.escape(stato)))
         corpo.append("</div>")
-        corpo.append('<div class="nota" style="margin-top:26px"><b>Perché questa sezione c\'è</b>'
+        corpo.append('<div class="nota"><b>Perché lo dichiariamo</b>'
                      'L\'accesso ai dati non è sempre disponibile: il catalogo OpenBDAP risponde a '
                      'ogni indirizzo con la pagina che annuncia manutenzione straordinaria, e le '
                      'banche dati italiane non consentono il download dai centri di elaborazione '
                      'dati. Per questo il rinnovo gira da una rete normale, non in cloud. I limiti '
-                     'si dichiarano qui, prima che se ne accorga chi legge.</div>')
-        p.append(sezione("06 · stato delle fonti", "A che punto sono i dati", "\n".join(corpo)))
+                     'dei dati sono dichiarati qui, accanto ai numeri che riguardano.</div>')
+        p.append(sezione("fonti", "06 · stato delle fonti", "A che punto sono i dati", "\n".join(corpo)))
 
     p.append("</main>")
     p.append('<footer><div class="dentro">')
     p.append("<p>Numeri calcolati da <code>flussi.py</code>, <code>qualita_anac.py</code>, "
              "<code>pnrr_missioni.py</code>, <code>appalti_comune.py</code>, <code>chi_vince.py</code> "
              "sulle fonti pubbliche, e passati da 26 controlli prima di essere pubblicati. "
-             "Il codice e il metodo: <a href=\"%s/tree/main/pipeline\">pipeline/</a> · "
-             "le fonti: <a href=\"%s/blob/main/pipeline/MAPPA_FONTI.md\">mappa delle fonti</a> · "
-             "l'indice: <a href=\"%s/releases/tag/indice-cup-cig\">CUP→CIG</a>.</p>" % (REPO, REPO, REPO))
-    p.append("<p>Dati dei rispettivi titolari: ANAC CC BY 4.0 · Presidenza del Consiglio dei ministri (Italia Domani), "
-             "Domani CC BY 4.0 · ISTAT CC BY 3.0 IT · OpenCUP CC BY. Pagina generata il %s.</p>"
-             % date.today().strftime("%d/%m/%Y"))
+             "Il <a href=\"%s/tree/main/pipeline\">codice e il metodo sono su GitHub</a>; "
+             "le fonti con licenze e indirizzi nella <a href=\"%s/blob/main/pipeline/MAPPA_FONTI.md\">"
+             "mappa delle fonti</a>; l'<a href=\"%s/releases/tag/indice-cup-cig\">indice CUP→CIG in CSV</a>.</p>"
+             % (REPO, REPO, REPO))
+    p.append("<p>Dati dei rispettivi titolari: ANAC CC BY 4.0 · Presidenza del Consiglio dei ministri "
+             "(Italia Domani) CC BY 4.0 · ISTAT CC BY 3.0 IT · OpenCUP CC BY. "
+             "Pagina generata il %s.</p>" % oggi.strftime("%d/%m/%Y"))
     p.append("</div></footer>")
     p.append("</body></html>")
     return "\n".join(p) + "\n"
