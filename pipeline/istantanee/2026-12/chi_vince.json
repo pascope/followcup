@@ -1,0 +1,330 @@
+{
+ "mese": "2026-12",
+ "generato_il": "2026-12-19",
+ "fonti": {
+  "vincitori": "ANAC — dataset «aggiudicatari» (per CIG: chi ha vinto)",
+  "importi": "ANAC — dataset «aggiudicazioni» (importo aggiudicato)"
+ },
+ "nota": "le imprese si riconoscono dal codice fiscale (o dalla denominazione se manca); un CIG conta una volta per impresa; gli importi oltre il miliardo sono esclusi; «aggiudicazioni» conta i CIG presenti nel dataset degli aggiudicatari, che è tutto il mercato nazionale, non solo i nostri perimetri",
+ "righe_aggiudicatari": 5437334,
+ "imprese": 522311,
+ "cig_aggiudicati": 4818810,
+ "cig_con_importo": 4805563,
+ "concentrazione": {
+  "primi_10": {
+   "cig": 199158,
+   "quota": 3.7
+  },
+  "primi_100": {
+   "cig": 750604,
+   "quota": 13.8
+  },
+  "primi_1000": {
+   "cig": 1699376,
+   "quota": 31.3
+  },
+  "imprese_con_un_solo_cig": 241898,
+  "quota_imprese_con_un_solo_cig": 46.3
+ },
+ "primi": [
+  {
+   "chiave": "09238800156",
+   "denominazione": "MEDTRONIC ITALIA",
+   "cig_vinti": 32328,
+   "importo_mediano": 95400.0,
+   "importo_totale": 24244794327.2,
+   "ruoli": [
+    "IMPRESA AUSILIARIA",
+    "MANDANTE",
+    "MANDATARIA"
+   ]
+  },
+  {
+   "chiave": "08082461008",
+   "denominazione": "JOHNSON & JOHNSON MEDICAL SPA",
+   "cig_vinti": 22754,
+   "importo_mediano": 98400.0,
+   "importo_totale": 11569174803.13,
+   "ruoli": [
+    "IMPRESA AUSILIARIA",
+    "MANDANTE",
+    "MANDATARIA"
+   ]
+  },
+  {
+   "chiave": "00488410010",
+   "denominazione": "TIM S.P.A.",
+   "cig_vinti": 22367,
+   "importo_mediano": 90115.0,
+   "importo_totale": 38510238874.33,
+   "ruoli": [
+    "CONSORZIATO ESECUTORE DI UN CONSORZIO O CONSORZIATO NON ESECUTORE CHE FORNISCE REQUISITI AL CONSORZIO",
+    "CONSORZIO FRA SOCIETÀ COOPERATIVE DI PRODUZIONE E LAVORO",
+    "CONSORZIO STABILE"
+   ]
+  },
+  {
+   "chiave": "00832400154",
+   "denominazione": "SANOFI",
+   "cig_vinti": 21526,
+   "importo_mediano": 101972.4,
+   "importo_totale": 18873168645.13,
+   "ruoli": [
+    "CONSORZIATO ESECUTORE DI UN CONSORZIO O CONSORZIATO NON ESECUTORE CHE FORNISCE REQUISITI AL CONSORZIO",
+    "IMPRESA AUSILIARIA",
+    "MANDANTE"
+   ]
+  },
+  {
+   "chiave": "02789580590",
+   "denominazione": "VIATRIS ITALIA S.R.L.",
+   "cig_vinti": 19743,
+   "importo_mediano": 3238.76,
+   "importo_totale": 4419047409.24,
+   "ruoli": [
+    "MANDANTE",
+    "MANDATARIA",
+    "OPERATORE ECONOMICO"
+   ]
+  },
+  {
+   "chiave": "02774840595",
+   "denominazione": "PFIZER SRL",
+   "cig_vinti": 18801,
+   "importo_mediano": 84748.8,
+   "importo_totale": 16066339460.12,
+   "ruoli": [
+    "CONSORZIATO ESECUTORE DI UN CONSORZIO O CONSORZIATO NON ESECUTORE CHE FORNISCE REQUISITI AL CONSORZIO",
+    "IMPRESA AUSILIARIA",
+    "MANDANTE"
+   ]
+  },
+  {
+   "chiave": "12883420155",
+   "denominazione": "A2A ENERGIA S.P.A.",
+   "cig_vinti": 18140,
+   "importo_mediano": 25000.0,
+   "importo_totale": 21618417159.17,
+   "ruoli": [
+    "CONSORZIATO ESECUTORE DI UN CONSORZIO O CONSORZIATO NON ESECUTORE CHE FORNISCE REQUISITI AL CONSORZIO",
+    "CONSORZIO FRA SOCIETÀ COOPERATIVE DI PRODUZIONE E LAVORO",
+    "CONSORZIO ORDINARIO"
+   ]
+  },
+  {
+   "chiave": "11206730159",
+   "denominazione": "BOSTON SCIENTIFIC SPA",
+   "cig_vinti": 16057,
+   "importo_mediano": 97681.58,
+   "importo_totale": 11415778010.12,
+   "ruoli": [
+    "MANDANTE",
+    "MANDATARIA",
+    "OPERATORE ECONOMICO MONOSOGGETTIVO"
+   ]
+  },
+  {
+   "chiave": "00747170157",
+   "denominazione": "ROCHE SOCIETA' PER AZIONI",
+   "cig_vinti": 13974,
+   "importo_mediano": 238791.59,
+   "importo_totale": 26392501905.36,
+   "ruoli": [
+    "MANDANTE",
+    "MANDATARIA",
+    "OPERATORE ECONOMICO MONOSOGGETTIVO"
+   ]
+  },
+  {
+   "chiave": "07195130153",
+   "denominazione": "NOVARTIS FARMA S.P.A.",
+   "cig_vinti": 13468,
+   "importo_mediano": 164578.38,
+   "importo_totale": 19790357080.64,
+   "ruoli": [
+    "MANDANTE",
+    "MANDATARIA",
+    "OPERATORE ECONOMICO MONOSOGGETTIVO"
+   ]
+  },
+  {
+   "chiave": "00674840152",
+   "denominazione": "B. BRAUN MILANO SPA",
+   "cig_vinti": 13093,
+   "importo_mediano": 58998.6,
+   "importo_totale": 5656617311.26,
+   "ruoli": [
+    "MANDANTE",
+    "MANDATARIA",
+    "OPERATORE ECONOMICO MONOSOGGETTIVO"
+   ]
+  },
+  {
+   "chiave": "03524050238",
+   "denominazione": "FRESENIUS KABI ITALIA S.R.L. IN BREVE FKI S.R.L.",
+   "cig_vinti": 13011,
+   "importo_mediano": 54240.0,
+   "importo_totale": 3619504165.46,
+   "ruoli": [
+    "IMPRESA AUSILIARIA",
+    "IMPRESA COOPTATA",
+    "MANDANTE"
+   ]
+  },
+  {
+   "chiave": "00212840235",
+   "denominazione": "GLAXOSMITHKLINE S.P.A.",
+   "cig_vinti": 12993,
+   "importo_mediano": 103047.2,
+   "importo_totale": 9725489172.77,
+   "ruoli": [
+    "CONSORZIATO ESECUTORE DI UN CONSORZIO O CONSORZIATO NON ESECUTORE CHE FORNISCE REQUISITI AL CONSORZIO",
+    "IMPRESA AUSILIARIA",
+    "MANDATARIA"
+   ]
+  },
+  {
+   "chiave": "11264670156",
+   "denominazione": "ABBOTT MEDICAL ITALIA S.R.L.",
+   "cig_vinti": 12827,
+   "importo_mediano": 112500.0,
+   "importo_totale": 11918840210.09,
+   "ruoli": [
+    "MANDANTE",
+    "MANDATARIA",
+    "OPERATORE ECONOMICO MONOSOGGETTIVO"
+   ]
+  },
+  {
+   "chiave": "11654150157",
+   "denominazione": "TEVA ITALIA S.R.L.",
+   "cig_vinti": 12714,
+   "importo_mediano": 37485.0,
+   "importo_totale": 4906205242.34,
+   "ruoli": [
+    "CONSORZIO TRA IMPRESE ARTIGIANE",
+    "IMPRESA AUSILIARIA",
+    "MANDATARIA"
+   ]
+  },
+  {
+   "chiave": "08526440154",
+   "denominazione": "EDISON ENERGIA S.P.A.",
+   "cig_vinti": 12433,
+   "importo_mediano": 65774.96,
+   "importo_totale": 17305981920.72,
+   "ruoli": [
+    "CONSORZIATO ESECUTORE DI UN CONSORZIO O CONSORZIATO NON ESECUTORE CHE FORNISCE REQUISITI AL CONSORZIO",
+    "CONSORZIO FRA SOCIETÀ COOPERATIVE DI PRODUZIONE E LAVORO",
+    "CONSORZIO ORDINARIO"
+   ]
+  },
+  {
+   "chiave": "02968430237",
+   "denominazione": "AGSM AIM ENERGIA S.P.A.",
+   "cig_vinti": 11850,
+   "importo_mediano": 39000.0,
+   "importo_totale": 16769261863.12,
+   "ruoli": [
+    "CONSORZIATO ESECUTORE DI UN CONSORZIO O CONSORZIATO NON ESECUTORE CHE FORNISCE REQUISITI AL CONSORZIO",
+    "CONSORZIO FRA SOCIETÀ COOPERATIVE DI PRODUZIONE E LAVORO",
+    "CONSORZIO ORDINARIO"
+   ]
+  },
+  {
+   "chiave": "02701740108",
+   "denominazione": "ENIMOOV",
+   "cig_vinti": 11583,
+   "importo_mediano": 7890.72,
+   "importo_totale": 2505820545.44,
+   "ruoli": [
+    "CONSORZIATO ESECUTORE DI UN CONSORZIO O CONSORZIATO NON ESECUTORE CHE FORNISCE REQUISITI AL CONSORZIO",
+    "CONSORZIO FRA SOCIETÀ COOPERATIVE DI PRODUZIONE E LAVORO",
+    "CONSORZIO ORDINARIO"
+   ]
+  },
+  {
+   "chiave": "00795170158",
+   "denominazione": "SANDOZ SPA",
+   "cig_vinti": 10748,
+   "importo_mediano": 18636.73,
+   "importo_totale": 5130918792.45,
+   "ruoli": [
+    "IMPRESA AUSILIARIA",
+    "MANDANTE",
+    "MANDATARIA"
+   ]
+  },
+  {
+   "chiave": "00962280590",
+   "denominazione": "JANSSEN CILAG S.P.A.",
+   "cig_vinti": 10319,
+   "importo_mediano": 207641.0,
+   "importo_totale": 17247664744.72,
+   "ruoli": [
+    "MANDATARIA",
+    "OPERATORE ECONOMICO MONOSOGGETTIVO"
+   ]
+  },
+  {
+   "chiave": "05849130157",
+   "denominazione": "BAYER S.P.A.",
+   "cig_vinti": 10110,
+   "importo_mediano": 118000.0,
+   "importo_totale": 9656975225.01,
+   "ruoli": [
+    "IMPRESA AUSILIARIA",
+    "MANDANTE",
+    "MANDATARIA"
+   ]
+  },
+  {
+   "chiave": "00492340583",
+   "denominazione": "BAXTER S.P.A.",
+   "cig_vinti": 9655,
+   "importo_mediano": 81304.0,
+   "importo_totale": 5565933699.58,
+   "ruoli": [
+    "MANDANTE",
+    "MANDATARIA",
+    "OPERATORE ECONOMICO MONOSOGGETTIVO"
+   ]
+  },
+  {
+   "chiave": "00735390155",
+   "denominazione": "ASTRAZENECA S.P.A.",
+   "cig_vinti": 8930,
+   "importo_mediano": 160021.84,
+   "importo_totale": 11127515862.68,
+   "ruoli": [
+    "MANDATARIA",
+    "OPERATORE ECONOMICO MONOSOGGETTIVO",
+    "Operatore Economico monosoggettivo"
+   ]
+  },
+  {
+   "chiave": "06655971007",
+   "denominazione": "ENEL ENERGIA SPA",
+   "cig_vinti": 8739,
+   "importo_mediano": 150315.0,
+   "importo_totale": 15491754332.24,
+   "ruoli": [
+    "CONSORZIO FRA SOCIETÀ COOPERATIVE DI PRODUZIONE E LAVORO",
+    "CONSORZIO STABILE",
+    "IMPRESA AUSILIARIA"
+   ]
+  },
+  {
+   "chiave": "09012850153",
+   "denominazione": "ZIMMER BIOMET ITALIA S.R.L.",
+   "cig_vinti": 8713,
+   "importo_mediano": 95000.0,
+   "importo_totale": 3903253196.52,
+   "ruoli": [
+    "MANDANTE",
+    "MANDATARIA",
+    "OPERATORE ECONOMICO MONOSOGGETTIVO"
+   ]
+  }
+ ]
+}

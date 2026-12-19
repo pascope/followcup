@@ -17,6 +17,11 @@ python scarica_tutte.py            # scarica le fonti (ANAC, Italia Domani, ISTA
 python scarica_tutte.py --rinnovo  # oppure: chiede al server se sono cambiate, e scarica solo quelle
 python costruisci_indici.py        # i due indici SQLite dalle fonti appena scaricate
 python flussi.py --mesi 12         # che cosa è nuovo mese per mese: CUP, CIG, gare, SAL
+python stato_fonti.py              # lo stato delle fonti (STATO_FONTI.md)
+python qualita_anac.py             # quanto è pulito il dato ANAC, mese per mese
+python pnrr_missioni.py            # il PNRR per missione: finanziato, pagato, a che punto
+python appalti_comune.py           # gli appalti comune per comune, con la quota di affidamenti diretti
+python chi_vince.py                # concentrazione degli aggiudicatari
 python indice_pubblico.py          # l'indice CUP→CIG da pubblicare (CSV compresso + pagina di metodo)
 python mappa_fonti.py              # la mappa delle fonti (MAPPA_FONTI.md)
 python validatori.py --mese 2026-12    # i controlli a mano
@@ -44,6 +49,27 @@ la licenza. Si verifica con `python scarica_tutte.py --verifica`. La pagina **`M
 generata dal catalogo (non scritta a mano), dice per ogni fonte che cosa ci si prende, a che domanda
 risponde, quanto è fresca — e i limiti noti.
 
+## Le cinque cose che escono ogni mese
+
+Oltre all'indice, il rinnovo lascia cinque prodotti, ognuno con il suo script, il suo file e il suo
+controllo.
+
+| prodotto | file | che cosa risponde |
+|---|---|---|
+| **Stato delle fonti** | `STATO_FONTI.md` | a che punto sono i dati: per ogni fonte che cosa contiene oggi, quanto è fresca, e chi non risponde (il 19/12/2026 OpenBDAP era in manutenzione straordinaria). È la pagina dei limiti dichiarati prima che li trovi qualcuno |
+| **Qualità del dato ANAC** | `bollettini/AAAA-MM-qualita-anac.md` | quanto ci si può fidare delle fonti: righe ripetute, CIG senza luogo o senza importo, date illeggibili, quanti CIG ricompaiono in un altro mese perché i file sono delta |
+| **Il PNRR per missione** | `bollettini/AAAA-MM-pnrr.md` | 286 mila progetti in 7 missioni: finanziato, pagato, in corso, conclusi, e quanti hanno già passato la data di fine prevista |
+| **Gli appalti per comune** | `bollettini/AAAA-MM-appalti.md` | quanti bandi, quanto è grande quello tipico (mediana), **quanta parte è affidamento diretto**, e la classifica dei comuni del mese chiuso |
+| **Chi vince** | `bollettini/AAAA-MM-chi-vince.md` | 522 mila imprese aggiudicatarie, quanto è concentrato il mercato, e le prime per numero di CIG vinti |
+
+Due cose imparate leggendo i dati, che valgono più delle tabelle:
+
+- **gli importi ANAC non sono affidabili**: in un solo mese 833 bandi risultano sopra il miliardo
+  di euro, con valori ripetuti a milioni. Per questo dove si parla di soldi si mostra la
+  **mediana** e non la somma, e gli importi sopra il miliardo si escludono dichiarandolo;
+- **i file mensili non hanno il CUP**: il legame CUP → CIG si può fare solo dal dataset «cup» di
+  ANAC, che è un altro file. È il motivo per cui l'indice si costruisce da lì.
+
 ## L'indice CUP → CIG
 
 Il legame fra un **CUP** (il codice del progetto, cioè l'opera) e i suoi **CIG** (i codici di gara,
@@ -59,7 +85,7 @@ python indice_pubblico.py              # scrive il CSV compresso e la pagina di 
 
 ## I controlli
 
-`validatori.py` fa **21 controlli** su fonti, numeri, flussi e testi; ognuno risponde **ok**,
+`validatori.py` fa **26 controlli** su fonti, numeri, flussi e testi; ognuno risponde **ok**,
 **attenzione** o **rosso**, e un rosso ferma la pubblicazione. Nascono da errori veri, non da un
 elenco teorico: l'importo dei lotti aggiudicati che in realtà era la **base d'asta** (ora sono due
 campi distinti), una quota pagata stampata in milioni, un file ANAC scaricato a metà, la pagina del

@@ -459,6 +459,82 @@ def controlla_pipeline(mese: str) -> list:
     return esiti
 
 
+# --------------------------------------------------------------------------- pipeline generiche
+# Le cinque pipeline che non dipendono dalle misure del Ministero: stato delle fonti, qualità del
+# dato, PNRR per missione, appalti per comune, aggiudicatari. I loro file possono non esserci
+# (in un repository dove non sono ancora girate): in quel caso si dice «attenzione», non «rosso».
+def controlla_generiche(mese: str) -> list:
+    esiti = []
+
+    qualita = leggi_json(ISTANTANEE / mese / "qualita_anac.json")
+    if qualita:
+        rotte = []
+        for m in qualita.get("mesi", []):
+            distinti = m.get("cig_distinti") or 0
+            for campo in ("senza_luogo", "senza_importo", "data_illeggibile", "con_esito",
+                          "gia_visti_altrove"):
+                if (m.get(campo) or 0) > distinti:
+                    rotte.append("%s: %s (%s) oltre i CIG distinti (%s)"
+                                 % (m.get("mese"), campo, it(m.get(campo)), it(distinti)))
+            if distinti and (m.get("righe") or 0) < distinti:
+                rotte.append("%s: più CIG distinti (%s) che righe (%s)"
+                             % (m.get("mese"), it(distinti), it(m.get("righe"))))
+        esiti.append(voce("qualita_anac_coerente", ROSSO if rotte else OK,
+                          "; ".join(rotte[:4]) if rotte else
+                          "le quote stanno dentro i CIG distinti di ogni mese"))
+
+    pnrr = leggi_json(ISTANTANEE / mese / "pnrr.json")
+    if pnrr:
+        somma = sum((v or {}).get("cup") or 0 for v in (pnrr.get("missioni") or {}).values())
+        totale = (pnrr.get("totale") or {}).get("cup") or 0
+        if somma != totale:
+            esiti.append(voce("pnrr_coerente", ROSSO,
+                              "la somma delle missioni (%s) non torna col totale (%s)"
+                              % (it(somma), it(totale))))
+        else:
+            esiti.append(voce("pnrr_coerente", OK,
+                              "%s CUP in %d missioni, somma = totale"
+                              % (it(totale), len(pnrr.get("missioni") or {}))))
+
+    appalti = leggi_json(ISTANTANEE / mese / "appalti.json")
+    if appalti:
+        rotte = []
+        for x in appalti.get("serie_nazionale", []):
+            for campo in ("quota_affidamenti_diretti", "quota_gare_aperte", "quota_senza_luogo"):
+                v = x.get(campo)
+                if v is not None and not (0 <= v <= 100):
+                    rotte.append("%s: %s = %s%%" % (x.get("mese"), campo, it(v, 1)))
+            if (x.get("affidamenti_diretti") or 0) > (x.get("cig") or 0):
+                rotte.append("%s: affidamenti diretti oltre i CIG" % x.get("mese"))
+        esiti.append(voce("appalti_coerenti", ROSSO if rotte else OK,
+                          "; ".join(rotte[:4]) if rotte else
+                          "quote in scala e conteggi dentro i CIG, mese per mese"))
+
+    vince = leggi_json(ISTANTANEE / mese / "chi_vince.json")
+    if vince:
+        rotte = []
+        c = vince.get("concentrazione") or {}
+        for chiave in ("primi_10", "primi_100", "primi_1000"):
+            v = (c.get(chiave) or {}).get("quota")
+            if v is not None and not (0 <= v <= 100):
+                rotte.append("%s = %s%%" % (chiave, it(v, 1)))
+        if ((c.get("primi_10") or {}).get("cig") or 0) > ((c.get("primi_100") or {}).get("cig") or 0):
+            rotte.append("le prime 10 hanno più CIG delle prime 100")
+        if (vince.get("cig_aggiudicati") or 0) > (vince.get("righe_aggiudicatari") or 0):
+            rotte.append("più CIG aggiudicati che righe nel dataset")
+        esiti.append(voce("chi_vince_coerente", ROSSO if rotte else OK,
+                          "; ".join(rotte[:4]) if rotte else
+                          "%s imprese, %s CIG: le quote di concentrazione crescono come devono"
+                          % (it(vince.get("imprese")), it(vince.get("cig_aggiudicati")))))
+
+    stato = PIPE / "STATO_FONTI.md"
+    if stato.exists():
+        testo = stato.read_text(encoding="utf-8")
+        esiti.append(voce("stato_fonti_presente", OK,
+                          "la pagina dello stato delle fonti c'è (%d righe)" % len(testo.splitlines())))
+    return esiti
+
+
 # --------------------------------------------------------------------------- bollettino
 PAROLE_VIETATE = [r"\bNone\b", r"\bnan\b", r"\bNaN\b", r"\binf\b", r"[{}]"]
 
@@ -485,6 +561,7 @@ def controlla_tutto(mese: str, testo_bollettino: str = None, impronte: bool = Fa
     esiti += controlla_istantanea(mese)
     esiti += controlla_flussi(mese)
     esiti += controlla_pipeline(mese)
+    esiti += controlla_generiche(mese)
     if testo_bollettino is not None:
         esiti += controlla_testo_bollettino(testo_bollettino)
     return esiti

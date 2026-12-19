@@ -130,7 +130,21 @@ il numero si può dire.
   della release [`indice-cup-cig`](https://github.com/pascope/followcup/releases/tag/indice-cup-cig),
   con l'impronta sha256 e la pagina di metodo `pipeline/INDICE_CUP_CIG.md`. Si rifà in meno di due
   minuti dalle fonti.
-- `pipeline/validatori.py` con `prova_validatori.py` — **21 controlli** e **18 prove**: un controllo
+### Cinque cose che escono ogni mese, tutte fuori dal perimetro dell'ufficio
+
+| | dove | che cosa risponde |
+|---|---|---|
+| **Stato delle fonti** | `pipeline/STATO_FONTI.md` | a che punto sono i dati e chi non risponde (il 19/12/2026 OpenBDAP era in manutenzione straordinaria) |
+| **Qualità del dato ANAC** | `pipeline/bollettini/AAAA-MM-qualita-anac.md` | righe ripetute, CIG senza luogo o importo, date illeggibili: quanto ci si può fidare |
+| **Il PNRR per missione** | `pipeline/bollettini/AAAA-MM-pnrr.md` | 286 mila progetti, 7 missioni: finanziato, pagato, scaduti |
+| **Gli appalti per comune** | `pipeline/bollettini/AAAA-MM-appalti.md` | bandi per comune, importo mediano, **quota di affidamenti diretti**, classifica del mese chiuso |
+| **Chi vince** | `pipeline/bollettini/AAAA-MM-chi-vince.md` | 522 mila imprese, concentrazione del mercato, prime per CIG vinti |
+
+Due cose imparate leggendo i dati: **gli importi ANAC non sono affidabili** (in un mese 833 bandi
+sopra il miliardo, valori ripetuti a milioni: per questo si mostra la mediana e non la somma), e
+**i file mensili non contengono il CUP** — il legame CUP→CIG si fa solo dal dataset «cup».
+
+- `pipeline/validatori.py` con `prova_validatori.py` — **26 controlli** e **18 prove**: un controllo
   rosso blocca la pubblicazione, e le prove dicono che i controlli prendono davvero gli errori
   (costruiscono dati sbagliati apposta e verificano che vengano fermati).
 - `pipeline/` è **autosufficiente**: gli indici (CUP→CIG e archivio dei bandi, 1,2 GB) si

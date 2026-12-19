@@ -1,0 +1,1000 @@
+{
+ "mese": "2026-12",
+ "generato_il": "2026-12-19",
+ "fonti": {
+  "bandi": "ANAC — file mensili dei CIG (luogo_istat, tipo_scelta_contraente, importo)",
+  "comuni": "ISTAT — POSAS 2024 (codice, nome, popolazione)",
+  "file_letti": [
+   "2026_07",
+   "2026_08",
+   "2026_09",
+   "2026_10",
+   "2026_11",
+   "2026_12"
+  ]
+ },
+ "serie_dal": "2025-06",
+ "nota": "un CIG per volta (il primo incontrato nella finestra); il mese è quello di pubblicazione del bando; l'importo è quello complessivo della gara, o del lotto se manca; la popolazione è il conteggio delle righe POSAS per comune",
+ "serie_nazionale": [
+  {
+   "mese": "2025-06",
+   "cig": 29417,
+   "importo": 111550000864.42,
+   "importo_mediano": 36800.4,
+   "importi_fuori_misura": 5039,
+   "bandi_oltre_50_milioni": 416,
+   "quota_oltre_50_milioni": 1.4,
+   "per_classe": {
+    "fino a 40 mila": 12852,
+    "40-150 mila": 4647,
+    "150-500 mila": 2862,
+    "0,5-1 milione": 1016,
+    "1-5 milioni": 1435,
+    "5-50 milioni": 1096,
+    "oltre 50 milioni": 416
+   },
+   "affidamenti_diretti": 13566,
+   "quota_affidamenti_diretti": 46.1,
+   "gare_aperte": 3084,
+   "quota_gare_aperte": 10.5,
+   "senza_luogo": 115,
+   "quota_senza_luogo": 0.4
+  },
+  {
+   "mese": "2025-07",
+   "cig": 27669,
+   "importo": 327110591897.24,
+   "importo_mediano": 37835.0,
+   "importi_fuori_misura": 409,
+   "bandi_oltre_50_milioni": 452,
+   "quota_oltre_50_milioni": 1.6,
+   "per_classe": {
+    "fino a 40 mila": 14222,
+    "40-150 mila": 5082,
+    "150-500 mila": 2961,
+    "0,5-1 milione": 1060,
+    "1-5 milioni": 1759,
+    "5-50 milioni": 1628,
+    "oltre 50 milioni": 453
+   },
+   "affidamenti_diretti": 16026,
+   "quota_affidamenti_diretti": 57.9,
+   "gare_aperte": 3247,
+   "quota_gare_aperte": 11.7,
+   "senza_luogo": 87,
+   "quota_senza_luogo": 0.3
+  },
+  {
+   "mese": "2025-08",
+   "cig": 17749,
+   "importo": 57530550115.13,
+   "importo_mediano": 34054.03,
+   "importi_fuori_misura": 662,
+   "bandi_oltre_50_milioni": 253,
+   "quota_oltre_50_milioni": 1.4,
+   "per_classe": {
+    "fino a 40 mila": 9281,
+    "40-150 mila": 3115,
+    "150-500 mila": 1820,
+    "0,5-1 milione": 746,
+    "1-5 milioni": 1134,
+    "5-50 milioni": 701,
+    "oltre 50 milioni": 253
+   },
+   "affidamenti_diretti": 10103,
+   "quota_affidamenti_diretti": 56.9,
+   "gare_aperte": 2218,
+   "quota_gare_aperte": 12.5,
+   "senza_luogo": 33,
+   "quota_senza_luogo": 0.2
+  },
+  {
+   "mese": "2025-09",
+   "cig": 25102,
+   "importo": 164997677024.32,
+   "importo_mediano": 30000.0,
+   "importi_fuori_misura": 1,
+   "bandi_oltre_50_milioni": 552,
+   "quota_oltre_50_milioni": 2.2,
+   "per_classe": {
+    "fino a 40 mila": 14326,
+    "40-150 mila": 4589,
+    "150-500 mila": 2582,
+    "0,5-1 milione": 928,
+    "1-5 milioni": 1104,
+    "5-50 milioni": 964,
+    "oltre 50 milioni": 552
+   },
+   "affidamenti_diretti": 15143,
+   "quota_affidamenti_diretti": 60.3,
+   "gare_aperte": 2712,
+   "quota_gare_aperte": 10.8,
+   "senza_luogo": 34,
+   "quota_senza_luogo": 0.1
+  },
+  {
+   "mese": "2025-10",
+   "cig": 29189,
+   "importo": 487365480671.25,
+   "importo_mediano": 35500.0,
+   "importi_fuori_misura": 0,
+   "bandi_oltre_50_milioni": 1799,
+   "quota_oltre_50_milioni": 6.2,
+   "per_classe": {
+    "fino a 40 mila": 15656,
+    "40-150 mila": 5182,
+    "150-500 mila": 3029,
+    "0,5-1 milione": 1084,
+    "1-5 milioni": 1433,
+    "5-50 milioni": 972,
+    "oltre 50 milioni": 1800
+   },
+   "affidamenti_diretti": 16759,
+   "quota_affidamenti_diretti": 57.4,
+   "gare_aperte": 3088,
+   "quota_gare_aperte": 10.6,
+   "senza_luogo": 29,
+   "quota_senza_luogo": 0.1
+  },
+  {
+   "mese": "2025-11",
+   "cig": 24486,
+   "importo": 89294575203.23,
+   "importo_mediano": 30104.8,
+   "importi_fuori_misura": 0,
+   "bandi_oltre_50_milioni": 259,
+   "quota_oltre_50_milioni": 1.1,
+   "per_classe": {
+    "fino a 40 mila": 13871,
+    "40-150 mila": 4646,
+    "150-500 mila": 2728,
+    "0,5-1 milione": 851,
+    "1-5 milioni": 1135,
+    "5-50 milioni": 965,
+    "oltre 50 milioni": 259
+   },
+   "affidamenti_diretti": 14379,
+   "quota_affidamenti_diretti": 58.7,
+   "gare_aperte": 2809,
+   "quota_gare_aperte": 11.5,
+   "senza_luogo": 38,
+   "quota_senza_luogo": 0.2
+  },
+  {
+   "mese": "2025-12",
+   "cig": 35383,
+   "importo": 325898195106.86,
+   "importo_mediano": 31895.15,
+   "importi_fuori_misura": 770,
+   "bandi_oltre_50_milioni": 1088,
+   "quota_oltre_50_milioni": 3.1,
+   "per_classe": {
+    "fino a 40 mila": 19473,
+    "40-150 mila": 6892,
+    "150-500 mila": 3386,
+    "0,5-1 milione": 1180,
+    "1-5 milioni": 1477,
+    "5-50 milioni": 1052,
+    "oltre 50 milioni": 1088
+   },
+   "affidamenti_diretti": 22475,
+   "quota_affidamenti_diretti": 63.5,
+   "gare_aperte": 3338,
+   "quota_gare_aperte": 9.4,
+   "senza_luogo": 17,
+   "quota_senza_luogo": 0.0
+  },
+  {
+   "mese": "2026-01",
+   "cig": 24978,
+   "importo": 280788328328.43,
+   "importo_mediano": 31200.0,
+   "importi_fuori_misura": 6,
+   "bandi_oltre_50_milioni": 1123,
+   "quota_oltre_50_milioni": 4.5,
+   "per_classe": {
+    "fino a 40 mila": 14118,
+    "40-150 mila": 4627,
+    "150-500 mila": 2391,
+    "0,5-1 milione": 935,
+    "1-5 milioni": 1024,
+    "5-50 milioni": 710,
+    "oltre 50 milioni": 1123
+   },
+   "affidamenti_diretti": 15216,
+   "quota_affidamenti_diretti": 60.9,
+   "gare_aperte": 2116,
+   "quota_gare_aperte": 8.5,
+   "senza_luogo": 36,
+   "quota_senza_luogo": 0.1
+  },
+  {
+   "mese": "2026-02",
+   "cig": 32524,
+   "importo": 89022860115.75,
+   "importo_mediano": 27301.49,
+   "importi_fuori_misura": 2516,
+   "bandi_oltre_50_milioni": 467,
+   "quota_oltre_50_milioni": 1.4,
+   "per_classe": {
+    "fino a 40 mila": 17534,
+    "40-150 mila": 5767,
+    "150-500 mila": 2931,
+    "0,5-1 milione": 1151,
+    "1-5 milioni": 1395,
+    "5-50 milioni": 705,
+    "oltre 50 milioni": 467
+   },
+   "affidamenti_diretti": 18905,
+   "quota_affidamenti_diretti": 58.1,
+   "gare_aperte": 2391,
+   "quota_gare_aperte": 7.4,
+   "senza_luogo": 70,
+   "quota_senza_luogo": 0.2
+  },
+  {
+   "mese": "2026-03",
+   "cig": 36429,
+   "importo": 161044737888.88,
+   "importo_mediano": 29200.0,
+   "importi_fuori_misura": 4,
+   "bandi_oltre_50_milioni": 513,
+   "quota_oltre_50_milioni": 1.4,
+   "per_classe": {
+    "fino a 40 mila": 20873,
+    "40-150 mila": 6924,
+    "150-500 mila": 3573,
+    "0,5-1 milione": 1512,
+    "1-5 milioni": 1837,
+    "5-50 milioni": 1132,
+    "oltre 50 milioni": 513
+   },
+   "affidamenti_diretti": 23807,
+   "quota_affidamenti_diretti": 65.4,
+   "gare_aperte": 2967,
+   "quota_gare_aperte": 8.1,
+   "senza_luogo": 29,
+   "quota_senza_luogo": 0.1
+  },
+  {
+   "mese": "2026-04",
+   "cig": 38867,
+   "importo": 319340134863.18,
+   "importo_mediano": 30000.0,
+   "importi_fuori_misura": 656,
+   "bandi_oltre_50_milioni": 1409,
+   "quota_oltre_50_milioni": 3.6,
+   "per_classe": {
+    "fino a 40 mila": 21660,
+    "40-150 mila": 7305,
+    "150-500 mila": 3397,
+    "0,5-1 milione": 1460,
+    "1-5 milioni": 1749,
+    "5-50 milioni": 1123,
+    "oltre 50 milioni": 1409
+   },
+   "affidamenti_diretti": 25377,
+   "quota_affidamenti_diretti": 65.3,
+   "gare_aperte": 2938,
+   "quota_gare_aperte": 7.6,
+   "senza_luogo": 15,
+   "quota_senza_luogo": 0.0
+  },
+  {
+   "mese": "2026-05",
+   "cig": 37884,
+   "importo": 357174354780.08,
+   "importo_mediano": 28338.0,
+   "importi_fuori_misura": 87,
+   "bandi_oltre_50_milioni": 923,
+   "quota_oltre_50_milioni": 2.4,
+   "per_classe": {
+    "fino a 40 mila": 21804,
+    "40-150 mila": 7412,
+    "150-500 mila": 3445,
+    "0,5-1 milione": 1313,
+    "1-5 milioni": 1715,
+    "5-50 milioni": 1142,
+    "oltre 50 milioni": 923
+   },
+   "affidamenti_diretti": 26328,
+   "quota_affidamenti_diretti": 69.5,
+   "gare_aperte": 2821,
+   "quota_gare_aperte": 7.4,
+   "senza_luogo": 22,
+   "quota_senza_luogo": 0.1
+  },
+  {
+   "mese": "2026-06",
+   "cig": 123987,
+   "importo": 491722083283.58,
+   "importo_mediano": 20000.0,
+   "importi_fuori_misura": 194,
+   "bandi_oltre_50_milioni": 3028,
+   "quota_oltre_50_milioni": 2.4,
+   "per_classe": {
+    "fino a 40 mila": 81763,
+    "40-150 mila": 22627,
+    "150-500 mila": 7204,
+    "0,5-1 milione": 2902,
+    "1-5 milioni": 3550,
+    "5-50 milioni": 2676,
+    "oltre 50 milioni": 3032
+   },
+   "affidamenti_diretti": 107307,
+   "quota_affidamenti_diretti": 86.5,
+   "gare_aperte": 4855,
+   "quota_gare_aperte": 3.9,
+   "senza_luogo": 35,
+   "quota_senza_luogo": 0.0
+  },
+  {
+   "mese": "2026-07",
+   "cig": 127504,
+   "importo": 306155709718.57,
+   "importo_mediano": 19200.0,
+   "importi_fuori_misura": 323,
+   "bandi_oltre_50_milioni": 979,
+   "quota_oltre_50_milioni": 0.8,
+   "per_classe": {
+    "fino a 40 mila": 85923,
+    "40-150 mila": 23211,
+    "150-500 mila": 7362,
+    "0,5-1 milione": 2901,
+    "1-5 milioni": 3722,
+    "5-50 milioni": 3045,
+    "oltre 50 milioni": 980
+   },
+   "affidamenti_diretti": 109920,
+   "quota_affidamenti_diretti": 86.2,
+   "gare_aperte": 5407,
+   "quota_gare_aperte": 4.2,
+   "senza_luogo": 44,
+   "quota_senza_luogo": 0.0
+  },
+  {
+   "mese": "2026-08",
+   "cig": 80297,
+   "importo": 175742977727.84,
+   "importo_mediano": 19000.0,
+   "importi_fuori_misura": 973,
+   "bandi_oltre_50_milioni": 855,
+   "quota_oltre_50_milioni": 1.1,
+   "per_classe": {
+    "fino a 40 mila": 53471,
+    "40-150 mila": 14762,
+    "150-500 mila": 4425,
+    "0,5-1 milione": 1783,
+    "1-5 milioni": 2641,
+    "5-50 milioni": 1374,
+    "oltre 50 milioni": 855
+   },
+   "affidamenti_diretti": 68124,
+   "quota_affidamenti_diretti": 84.8,
+   "gare_aperte": 3665,
+   "quota_gare_aperte": 4.6,
+   "senza_luogo": 44,
+   "quota_senza_luogo": 0.1
+  },
+  {
+   "mese": "2026-09",
+   "cig": 112331,
+   "importo": 211386764642.39,
+   "importo_mediano": 18150.0,
+   "importi_fuori_misura": 512,
+   "bandi_oltre_50_milioni": 693,
+   "quota_oltre_50_milioni": 0.6,
+   "per_classe": {
+    "fino a 40 mila": 76935,
+    "40-150 mila": 20706,
+    "150-500 mila": 6184,
+    "0,5-1 milione": 2371,
+    "1-5 milioni": 2812,
+    "5-50 milioni": 2099,
+    "oltre 50 milioni": 693
+   },
+   "affidamenti_diretti": 96545,
+   "quota_affidamenti_diretti": 85.9,
+   "gare_aperte": 4669,
+   "quota_gare_aperte": 4.2,
+   "senza_luogo": 25,
+   "quota_senza_luogo": 0.0
+  },
+  {
+   "mese": "2026-10",
+   "cig": 34507,
+   "importo": 291509889234.12,
+   "importo_mediano": 39481.33,
+   "importi_fuori_misura": 833,
+   "bandi_oltre_50_milioni": 1511,
+   "quota_oltre_50_milioni": 4.4,
+   "per_classe": {
+    "fino a 40 mila": 17139,
+    "40-150 mila": 6356,
+    "150-500 mila": 3525,
+    "0,5-1 milione": 1501,
+    "1-5 milioni": 2079,
+    "5-50 milioni": 1533,
+    "oltre 50 milioni": 1511
+   },
+   "affidamenti_diretti": 17700,
+   "quota_affidamenti_diretti": 51.3,
+   "gare_aperte": 5120,
+   "quota_gare_aperte": 14.8,
+   "senza_luogo": 27,
+   "quota_senza_luogo": 0.1
+  },
+  {
+   "mese": "2026-11",
+   "cig": 139931,
+   "importo": 188354471925.86,
+   "importo_mediano": 17118.39,
+   "importi_fuori_misura": 402,
+   "bandi_oltre_50_milioni": 912,
+   "quota_oltre_50_milioni": 0.7,
+   "per_classe": {
+    "fino a 40 mila": 98949,
+    "40-150 mila": 25053,
+    "150-500 mila": 6726,
+    "0,5-1 milione": 2881,
+    "1-5 milioni": 3025,
+    "5-50 milioni": 1925,
+    "oltre 50 milioni": 912
+   },
+   "affidamenti_diretti": 123037,
+   "quota_affidamenti_diretti": 87.9,
+   "gare_aperte": 4994,
+   "quota_gare_aperte": 3.6,
+   "senza_luogo": 156,
+   "quota_senza_luogo": 0.1
+  },
+  {
+   "mese": "2026-12",
+   "cig": 3746,
+   "importo": 383278610.83,
+   "importo_mediano": 16396.72,
+   "importi_fuori_misura": 0,
+   "bandi_oltre_50_milioni": 3,
+   "quota_oltre_50_milioni": 0.1,
+   "per_classe": {
+    "fino a 40 mila": 2904,
+    "40-150 mila": 741,
+    "150-500 mila": 72,
+    "0,5-1 milione": 10,
+    "1-5 milioni": 12,
+    "5-50 milioni": 4,
+    "oltre 50 milioni": 3
+   },
+   "affidamenti_diretti": 3615,
+   "quota_affidamenti_diretti": 96.5,
+   "gare_aperte": 52,
+   "quota_gare_aperte": 1.4,
+   "senza_luogo": 0,
+   "quota_senza_luogo": 0.0
+  }
+ ],
+ "per_procedura": [
+  {
+   "tipo": "AFFIDAMENTO DIRETTO",
+   "cig": 843099,
+   "importo": 462600786642.76,
+   "quota": 63.7
+  },
+  {
+   "tipo": "PROCEDURA NEGOZIATA SENZA PREVIA PUBBLICAZIONE",
+   "cig": 172166,
+   "importo": 3520449836663.73,
+   "quota": 13.0
+  },
+  {
+   "tipo": "PROCEDURA APERTA",
+   "cig": 115903,
+   "importo": 14369929425683.74,
+   "quota": 8.8
+  },
+  {
+   "tipo": "PROCEDURA RISTRETTA",
+   "cig": 57380,
+   "importo": 56589260431828.14,
+   "quota": 4.3
+  },
+  {
+   "tipo": "ALTRA PROCEDURA A FASE UNICA",
+   "cig": 46320,
+   "importo": 20605002814.25,
+   "quota": 3.5
+  },
+  {
+   "tipo": "AFFIDAMENTO DIRETTO IN ADESIONE AD ACCORDO QUADRO/CONVENZIONE",
+   "cig": 23015,
+   "importo": 32142891895.26,
+   "quota": 1.7
+  },
+  {
+   "tipo": "PROCEDURA NEGOZIATA PREVIA PUBBLICAZIONE",
+   "cig": 17659,
+   "importo": 34527228986.05,
+   "quota": 1.3
+  },
+  {
+   "tipo": "AFFIDAMENTO DIRETTO A SOCIETA' IN HOUSE",
+   "cig": 13934,
+   "importo": 46165072519.4,
+   "quota": 1.1
+  },
+  {
+   "tipo": "PROCEDURA DI GARA",
+   "cig": 9757,
+   "importo": 13695812626.06,
+   "quota": 0.7
+  },
+  {
+   "tipo": "PROCEDURA NEGOZIATA PER AFFIDAMENTI SOTTO SOGLIA",
+   "cig": 8209,
+   "importo": 7361700004.21,
+   "quota": 0.6
+  },
+  {
+   "tipo": "ALTRA PROCEDURA A PIU' FASI",
+   "cig": 6673,
+   "importo": 1252644206576.59,
+   "quota": 0.5
+  },
+  {
+   "tipo": "PROCEDURA NEGOZIATA CON PREVIA INDIZIONE DI GARA (SETTORI SPECIALI)",
+   "cig": 4960,
+   "importo": 235766313118.92,
+   "quota": 0.4
+  },
+  {
+   "tipo": "ND",
+   "cig": 2023,
+   "importo": 27942683217.2,
+   "quota": 0.2
+  },
+  {
+   "tipo": "PROCEDURA NEGOZIATA SENZA PREVIA INDIZIONE DI GARA (SETTORI SPECIALI)",
+   "cig": 857,
+   "importo": 17436892395.57,
+   "quota": 0.1
+  },
+  {
+   "tipo": "CONFRONTO COMPETITIVO IN ADESIONE AD ACCORDO QUADRO/CONVENZIONE",
+   "cig": 656,
+   "importo": 1186975525.44,
+   "quota": 0.0
+  },
+  {
+   "tipo": "AFFIDAMENTO IN ECONOMIA - COTTIMO FIDUCIARIO",
+   "cig": 371,
+   "importo": 61164541.36,
+   "quota": 0.0
+  },
+  {
+   "tipo": "DIALOGO COMPETITIVO",
+   "cig": 174,
+   "importo": 1266243329.81,
+   "quota": 0.0
+  },
+  {
+   "tipo": "PROCEDURA SELETTIVA EX ART. 238 C.7, D.LGS. 163/2006",
+   "cig": 149,
+   "importo": 265502507.27,
+   "quota": 0.0
+  },
+  {
+   "tipo": "PROCEDURA NEGOZIATA DERIVANTE DA AVVISI CON CUI SI INDICE UNA GARA",
+   "cig": 80,
+   "importo": 220391342.67,
+   "quota": 0.0
+  },
+  {
+   "tipo": "PROCEDURA RISTRETTA DERIVANTE DA AVVISI CON CUI SI INDICE LA GARA",
+   "cig": 51,
+   "importo": 1441380921.87,
+   "quota": 0.0
+  },
+  {
+   "tipo": "PROCEDURA COMPETITIVA CON NEGOZIAZIONE",
+   "cig": 43,
+   "importo": 81725703.47,
+   "quota": 0.0
+  },
+  {
+   "tipo": "SISTEMA DINAMICO DI ACQUISIZIONE",
+   "cig": 40,
+   "importo": 1245835046.42,
+   "quota": 0.0
+  },
+  {
+   "tipo": "AFFIDAMENTO DIRETTO EX ART.5 DELLA LEGGE N.381/91",
+   "cig": 38,
+   "importo": 62712076.89,
+   "quota": 0.0
+  },
+  {
+   "tipo": "AFFIDAMENTO RISERVATO",
+   "cig": 36,
+   "importo": 99913232.27,
+   "quota": 0.0
+  },
+  {
+   "tipo": "RICHIESTA DI ESPRESSIONE DI INTERESSE - SOLO PER IL FERROVIARIO (ARTICOLO 5(3B) DEL REGOLAMENTO 1370/2007",
+   "cig": 28,
+   "importo": 3567537.72,
+   "quota": 0.0
+  },
+  {
+   "tipo": "AFFIDAMENTO DIRETTO A SOCIETA' RAGGRUPPATE/CONSORZIATE O CONTROLLATE NELLE CONCESSIONI E NEI PARTENARIATI",
+   "cig": 21,
+   "importo": 330949209.91,
+   "quota": 0.0
+  },
+  {
+   "tipo": "PARTERNARIATO PER L’INNOVAZIONE",
+   "cig": 16,
+   "importo": 71765843.37,
+   "quota": 0.0
+  },
+  {
+   "tipo": "AFFIDAMENTO DIRETTO PER MODIFICHE CONTRATTUALI O VARIANTI PER LE QUALI È NECESSARIA UNA NUOVA PROCEDURA DI AFFIDAMENTO",
+   "cig": 13,
+   "importo": 60869976.05,
+   "quota": 0.0
+  },
+  {
+   "tipo": "PROCEDURA NEGOZIATA",
+   "cig": 12,
+   "importo": 18562435.94,
+   "quota": 0.0
+  },
+  {
+   "tipo": "PROCEDURA RISTRETTA SEMPLIFICATA",
+   "cig": 6,
+   "importo": 1965990.56,
+   "quota": 0.0
+  },
+  {
+   "tipo": "1",
+   "cig": 6,
+   "importo": 6.0,
+   "quota": 0.0
+  },
+  {
+   "tipo": "11",
+   "cig": 5,
+   "importo": 7.0,
+   "quota": 0.0
+  },
+  {
+   "tipo": "AFFIDAMENTO DIRETTO PER VARIANTE SUPERIORE AL 20% DELL'IMPORTO CONTRATTUALE",
+   "cig": 5,
+   "importo": 5835357.55,
+   "quota": 0.0
+  },
+  {
+   "tipo": "AFFIDAMENTO DIRETTO PER LAVORI, SERVIZI O FORNITURE SUPPLEMENTARI",
+   "cig": 3,
+   "importo": 1398644.99,
+   "quota": 0.0
+  },
+  {
+   "tipo": "ACCORDO QUADRO",
+   "cig": 2,
+   "importo": 657000.0,
+   "quota": 0.0
+  },
+  {
+   "tipo": "INVITO A MANIFESTARE INTERESSE — SOLO PER IL TRASPORTO FERROVIARIO (ARTICOLO 5, PARAGRAFO 3 TER, DEL REGOLAMENTO (CE) N. 1370/2007)",
+   "cig": 1,
+   "importo": 120000.0,
+   "quota": 0.0
+  }
+ ],
+ "mese_classifica": "2026-11",
+ "comuni": [
+  {
+   "codice": "058091",
+   "comune": "Roma",
+   "popolazione": 5503494,
+   "cig": 10438,
+   "cig_per_10mila_abitanti": 18.97,
+   "importo_mediano": 20000.0,
+   "affidamenti_diretti": 8556,
+   "quota_affidamenti_diretti": 82.0
+  },
+  {
+   "codice": "015146",
+   "comune": "Milano",
+   "popolazione": 2742998,
+   "cig": 4269,
+   "cig_per_10mila_abitanti": 15.56,
+   "importo_mediano": 19331.09,
+   "affidamenti_diretti": 3813,
+   "quota_affidamenti_diretti": 89.3
+  },
+  {
+   "codice": "001272",
+   "comune": "Torino",
+   "popolazione": 1702398,
+   "cig": 3000,
+   "cig_per_10mila_abitanti": 17.62,
+   "importo_mediano": 26976.45,
+   "affidamenti_diretti": 2662,
+   "quota_affidamenti_diretti": 88.7
+  },
+  {
+   "codice": "063049",
+   "comune": "Napoli",
+   "popolazione": 1827408,
+   "cig": 2691,
+   "cig_per_10mila_abitanti": 14.73,
+   "importo_mediano": 23703.0,
+   "affidamenti_diretti": 1770,
+   "quota_affidamenti_diretti": 65.8
+  },
+  {
+   "codice": "037006",
+   "comune": "Bologna",
+   "popolazione": 780196,
+   "cig": 1986,
+   "cig_per_10mila_abitanti": 25.46,
+   "importo_mediano": 26500.0,
+   "affidamenti_diretti": 1637,
+   "quota_affidamenti_diretti": 82.4
+  },
+  {
+   "codice": "048017",
+   "comune": "Firenze",
+   "popolazione": 725226,
+   "cig": 1926,
+   "cig_per_10mila_abitanti": 26.56,
+   "importo_mediano": 27735.99,
+   "affidamenti_diretti": 1576,
+   "quota_affidamenti_diretti": 81.8
+  },
+  {
+   "codice": "028060",
+   "comune": "Padova",
+   "popolazione": 415004,
+   "cig": 1847,
+   "cig_per_10mila_abitanti": 44.51,
+   "importo_mediano": 23469.0,
+   "affidamenti_diretti": 1689,
+   "quota_affidamenti_diretti": 91.4
+  },
+  {
+   "codice": "072006",
+   "comune": "Bari",
+   "popolazione": 632452,
+   "cig": 1594,
+   "cig_per_10mila_abitanti": 25.2,
+   "importo_mediano": 19700.0,
+   "affidamenti_diretti": 1330,
+   "quota_affidamenti_diretti": 83.4
+  },
+  {
+   "codice": "082053",
+   "comune": "Palermo",
+   "popolazione": 1260854,
+   "cig": 1571,
+   "cig_per_10mila_abitanti": 12.46,
+   "importo_mediano": 21146.5,
+   "affidamenti_diretti": 1222,
+   "quota_affidamenti_diretti": 77.8
+  },
+  {
+   "codice": "010025",
+   "comune": "Genova",
+   "popolazione": 1124844,
+   "cig": 1451,
+   "cig_per_10mila_abitanti": 12.9,
+   "importo_mediano": 17118.13,
+   "affidamenti_diretti": 1274,
+   "quota_affidamenti_diretti": 87.8
+  },
+  {
+   "codice": "021008",
+   "comune": "Bolzano/Bozen",
+   "popolazione": 212714,
+   "cig": 1429,
+   "cig_per_10mila_abitanti": 67.18,
+   "importo_mediano": 17598.0,
+   "affidamenti_diretti": 1303,
+   "quota_affidamenti_diretti": 91.2
+  },
+  {
+   "codice": "027042",
+   "comune": "Venezia",
+   "popolazione": 500580,
+   "cig": 1130,
+   "cig_per_10mila_abitanti": 22.57,
+   "importo_mediano": 17314.08,
+   "affidamenti_diretti": 1024,
+   "quota_affidamenti_diretti": 90.6
+  },
+  {
+   "codice": "023091",
+   "comune": "Verona",
+   "popolazione": 510596,
+   "cig": 1083,
+   "cig_per_10mila_abitanti": 21.21,
+   "importo_mediano": 27000.0,
+   "affidamenti_diretti": 985,
+   "quota_affidamenti_diretti": 91.0
+  },
+  {
+   "codice": "022205",
+   "comune": "Trento",
+   "popolazione": 237008,
+   "cig": 1052,
+   "cig_per_10mila_abitanti": 44.39,
+   "importo_mediano": 15000.0,
+   "affidamenti_diretti": 970,
+   "quota_affidamenti_diretti": 92.2
+  },
+  {
+   "codice": "006003",
+   "comune": "Alessandria",
+   "popolazione": 183708,
+   "cig": 953,
+   "cig_per_10mila_abitanti": 51.88,
+   "importo_mediano": 10000.0,
+   "affidamenti_diretti": 860,
+   "quota_affidamenti_diretti": 90.2
+  },
+  {
+   "codice": "030129",
+   "comune": "Udine",
+   "popolazione": 196608,
+   "cig": 918,
+   "cig_per_10mila_abitanti": 46.69,
+   "importo_mediano": 30600.0,
+   "affidamenti_diretti": 689,
+   "quota_affidamenti_diretti": 75.1
+  },
+  {
+   "codice": "004078",
+   "comune": "Cuneo",
+   "popolazione": 111828,
+   "cig": 892,
+   "cig_per_10mila_abitanti": 79.77,
+   "importo_mediano": 14944.51,
+   "affidamenti_diretti": 827,
+   "quota_affidamenti_diretti": 92.7
+  },
+  {
+   "codice": "032006",
+   "comune": "Trieste",
+   "popolazione": 397686,
+   "cig": 885,
+   "cig_per_10mila_abitanti": 22.25,
+   "importo_mediano": 15017.0,
+   "affidamenti_diretti": 829,
+   "quota_affidamenti_diretti": 93.7
+  },
+  {
+   "codice": "054039",
+   "comune": "Perugia",
+   "popolazione": 324198,
+   "cig": 874,
+   "cig_per_10mila_abitanti": 26.96,
+   "importo_mediano": 14153.88,
+   "affidamenti_diretti": 707,
+   "quota_affidamenti_diretti": 80.9
+  },
+  {
+   "codice": "016024",
+   "comune": "Bergamo",
+   "popolazione": 240314,
+   "cig": 834,
+   "cig_per_10mila_abitanti": 34.7,
+   "importo_mediano": 16484.52,
+   "affidamenti_diretti": 771,
+   "quota_affidamenti_diretti": 92.4
+  },
+  {
+   "codice": "042002",
+   "comune": "Ancona",
+   "popolazione": 198754,
+   "cig": 801,
+   "cig_per_10mila_abitanti": 40.3,
+   "importo_mediano": 18099.11,
+   "affidamenti_diretti": 686,
+   "quota_affidamenti_diretti": 85.6
+  },
+  {
+   "codice": "017029",
+   "comune": "Brescia",
+   "popolazione": 396518,
+   "cig": 778,
+   "cig_per_10mila_abitanti": 19.62,
+   "importo_mediano": 18186.3,
+   "affidamenti_diretti": 652,
+   "quota_affidamenti_diretti": 83.8
+  },
+  {
+   "codice": "003106",
+   "comune": "Novara",
+   "popolazione": 204374,
+   "cig": 776,
+   "cig_per_10mila_abitanti": 37.97,
+   "importo_mediano": 16960.0,
+   "affidamenti_diretti": 704,
+   "quota_affidamenti_diretti": 90.7
+  },
+  {
+   "codice": "087015",
+   "comune": "Catania",
+   "popolazione": 597360,
+   "cig": 762,
+   "cig_per_10mila_abitanti": 12.76,
+   "importo_mediano": 16966.25,
+   "affidamenti_diretti": 656,
+   "quota_affidamenti_diretti": 86.1
+  },
+  {
+   "codice": "083048",
+   "comune": "Messina",
+   "popolazione": 435918,
+   "cig": 731,
+   "cig_per_10mila_abitanti": 16.77,
+   "importo_mediano": 12035.52,
+   "affidamenti_diretti": 609,
+   "quota_affidamenti_diretti": 83.3
+  },
+  {
+   "codice": "076063",
+   "comune": "Potenza",
+   "popolazione": 128140,
+   "cig": 680,
+   "cig_per_10mila_abitanti": 53.07,
+   "importo_mediano": 12333.88,
+   "affidamenti_diretti": 641,
+   "quota_affidamenti_diretti": 94.3
+  },
+  {
+   "codice": "050026",
+   "comune": "Pisa",
+   "popolazione": 178234,
+   "cig": 672,
+   "cig_per_10mila_abitanti": 37.7,
+   "importo_mediano": 11833.28,
+   "affidamenti_diretti": 627,
+   "quota_affidamenti_diretti": 93.3
+  },
+  {
+   "codice": "055032",
+   "comune": "Terni",
+   "popolazione": 212872,
+   "cig": 670,
+   "cig_per_10mila_abitanti": 31.47,
+   "importo_mediano": 14145.23,
+   "affidamenti_diretti": 520,
+   "quota_affidamenti_diretti": 77.6
+  },
+  {
+   "codice": "018110",
+   "comune": "Pavia",
+   "popolazione": 142594,
+   "cig": 664,
+   "cig_per_10mila_abitanti": 46.57,
+   "importo_mediano": 19792.57,
+   "affidamenti_diretti": 634,
+   "quota_affidamenti_diretti": 95.5
+  },
+  {
+   "codice": "014061",
+   "comune": "Sondrio",
+   "popolazione": 42594,
+   "cig": 659,
+   "cig_per_10mila_abitanti": 154.72,
+   "importo_mediano": 27000.0,
+   "affidamenti_diretti": 645,
+   "quota_affidamenti_diretti": 97.9
+  }
+ ],
+ "comuni_con_bandi": 6732,
+ "comuni_oltre_la_soglia": 3335,
+ "cig_senza_comune_riconosciuto": 3653
+}

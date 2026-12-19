@@ -1,0 +1,114 @@
+{
+ "mese": "2026-12",
+ "generato_il": "2026-12-19",
+ "fonti": {
+  "progetti": "Italia Domani — PNRR_Progetti.csv.gz",
+  "pagamenti": "Italia Domani — PNRR_Pagamenti_di_Progetto.csv.gz",
+  "estrazione_progetti": "13/06/2026",
+  "estrazione_pagamenti": "16/11/2026"
+ },
+ "nota": "un progetto per CUP (la prima riga che si incontra: 291398 righe per 285994 CUP); «scaduto» vuol dire data di fine prevista passata e nessuna data effettiva; «pagato» è il pagamento PNRR del file dei pagamenti",
+ "totale": {
+  "cup": 285994,
+  "finanziamento_pnrr": 168978207284.2,
+  "finanziamento_totale": 231554787032.31,
+  "pagato": 105017222162.62,
+  "in_corso": 166110,
+  "conclusi": 119864,
+  "scaduti": 96463
+ },
+ "totale_quota_pagata": 62.1,
+ "missioni": {
+  "M1": {
+   "missione": "M1",
+   "nome": "Digitalizzazione, innovazione, competitività e cultura",
+   "cup": 105202,
+   "in_corso": 35428,
+   "conclusi": 69773,
+   "scaduti": 25684,
+   "finanziamento_pnrr": 34406884903.61,
+   "finanziamento_totale": 40475756536.03,
+   "pagato": 14633603104.69,
+   "quota_pagata": 42.5,
+   "quota_scaduti": 24.4
+  },
+  "M2": {
+   "missione": "M2",
+   "nome": "Rivoluzione verde e transizione ecologica",
+   "cup": 38301,
+   "in_corso": 17225,
+   "conclusi": 21063,
+   "scaduti": 8062,
+   "finanziamento_pnrr": 46902439879.06,
+   "finanziamento_totale": 58120782793.53,
+   "pagato": 33384144312.53,
+   "quota_pagata": 71.2,
+   "quota_scaduti": 21.0
+  },
+  "M3": {
+   "missione": "M3",
+   "nome": "Infrastrutture per una mobilità sostenibile",
+   "cup": 1589,
+   "in_corso": 1577,
+   "conclusi": 12,
+   "scaduti": 1435,
+   "finanziamento_pnrr": 23379116087.42,
+   "finanziamento_totale": 50569184283.57,
+   "pagato": 14475693520.49,
+   "quota_pagata": 61.9,
+   "quota_scaduti": 90.3
+  },
+  "M4": {
+   "missione": "M4",
+   "nome": "Istruzione e ricerca",
+   "cup": 91622,
+   "in_corso": 81776,
+   "conclusi": 9846,
+   "scaduti": 41927,
+   "finanziamento_pnrr": 29815656949.14,
+   "finanziamento_totale": 35942387816.76,
+   "pagato": 18904411895.76,
+   "quota_pagata": 63.4,
+   "quota_scaduti": 45.8
+  },
+  "M5": {
+   "missione": "M5",
+   "nome": "Inclusione e coesione",
+   "cup": 29098,
+   "in_corso": 20810,
+   "conclusi": 8283,
+   "scaduti": 11795,
+   "finanziamento_pnrr": 14645226021.58,
+   "finanziamento_totale": 20602784192.38,
+   "pagato": 9949980483.13,
+   "quota_pagata": 67.9,
+   "quota_scaduti": 40.5
+  },
+  "M6": {
+   "missione": "M6",
+   "nome": "Salute",
+   "cup": 10376,
+   "in_corso": 8988,
+   "conclusi": 1387,
+   "scaduti": 7279,
+   "finanziamento_pnrr": 14850978492.46,
+   "finanziamento_totale": 20141438795.05,
+   "pagato": 9435165793.63,
+   "quota_pagata": 63.5,
+   "quota_scaduti": 70.2
+  },
+  "M7": {
+   "missione": "M7",
+   "nome": "Coesione e inclusione (REPowerEU)",
+   "cup": 9806,
+   "in_corso": 306,
+   "conclusi": 9500,
+   "scaduti": 281,
+   "finanziamento_pnrr": 4977904950.93,
+   "finanziamento_totale": 5702452614.99,
+   "pagato": 4234223052.39,
+   "quota_pagata": 85.1,
+   "quota_scaduti": 2.9
+  }
+ }
+}

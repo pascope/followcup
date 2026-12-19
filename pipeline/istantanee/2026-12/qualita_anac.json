@@ -1,0 +1,74 @@
+{
+ "mese": "2026-12",
+ "generato_il": "2026-12-19",
+ "finestra": [
+  "2026_09",
+  "2026_10",
+  "2026_11",
+  "2026_12"
+ ],
+ "fonti": {
+  "cig": "ANAC — file mensili del dataset CIG",
+  "aggiudicazioni": "ANAC — dataset «aggiudicazioni»"
+ },
+ "mesi": [
+  {
+   "righe": 168977,
+   "righe_ripetute": 6801,
+   "prevalenti": 162164,
+   "cig_distinti": 162176,
+   "ha_colonna_cup": false,
+   "senza_luogo": 3312,
+   "senza_importo": 92,
+   "data_illeggibile": 0,
+   "con_esito": 137288,
+   "gia_visti_altrove": 0,
+   "mese": "2026_09"
+  },
+  {
+   "righe": 565864,
+   "righe_ripetute": 21442,
+   "prevalenti": 544412,
+   "cig_distinti": 544422,
+   "ha_colonna_cup": false,
+   "senza_luogo": 7104,
+   "senza_importo": 231,
+   "data_illeggibile": 0,
+   "con_esito": 414183,
+   "gia_visti_altrove": 29858,
+   "mese": "2026_10"
+  },
+  {
+   "righe": 122112,
+   "righe_ripetute": 3715,
+   "prevalenti": 118396,
+   "cig_distinti": 118397,
+   "ha_colonna_cup": false,
+   "senza_luogo": 6041,
+   "senza_importo": 167,
+   "data_illeggibile": 0,
+   "con_esito": 87446,
+   "gia_visti_altrove": 30526,
+   "mese": "2026_11"
+  },
+  {
+   "righe": 241682,
+   "righe_ripetute": 9416,
+   "prevalenti": 232263,
+   "cig_distinti": 232266,
+   "ha_colonna_cup": false,
+   "senza_luogo": 6104,
+   "senza_importo": 541,
+   "data_illeggibile": 0,
+   "con_esito": 208069,
+   "gia_visti_altrove": 26986,
+   "mese": "2026_12"
+  }
+ ],
+ "aggiudicazioni": {
+  "righe": 4862077,
+  "aggiudicate": 4846086,
+  "senza_importo": 27592,
+  "data_illeggibile": 42479
+ }
+}

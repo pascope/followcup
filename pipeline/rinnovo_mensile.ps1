@@ -76,6 +76,11 @@ if ($cigNuovi) {
 # 3. il ciclo: sentinelle, numeri del mese, flussi, segnali, aste, mappa, controlli e bollettino
 if (-not (Esegui "flussi" @("flussi.py", "--mesi", "12", "--mese", $Mese))) { exit 1 }
 if (-not (Esegui "mappa delle fonti" @("mappa_fonti.py", "--mese", $Mese))) { exit 1 }
+if (-not (Esegui "stato delle fonti" @("stato_fonti.py", "--mese", $Mese))) { exit 1 }
+if (-not (Esegui "qualita del dato ANAC" @("qualita_anac.py", "--mese", $Mese))) { exit 1 }
+if (-not (Esegui "PNRR per missione" @("pnrr_missioni.py", "--mese", $Mese))) { exit 1 }
+if (-not (Esegui "appalti comune per comune" @("appalti_comune.py", "--mese", $Mese))) { exit 1 }
+if (-not (Esegui "chi vince gli appalti" @("chi_vince.py", "--mese", $Mese))) { exit 1 }
 
 # 4. si mette da parte: il repository privato ha il gancio che rifà la suite dei test
 if (-not $SoloProva) {
