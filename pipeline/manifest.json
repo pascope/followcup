@@ -1,0 +1,1078 @@
+{
+ "_nota": "Catalogo delle fonti grezze: da dove viene ogni file, con impronta e data.",
+ "file": {
+  "istat_limiti_istat": {
+   "file": "fonti/istat/limiti_istat.zip",
+   "url": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
+   "byte": 10450609,
+   "sha256": "b011a590656c3a3ebc297fba80726a376aa843b6f164641cf6a4a990021a81d6",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ISTAT",
+   "licenza": "CC BY 3.0 IT",
+   "cadenza": "annuale"
+  },
+  "istat_posas_2024_it_comuni": {
+   "file": "fonti/istat/POSAS_2024_it_Comuni.zip",
+   "url": "https://demo.istat.it/data/posas/POSAS_2024_it_Comuni.zip",
+   "byte": 8517397,
+   "sha256": "67ee1f4c9b8ad8db57f671e75d0e78c5fccd7e447c97e22835c4f03ada28a6b0",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ISTAT",
+   "licenza": "CC BY 3.0 IT",
+   "cadenza": "annuale"
+  },
+  "istat_posas_2024_it_regioni": {
+   "file": "fonti/istat/POSAS_2024_it_Regioni.zip",
+   "url": "https://demo.istat.it/data/posas/POSAS_2024_it_Regioni.zip",
+   "byte": 58866,
+   "sha256": "fbeed56b0be3ebd767704e857ae1a4685abcafa4a935684ea93bd9bf0ccf0edc",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ISTAT",
+   "licenza": "CC BY 3.0 IT",
+   "cadenza": "annuale"
+  },
+  "italia_domani_pnrr_pagamenti_di_progetto": {
+   "file": "fonti/italia_domani/PNRR_Pagamenti_di_Progetto.csv.gz",
+   "url": "https://www.italiadomani.gov.it/content/dam/sogei-ng/opendata_giugno26/PNRR_Pagamenti_di_Progetto.csv",
+   "byte": 6375755,
+   "sha256": "49019e3603add084492387306fb1521b3bd1ceb2e337aa44202573dfd591de05",
+   "scaricato_il": "2026-12-19",
+   "titolare": "Presidenza del Consiglio — Italia Domani / ReGiS",
+   "licenza": "CC BY 4.0",
+   "cadenza": "a rilascio",
+   "versione": "6.0",
+   "osservazione": "13/06/26",
+   "cartella": "opendata_giugno26"
+  },
+  "italia_domani_pnrr_progetti": {
+   "file": "fonti/italia_domani/PNRR_Progetti.csv.gz",
+   "url": "https://www.italiadomani.gov.it/content/dam/sogei-ng/opendata_giugno26/PNRR_Progetti.csv",
+   "byte": 22450955,
+   "sha256": "1853b5ede121cffbffcf2164e3c115b6249216c27da5163fafebdfbbd51a100d",
+   "scaricato_il": "2026-12-19",
+   "titolare": "Presidenza del Consiglio — Italia Domani / ReGiS",
+   "licenza": "CC BY 4.0",
+   "cadenza": "a rilascio",
+   "versione": "6.0",
+   "osservazione": "13/06/26",
+   "cartella": "opendata_giugno26"
+  },
+  "anac_subappalti": {
+   "file": "fonti/anac/subappalti.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/subappalti/filesystem/subappalti_csv.zip",
+   "byte": 26741647,
+   "sha256": "8e323a7d1176686125c12f6f430e59b9243821e9a48efe63d63d4b6a1a1c3cdb",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_aggiudicatari": {
+   "file": "fonti/anac/aggiudicatari.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicatari/filesystem/aggiudicatari_csv.zip",
+   "byte": 151222321,
+   "sha256": "6908a361f581824ce144414116301234fc113230230634b0942b988f9173d60f",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_fonti_finanziamento": {
+   "file": "fonti/anac/fonti-finanziamento.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/fonti-finanziamento/filesystem/fonti-finanziamento_csv.zip",
+   "byte": 40523895,
+   "sha256": "1a1a5e3a0575966a3b8d932ec085b532ba359ec37d4ca097efa379199245addb",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cup": {
+   "file": "fonti/anac/cup.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cup/filesystem/cup_csv.zip",
+   "byte": 84323105,
+   "sha256": "22cf172f2dd23c56af1305acc8a42c20f6960a3fc6ce8a5281cc72f6d139122d",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_lavorazioni": {
+   "file": "fonti/anac/lavorazioni.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/lavorazioni/filesystem/lavorazioni_csv.zip",
+   "byte": 7835403,
+   "sha256": "03ac882a79d659466c7831a10b6ee2116c11bb9427ad4f87d888d60efec712e1",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_stati_avanzamento": {
+   "file": "fonti/anac/stati-avanzamento.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/stati-avanzamento/filesystem/stati-avanzamento_csv.zip",
+   "byte": 29677429,
+   "sha256": "5d57973cd645c65c88cfab55a0bcda6c97376b882da0d5721a4b4a6f614e2632",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_aggiudicazioni": {
+   "file": "fonti/anac/aggiudicazioni.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
+   "byte": 151402917,
+   "sha256": "70f2e7ccad625f3db3d3a2285c65aaa8eac35bf70b25570774224ac869f8d631",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2019_01": {
+   "file": "fonti/anac/cig_2019_01.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2019/filesystem/cig_csv_2019_01.zip",
+   "byte": 4330197,
+   "sha256": "72de9d61b527107bf1f4117d8456bb0fb6aefa5064ae41772aa7922b982c0bec",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2019_02": {
+   "file": "fonti/anac/cig_2019_02.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2019/filesystem/cig_csv_2019_02.zip",
+   "byte": 5022038,
+   "sha256": "1f2f140f81fc9e0a14639167b760304df97d5a4e2432546910620e8fe3343a6e",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2019_03": {
+   "file": "fonti/anac/cig_2019_03.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2019/filesystem/cig_csv_2019_03.zip",
+   "byte": 5697956,
+   "sha256": "9bfffe1294227b5510dbd316a2465c1926579cb378fec34e0467e8efca3e946a",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2019_04": {
+   "file": "fonti/anac/cig_2019_04.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2019/filesystem/cig_csv_2019_04.zip",
+   "byte": 5603480,
+   "sha256": "2eef941be35808d7397d20498db6e7f64a2a176937484abf380c9731b9b81589",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2019_05": {
+   "file": "fonti/anac/cig_2019_05.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2019/filesystem/cig_csv_2019_05.zip",
+   "byte": 5402348,
+   "sha256": "0309075b1aa788042e63cdb422cf7942b04affa58e7735a2239e4a3edfb30da0",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2019_06": {
+   "file": "fonti/anac/cig_2019_06.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2019/filesystem/cig_csv_2019_06.zip",
+   "byte": 4683505,
+   "sha256": "b122e82bded1a1e65b38a0e3cc3e07267079b3320c0959f30bb6e02b1b4fceb2",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2019_07": {
+   "file": "fonti/anac/cig_2019_07.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2019/filesystem/cig_csv_2019_07.zip",
+   "byte": 5573157,
+   "sha256": "c5c9429ba19603265dea673eaf14d957069f144f81cbccb6a56ff6ef82653d88",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2019_08": {
+   "file": "fonti/anac/cig_2019_08.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2019/filesystem/cig_csv_2019_08.zip",
+   "byte": 3598299,
+   "sha256": "8b033bb7a48b0e8d5fe3af53a230796d8b5efd1ec114a5327edda05cbb4839e1",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2019_09": {
+   "file": "fonti/anac/cig_2019_09.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2019/filesystem/cig_csv_2019_09.zip",
+   "byte": 4463242,
+   "sha256": "6c205ea4ab3226bd91db1754ea34462975c9ab4b7841d7594640bf42f9c3c08d",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2019_10": {
+   "file": "fonti/anac/cig_2019_10.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2019/filesystem/cig_csv_2019_10.zip",
+   "byte": 6491210,
+   "sha256": "3f78c9f8099c6ae7480bb2b88d3744de8a0842901851d48d29256410daadcb5e",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2019_11": {
+   "file": "fonti/anac/cig_2019_11.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2019/filesystem/cig_csv_2019_11.zip",
+   "byte": 5634383,
+   "sha256": "205951757a036b5db81ea7cac928b7191857ad09223e0cc1b35d130b3ad78e2f",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2019_12": {
+   "file": "fonti/anac/cig_2019_12.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2019/filesystem/cig_csv_2019_12.zip",
+   "byte": 6631534,
+   "sha256": "8033720640cb8510a93e8be1723f0cd56b1f8828c6077b433ef8aaa6ec5dea9f",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2020_01": {
+   "file": "fonti/anac/cig_2020_01.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_01.zip",
+   "byte": 4811166,
+   "sha256": "33f59347d4d63123a7198bec48d30596a71f81c030f4ca3327df32764c4761a7",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2020_02": {
+   "file": "fonti/anac/cig_2020_02.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_02.zip",
+   "byte": 5322018,
+   "sha256": "c35ff0e49e9eb09cfbf315d6e1f692373108b763da247a7a20990950d1eacf15",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2020_03": {
+   "file": "fonti/anac/cig_2020_03.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_03.zip",
+   "byte": 4908069,
+   "sha256": "3ea3cd19b0021e65d0b00299ccca58d7abcd9e22f3c8dd2acf7de77f6792299b",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2020_04": {
+   "file": "fonti/anac/cig_2020_04.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_04.zip",
+   "byte": 4407669,
+   "sha256": "7d09ab9a2ab55944cc593cc0c35c4903dc6c7e1afcc43ad30b4c6bae9050fbaa",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2020_05": {
+   "file": "fonti/anac/cig_2020_05.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_05.zip",
+   "byte": 5336284,
+   "sha256": "a7184c5458bbf68fde5552904b6b50d8d4018ff3d246f2d48140fa0f0bad33ce",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2020_06": {
+   "file": "fonti/anac/cig_2020_06.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_06.zip",
+   "byte": 5463096,
+   "sha256": "0f0714a37b7342d20c0441676fb12a4fcb13133b8121a8782ed876b052e45b8f",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2020_07": {
+   "file": "fonti/anac/cig_2020_07.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_07.zip",
+   "byte": 6162410,
+   "sha256": "64990ee7d3eec38578397ed5bcfa3080178349e1451ea1b994c15b3efd5811ac",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2020_08": {
+   "file": "fonti/anac/cig_2020_08.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_08.zip",
+   "byte": 4591447,
+   "sha256": "0392362ab28c72a5ebc70f59b6f72f21d8e3d9b62ab459615986801fe005321f",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2020_09": {
+   "file": "fonti/anac/cig_2020_09.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_09.zip",
+   "byte": 6175950,
+   "sha256": "330de36675e791f47436ec5bae90cd93d75ac8c15aac7df599da6ab65d56a5c4",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2020_10": {
+   "file": "fonti/anac/cig_2020_10.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_10.zip",
+   "byte": 6318223,
+   "sha256": "aa7b58fc58a452343a39cd587d518cb9556fb94409cd749212142b97bf70bea4",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2020_11": {
+   "file": "fonti/anac/cig_2020_11.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_11.zip",
+   "byte": 7229465,
+   "sha256": "b41072a7ff1dbdd79d965a1d300fcae618060fedaac1b1d5ccb577fc002aa0b1",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2020_12": {
+   "file": "fonti/anac/cig_2020_12.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_12.zip",
+   "byte": 7896908,
+   "sha256": "9587773750dfbd19c73bf9d7eb90e51551801e667c1befa26b3490328a769151",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2021_01": {
+   "file": "fonti/anac/cig_2021_01.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_01.zip",
+   "byte": 4832237,
+   "sha256": "6895a0b8f4361674d68990f58422bf6155423292c5a9c53934f3a42354049b95",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2021_02": {
+   "file": "fonti/anac/cig_2021_02.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_02.zip",
+   "byte": 5927582,
+   "sha256": "72cbef0fc6c55430a7594a6f4f80578b15f9c5210e153f8b207029bfc17a0618",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2021_03": {
+   "file": "fonti/anac/cig_2021_03.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_03.zip",
+   "byte": 6766565,
+   "sha256": "da6567857e7d1fb861fdc2e2522fb94be1b0a7632dbb0ac32ff249147254cf44",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2021_04": {
+   "file": "fonti/anac/cig_2021_04.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_04.zip",
+   "byte": 6941075,
+   "sha256": "cbe80adc41a6112f263a8fc9bd5a234695ca8c50f9cbdb3b080b62e265667a50",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2021_05": {
+   "file": "fonti/anac/cig_2021_05.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_05.zip",
+   "byte": 6779302,
+   "sha256": "c87567ba9ba5b2be977e64a9cacb80d9765c85909030745815a47ee61a36dca0",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2021_06": {
+   "file": "fonti/anac/cig_2021_06.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_06.zip",
+   "byte": 6298762,
+   "sha256": "62f5271d2c490774da22bf869e0ce40ba1becaa55c6a013741eb7cbd25640de0",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2021_07": {
+   "file": "fonti/anac/cig_2021_07.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_07.zip",
+   "byte": 7137595,
+   "sha256": "3a8ff826f5ca14817fb77a5690d1f2e8bfb1d82f3a034500bb749809027d4497",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2021_08": {
+   "file": "fonti/anac/cig_2021_08.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_08.zip",
+   "byte": 5297001,
+   "sha256": "bf43a1e4e0977bb995c722c7a39b9cd2a7e09aa52b26df448a60f610595c8434",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2021_09": {
+   "file": "fonti/anac/cig_2021_09.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_09.zip",
+   "byte": 6900373,
+   "sha256": "1fd07d0f65a5f63eddc049b217c10b3f62ec61d7b0951610547f9d3631b145fd",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2021_10": {
+   "file": "fonti/anac/cig_2021_10.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_10.zip",
+   "byte": 6435831,
+   "sha256": "dfc149ff5c32289c32ff1fd7c2f1c800565e0c523b5f9e3c893fd22105287eb3",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2021_11": {
+   "file": "fonti/anac/cig_2021_11.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_11.zip",
+   "byte": 6721819,
+   "sha256": "4bf52a5e9cd2607d87ed01eda20d12fe7c6fbce8ed672dc6ede09425e9a3cc94",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2021_12": {
+   "file": "fonti/anac/cig_2021_12.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_12.zip",
+   "byte": 8558690,
+   "sha256": "a9f05e85d1f6516357efe2d2029e8ab26aa68666338e05329b954ac8721f6019",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2022_01": {
+   "file": "fonti/anac/cig_2022_01.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_01.zip",
+   "byte": 5147225,
+   "sha256": "629b45ddfeed214c72852d78b470a1a8f4c3ad836cabafd4d2209747318c6ff9",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2022_02": {
+   "file": "fonti/anac/cig_2022_02.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_02.zip",
+   "byte": 5911660,
+   "sha256": "614fe27ef3bc22759242606532fd31743f13defea14639c780071b1841a6b1d4",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2022_03": {
+   "file": "fonti/anac/cig_2022_03.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_03.zip",
+   "byte": 7670715,
+   "sha256": "ccb4adda672c75ff724468b16f303bac50ede72f7cc9e501737836967107a6b0",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2022_04": {
+   "file": "fonti/anac/cig_2022_04.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_04.zip",
+   "byte": 7130003,
+   "sha256": "1ea9314d0e95a088f2d86b907c7671cf380f9ed3369c4df51a9440a33416586c",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2022_05": {
+   "file": "fonti/anac/cig_2022_05.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_05.zip",
+   "byte": 7565365,
+   "sha256": "fd444e00bbe0eef701dd76160e7c2803e425248a4aa591549ee37f2cafab43b2",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2022_06": {
+   "file": "fonti/anac/cig_2022_06.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_06.zip",
+   "byte": 7417742,
+   "sha256": "720f0409f5cc2d02667a1eb2dc98a874bcd712686b71466bb8af2a7abbd47f89",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2022_07": {
+   "file": "fonti/anac/cig_2022_07.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_07.zip",
+   "byte": 8452879,
+   "sha256": "9bb0aedb4855742286913e489b1c37a331984d5ce55f8d830ce97c19fc83979a",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2022_08": {
+   "file": "fonti/anac/cig_2022_08.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_08.zip",
+   "byte": 6272208,
+   "sha256": "60186d4797d803477fdaee13ed1c3523a717f57cc011566dda11ade9b2c9a040",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2022_09": {
+   "file": "fonti/anac/cig_2022_09.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_09.zip",
+   "byte": 7720917,
+   "sha256": "141da7fb2e34ba680bc7ba62fb0ad5f6df76240ce7bd259aca59d3cbdcadca80",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2022_10": {
+   "file": "fonti/anac/cig_2022_10.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_10.zip",
+   "byte": 7126589,
+   "sha256": "b0322181dad83da0c2f6c5d9f3e18c73d6656514c4f3cf3ce9fcc54c01d8412f",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2022_11": {
+   "file": "fonti/anac/cig_2022_11.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_11.zip",
+   "byte": 8653260,
+   "sha256": "fd7ac608d3b9fdc0da598f053605f86221da9f1b4b0283d53699a6174b2649a4",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2022_12": {
+   "file": "fonti/anac/cig_2022_12.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_12.zip",
+   "byte": 11425011,
+   "sha256": "5e93f9e59b670ec3b8499094ed97a0c368b8885a79b783caadb9c151a7eb0728",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2023_01": {
+   "file": "fonti/anac/cig_2023_01.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_01.zip",
+   "byte": 7805075,
+   "sha256": "0cebb2b0c503f98361103328cac4fbcbd6d7e904988fded2b5fcbe92455dc537",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2023_02": {
+   "file": "fonti/anac/cig_2023_02.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_02.zip",
+   "byte": 9227617,
+   "sha256": "3fef993470898f84a1b02cd3f8e35ab37d713335c654491b5f8ad9ecfb7ca270",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2023_03": {
+   "file": "fonti/anac/cig_2023_03.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_03.zip",
+   "byte": 11242786,
+   "sha256": "97bd7531b5481bb3776f3c37c2dfecc63a309318854824a3d026be09e10b628b",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2023_04": {
+   "file": "fonti/anac/cig_2023_04.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_04.zip",
+   "byte": 7481244,
+   "sha256": "5670d98b9470b80591fcec55ee5dfa7b9da490d36e8ec98f0503810484ad4133",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2023_05": {
+   "file": "fonti/anac/cig_2023_05.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_05.zip",
+   "byte": 10314991,
+   "sha256": "993633748bc95656af7517c4e63163ad2be8b444a50fcb137e1550198b2c29f9",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2023_06": {
+   "file": "fonti/anac/cig_2023_06.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_06.zip",
+   "byte": 15515897,
+   "sha256": "56ec481441eb7376458089bad9fa49209aa20f00ef09ed603f05524b8800ac27",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2023_07": {
+   "file": "fonti/anac/cig_2023_07.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_07.zip",
+   "byte": 8437392,
+   "sha256": "ee70954d7fde4113268895a416e0791855165746e09ef03d068cc2f6351b38ec",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2023_08": {
+   "file": "fonti/anac/cig_2023_08.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_08.zip",
+   "byte": 6675848,
+   "sha256": "0a7a7b28c0d3a6ca4d2ce5854e862eb4139862efe7fa5839225193288aa88129",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2023_09": {
+   "file": "fonti/anac/cig_2023_09.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_09.zip",
+   "byte": 10233636,
+   "sha256": "1ad5f6c6fc11ab21096316180e930d21475eba3fd72b6a730dc33ce3c8a00a7c",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2023_10": {
+   "file": "fonti/anac/cig_2023_10.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_10.zip",
+   "byte": 10255429,
+   "sha256": "4d52ebd6a508142c51ffbb7f846a185e3badbb644c00571512f8d1d685700e7c",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2023_11": {
+   "file": "fonti/anac/cig_2023_11.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_11.zip",
+   "byte": 11199356,
+   "sha256": "1acbed137d4d982b4b4db6dca61a30fc7823d3769eb42d32c5404e3907631280",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2023_12": {
+   "file": "fonti/anac/cig_2023_12.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_12.zip",
+   "byte": 13770060,
+   "sha256": "47f3437e6bfae2bc8e11a92f3726434de6332404d99c44b86dba720134c2a095",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2024_01": {
+   "file": "fonti/anac/cig_2024_01.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_01.zip",
+   "byte": 6461968,
+   "sha256": "efe81759821aa292c5f1476b103e6e4a3965b18de825d19277376bfdbefa4cee",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2024_02": {
+   "file": "fonti/anac/cig_2024_02.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_02.zip",
+   "byte": 15157271,
+   "sha256": "498c6a358a882943ecd4a66f78a3b275714136370a03f521cc4837a626b491fe",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2024_03": {
+   "file": "fonti/anac/cig_2024_03.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_03.zip",
+   "byte": 15450070,
+   "sha256": "a83be3c989c67d370e4890904700f68303749fbdd1b2835f0190ae5c4e1cf126",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2024_04": {
+   "file": "fonti/anac/cig_2024_04.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_04.zip",
+   "byte": 16516958,
+   "sha256": "28d02a34ae63d8aeb8fb002297da886200d80f812a4b79bc40a3836fbc921e29",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2024_05": {
+   "file": "fonti/anac/cig_2024_05.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_05.zip",
+   "byte": 19922526,
+   "sha256": "3aa17c7166bda16728e24cd4ad3ae6b093d9ffa417cb2f4396bfbe1f03d81e93",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2024_06": {
+   "file": "fonti/anac/cig_2024_06.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_06.zip",
+   "byte": 19118654,
+   "sha256": "ca7954fd97ac300638ae6c8b9a646730e96cd81c7c2362608c04359a49870566",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2024_07": {
+   "file": "fonti/anac/cig_2024_07.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_07.zip",
+   "byte": 20390614,
+   "sha256": "2fc3900190dbde984bbbcc20b1a06fcdb67501fae0f9c4dc28e4f4b986ccb0b6",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2024_08": {
+   "file": "fonti/anac/cig_2024_08.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_08.zip",
+   "byte": 13098230,
+   "sha256": "1b538d4e4d698758fee5a58e9a0b45d5b5d1c512b513ce83c9820eb6ca05f898",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2024_09": {
+   "file": "fonti/anac/cig_2024_09.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_09.zip",
+   "byte": 18818013,
+   "sha256": "a9c13999d805c92f8501e8fc928f9a0a9ab958dd42fb1864282dd0f17fb1495b",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2024_10": {
+   "file": "fonti/anac/cig_2024_10.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_10.zip",
+   "byte": 24105388,
+   "sha256": "617825370125354056dcee2726b4c146e4ee27d33bd7a376e9e763a2089b009c",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2024_11": {
+   "file": "fonti/anac/cig_2024_11.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_11.zip",
+   "byte": 23090511,
+   "sha256": "f9ac3ebbb1de6d51d67bf4f1ffe4656661b0d65662e0485ae8860e2f9f1e5e73",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2024_12": {
+   "file": "fonti/anac/cig_2024_12.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_12.zip",
+   "byte": 27337899,
+   "sha256": "eafee656b2941f15e75bff5c05d381282db9bedcc6727bfab3aff9d5473905d4",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2025_01": {
+   "file": "fonti/anac/cig_2025_01.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_01.zip",
+   "byte": 20798988,
+   "sha256": "8133cd5ea2b592b4e48afa1eb0ec2db1a831f00a254de077518f8263818a371c",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2025_02": {
+   "file": "fonti/anac/cig_2025_02.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_02.zip",
+   "byte": 21674004,
+   "sha256": "ddeb33a5c46fd3f1c4f2988c73e28ca148628670848b8a2a86fd12bffd02045f",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2025_03": {
+   "file": "fonti/anac/cig_2025_03.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_03.zip",
+   "byte": 22468395,
+   "sha256": "231c2f7713af92c1aef4314a42ccafddb2914d5a6730d8159d13bd54590f3a1f",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2025_04": {
+   "file": "fonti/anac/cig_2025_04.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_04.zip",
+   "byte": 23640461,
+   "sha256": "2b8651f49312bca7e356a63b29dc47da5945dfbf7b78bed57ce9aaff54ba1055",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2025_05": {
+   "file": "fonti/anac/cig_2025_05.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_05.zip",
+   "byte": 23204302,
+   "sha256": "8f4ef20c3d7a3bf43ff2181341b063e86abc10e0e09232cffd11d3e193aac7b4",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2025_06": {
+   "file": "fonti/anac/cig_2025_06.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_06.zip",
+   "byte": 22724612,
+   "sha256": "9006c457b0604f7040a2826ba0294da55379f75cd2756dcf1ad93a90276ebf34",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2025_07": {
+   "file": "fonti/anac/cig_2025_07.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_07.zip",
+   "byte": 24551620,
+   "sha256": "ad0c6265c81e78749d703e6a474e387e043ec69f2e5400264fcd4f91599315e8",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2025_08": {
+   "file": "fonti/anac/cig_2025_08.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_08.zip",
+   "byte": 14864424,
+   "sha256": "c16e7aa06d6fb0e0880cf797e6d04fdedf37e076c2fd83563dc4f4973e6b539f",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2025_09": {
+   "file": "fonti/anac/cig_2025_09.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_09.zip",
+   "byte": 22343431,
+   "sha256": "1b7d009a7120b92444f9ffc8d986a75bdd008cf86623721692e7f74bbf9ff154",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2025_10": {
+   "file": "fonti/anac/cig_2025_10.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_10.zip",
+   "byte": 25872938,
+   "sha256": "6e7e467cbb008cc846ee096d3b8e1955fe338d3426a913f0750218bca52901d5",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2025_11": {
+   "file": "fonti/anac/cig_2025_11.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_11.zip",
+   "byte": 21871608,
+   "sha256": "cb40213cb6b294650099bf6a6ccd656d9139c374796c903302d17359accc2e60",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2025_12": {
+   "file": "fonti/anac/cig_2025_12.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_12.zip",
+   "byte": 32708524,
+   "sha256": "6f696155e0b2ab4b2d608fe403e1bdc88a8a2c0d08812de325dd97ddedc6013a",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2026_04": {
+   "file": "fonti/anac/cig_2026_04.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20260401-cig_csv.zip",
+   "byte": 122415625,
+   "sha256": "e28d7e1baf014cce351277e8556a4b3f3d0acaada65eef5c8544198e8f697ac1",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2026_05": {
+   "file": "fonti/anac/cig_2026_05.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20260501-cig_csv.zip",
+   "byte": 247452968,
+   "sha256": "8dc8134d225e7c5e3320b31290fa422a1fabb5a1e1668351d44a3662b06667bf",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2026_06": {
+   "file": "fonti/anac/cig_2026_06.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20260601-cig_csv.zip",
+   "byte": 85774124,
+   "sha256": "cc0fd616ff3b47d8737e7bbc5953e587749a063dc86b92a2e3974e3b1ce93483",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2026_07": {
+   "file": "fonti/anac/cig_2026_07.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20260701-cig_csv.zip",
+   "byte": 45644853,
+   "sha256": "925d561d26a5af5ba1ed9563ee67725566890f3de13d1419b5c43da98808991d",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2026_08": {
+   "file": "fonti/anac/cig_2026_08.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20260801-cig_csv.zip",
+   "byte": 60455938,
+   "sha256": "b0358e9338e44295ce5240cf629ef22d5a87870dca026c27a241e2d99345c5cb",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2026_09": {
+   "file": "fonti/anac/cig_2026_09.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20260901-cig_csv.zip",
+   "byte": 32639848,
+   "sha256": "ec7f96dbb6a5d21731fb1ab58fcbbd20616a2957363d2a05918adfbf3e8c435a",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2026_10": {
+   "file": "fonti/anac/cig_2026_10.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261001-cig_csv.zip",
+   "byte": 107879691,
+   "sha256": "204f820f5222f6c975c45998b2bd8f69bec0ca90a4cbeea55e7a25ec09c0924a",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2026_11": {
+   "file": "fonti/anac/cig_2026_11.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261101-cig_csv.zip",
+   "byte": 24556334,
+   "sha256": "b17010ee3e11f0e3dcb7c48c4c699617025fbbe136c6f458ab2f173b39d9d1ef",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  },
+  "anac_cig_2026_12": {
+   "file": "fonti/anac/cig_2026_12.zip",
+   "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261201-cig_csv.zip",
+   "byte": 46282474,
+   "sha256": "e0ba2bd715ef132c0998767057e335b9d5b0a6256cd6ff498628b35614e24fea",
+   "scaricato_il": "2026-12-19",
+   "titolare": "ANAC — Banca Dati Nazionale Contratti Pubblici",
+   "licenza": "CC BY 4.0",
+   "cadenza": "mensile"
+  }
+ },
+ "a_richiesta": {
+  "opencup_complessivo": {
+   "url": "https://www.opencup.gov.it/portale/documents/21195/299152/OpendataComplessivo.zip",
+   "byte": 3410847713,
+   "titolare": "OpenCUP (DIPE)",
+   "licenza": "CC BY",
+   "nota": "archivio completo (91 colonne, 12,1 M CUP). In locale si tiene l'estratto dei perimetri (`fonti/opencup/perimetri_opencup.csv.gz`) e l'indice del backend.",
+   "sha256": "c35e9d474aef7ccc2a137de58e77bb6dca7934d96f09411fb4e9eda1664e7a5d"
+  },
+  "ispra_pai": {
+   "url": "https://www.isprambiente.gov.it/files2022/pubblicazioni/rapporti/Mosaicatura_ISPRA_2024_pericolosita_frana_PAI.zip",
+   "byte": 753000000,
+   "titolare": "ISPRA",
+   "licenza": "CC BY",
+   "nota": "mosaicatura PAI: serve solo per il controllo geometrico delle frane."
+  }
+ }
+}

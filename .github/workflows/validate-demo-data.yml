@@ -54,3 +54,32 @@ jobs:
           python-version: "3.x"
       - name: Esegue il validatore semantico
         run: python3 valida_demo.py
+
+  pipeline-validatori:
+    name: Pipeline — i controlli prendono gli errori
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      # 12 prove: si costruiscono istantanee sbagliate apposta e si verifica che i validatori
+      # le prendano. Non serve rete né avere le fonti scaricate.
+      - name: Prova dei validatori
+        run: python3 pipeline/prova_validatori.py
+
+      - name: Controlla i numeri pubblicati (senza le fonti: solo istantanea e flussi)
+        run: |
+          python3 - <<'EOF'
+          import sys, pathlib
+          sys.path.insert(0, "pipeline")
+          import validatori as V
+          esiti = V.controlla_tutto("2026-12", con_fonti=False)
+          V.stampa(esiti)
+          rossi = [e for e in esiti if e["livello"] == V.ROSSO]
+          if rossi:
+              print("Controlli rossi sui numeri pubblicati:", [e["nome"] for e in rossi])
+              sys.exit(1)
+          print("I numeri pubblicati in istantanee/ e bollettini/ tengono.")
+          EOF
+

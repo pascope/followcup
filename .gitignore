@@ -1,0 +1,6 @@
+# fonti grezze e indici della pipeline: si riscaricano e si ricostruiscono (vedi pipeline/LEGGIMI.md)
+pipeline/fonti/
+pipeline/indici/
+pipeline/.tmp/
+__pycache__/
+*.pyc

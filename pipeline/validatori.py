@@ -1,0 +1,404 @@
+# -*- coding: utf-8 -*-
+"""I controlli che il ciclo mensile fa sui propri numeri prima di pubblicare il bollettino.
+
+Ogni controllo risponde a una domanda sola e restituisce uno dei tre livelli:
+
+    ok          il numero tiene
+    attenzione  c'è qualcosa da guardare, ma il dato si può pubblicare
+    rosso       il dato non si pubblica: il bollettino si ferma
+
+I controlli nascono dagli errori veri di questi mesi: l'importo dei lotti aggiudicati che in
+realtà era la base d'asta, la quota pagata stampata in milioni, i mesi ANAC mancanti, il file
+di Italia Domani più fresco della pagina che lo descrive. Se un controllo non serve più, si
+toglie; se ne manca uno, si aggiunge qui e non altrove.
+
+Uso da riga di comando (per una verifica a mano):
+
+    python validatori.py --mese 2026-12
+    python validatori.py --impronte      # verifica anche gli sha256 del manifest (lento)
+"""
+import argparse
+import hashlib
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from configura import CFG  # noqa: E402
+
+PIPE = Path(__file__).resolve().parent
+FONTI = CFG.fonti
+ISTANTANEE = CFG.istantanee
+BOLLETTINI = CFG.bollettini
+MANIFEST = CFG.manifest
+SENTINELLE = CFG.sentinelle
+
+MISURE = ["medie_opere", "rigenerazione_urbana", "pui"]
+NOMI = {"medie_opere": "Medie opere (comma 139)", "rigenerazione_urbana": "Rigenerazione urbana",
+        "pui": "Piani Urbani Integrati"}
+CAMPI_ATTESI = ["cup", "importo_assegnato", "cig", "gare", "gare_aggiudicate",
+                "base_asta_lotti_aggiudicati", "cig_con_aggiudicazione", "aggiudicato",
+                "cig_con_sal", "sal", "sal_in_ritardo", "certificato_pagamento",
+                "pagato_pnrr", "finanziamento_pnrr", "cup_con_pagamenti"]
+CAMPI_CONTA = ["cup", "cig", "gare", "gare_aggiudicate", "cig_con_aggiudicazione",
+               "cig_con_sal", "sal", "sal_in_ritardo", "cup_con_pagamenti"]
+
+OK, ATTENZIONE, ROSSO = "ok", "attenzione", "rosso"
+
+
+def voce(nome: str, livello: str, dettaglio: str) -> dict:
+    return {"nome": nome, "livello": livello, "dettaglio": dettaglio}
+
+
+def leggi_json(percorso: Path):
+    return json.loads(percorso.read_text(encoding="utf-8")) if percorso.exists() else None
+
+
+def it(v, dec=0):
+    if v is None:
+        return "n.d."
+    return format(round(float(v), dec), ",." + str(dec) + "f").replace(",", "§").replace(".", ",").replace("§", ".")
+
+
+def milioni(v):
+    return "n.d." if v is None else it(v / 1e6, 1) + " M€"
+
+
+def migliore(livelli):
+    """Il livello complessivo di un gruppo di controlli: vince il peggiore."""
+    if ROSSO in livelli:
+        return ROSSO
+    if ATTENZIONE in livelli:
+        return ATTENZIONE
+    return OK
+
+
+# --------------------------------------------------------------------------- fonti
+def controlla_fonti(mese: str, impronte: bool = False) -> list:
+    esiti = []
+
+    manifest = leggi_json(MANIFEST) or {}
+    voci = manifest.get("file", {})
+    mancanti, byte_sbagliati, impronte_sbagliate = [], [], []
+    for chiave, v in voci.items():
+        percorso = PIPE / (v.get("file") or "")
+        if not v.get("file") or not percorso.exists():
+            mancanti.append(chiave)
+            continue
+        if v.get("byte") and percorso.stat().st_size != int(v["byte"]):
+            byte_sbagliati.append(chiave)
+            continue                       # se la dimensione non torna, l'impronta non serve
+        if impronte and v.get("sha256"):
+            h = hashlib.sha256()
+            with open(percorso, "rb") as fh:
+                for blocco in iter(lambda: fh.read(4 << 20), b""):
+                    h.update(blocco)
+            if h.hexdigest() != v["sha256"]:
+                impronte_sbagliate.append(chiave)
+
+    esiti.append(voce("manifest_file_presenti",
+                      ROSSO if mancanti else OK,
+                      ("mancano %d file del catalogo: %s" % (len(mancanti), ", ".join(mancanti[:4])))
+                      if mancanti else "%d file del catalogo presenti" % len(voci)))
+    esiti.append(voce("manifest_dimensioni",
+                      ROSSO if byte_sbagliati else OK,
+                      ("dimensione diversa da quella dichiarata: %s" % ", ".join(byte_sbagliati[:4]))
+                      if byte_sbagliati else "le dimensioni dichiarate tornano"))
+    if impronte:
+        esiti.append(voce("manifest_impronte",
+                          ROSSO if impronte_sbagliate else OK,
+                          ("sha256 diverso: %s" % ", ".join(impronte_sbagliate[:4]))
+                          if impronte_sbagliate else "gli sha256 del catalogo tornano"))
+
+    sent = leggi_json(ISTANTANEE / mese / "sentinelle.json")
+    if not sent:
+        esiti.append(voce("sentinelle_esito", ATTENZIONE,
+                          "nessun esito di sentinella per %s: lancia --sentinelle" % mese))
+    else:
+        con_errori = [k for k, v in sent.items() if v.get("errori")]
+        manuali = [k for k, v in sent.items() if v.get("manuale")]
+        esiti.append(voce("sentinelle_esito",
+                          ATTENZIONE if con_errori else OK,
+                          ("%d sentinelle non hanno risposto: %s" % (len(con_errori), ", ".join(con_errori[:4])))
+                          if con_errori else "%d sentinelle hanno risposto (a mano: %s)"
+                          % (len(sent), ", ".join(manuali) if manuali else "nessuna")))
+
+        # freschezza dei file ANAC dei CIG: sono la fonte dei conteggi mensili
+        ultimo = sent.get("anac_cig", {}).get("ultimo_mese")
+        if ultimo:
+            aa, mm = (int(x) for x in ultimo.split("_"))
+            am, amm = (int(x) for x in mese.split("-"))
+            distanza = (am - aa) * 12 + (amm - mm)
+            livello = OK if distanza <= 2 else (ATTENZIONE if distanza <= 4 else ROSSO)
+            esiti.append(voce("anac_cig_freschezza", livello,
+                              "ultimo file ANAC dei CIG: %s (%d mesi prima di %s)"
+                              % (ultimo, distanza, mese)))
+
+    return esiti
+
+
+def controlla_date_osservazione(mese: str) -> list:
+    """La data dei pagamenti: quella scritta dentro il file, e quella che dichiara la pagina."""
+    sintesi = leggi_json(ISTANTANEE / mese / "sintesi.json")
+    if not sintesi:
+        return []
+    f = sintesi.get("fonti_usate", {})
+    file_data, pagina_data = f.get("italia_domani_osservazione_file"), f.get("italia_domani_osservazione_pagina")
+    problema, livello = "", OK
+    if not file_data:
+        problema, livello = "il file dei pagamenti non dichiara la data di estrazione", ROSSO
+    else:
+        try:
+            g, m, a = (int(x) for x in str(file_data).split("/"))
+            am, amm = (int(x) for x in mese.split("-"))
+            mesi_eta = (am - a) * 12 + (amm - m)
+            if mesi_eta > 12:
+                problema = "pagamenti fermi a %s: %d mesi prima di %s" % (file_data, mesi_eta, mese)
+                livello = ATTENZIONE
+        except (ValueError, TypeError):
+            problema, livello = "data di estrazione illeggibile: %r" % file_data, ATTENZIONE
+    if pagina_data and file_data and str(pagina_data).replace("/", " ").split()[0] != str(file_data):
+        nota = "la pagina del catalogo dichiara %s, il file scaricato dichiara %s" % (pagina_data, file_data)
+        problema = (problema + "; " if problema else "") + nota
+        livello = ATTENZIONE if livello == OK else livello
+    return [voce("pagamenti_data_osservazione", livello,
+                 problema or "pagamenti con estrazione %s" % file_data)]
+
+
+# --------------------------------------------------------------------------- istantanea
+def controlla_istantanea(mese: str) -> list:
+    esiti = []
+    sintesi = leggi_json(ISTANTANEE / mese / "sintesi.json")
+    if not sintesi:
+        return [voce("istantanea_presente", ROSSO, "manca istantanee/%s/sintesi.json" % mese)]
+    misure = sintesi.get("misure", {})
+
+    # 1. tutti i campi ci sono e nessuno è vuoto
+    buchi = []
+    for etichetta in MISURE:
+        d = misure.get(etichetta)
+        if not d:
+            buchi.append("%s assente" % etichetta)
+            continue
+        for campo in CAMPI_ATTESI:
+            if d.get(campo) is None:
+                buchi.append("%s.%s" % (etichetta, campo))
+    esiti.append(voce("istantanea_completa",
+                      ROSSO if buchi else OK,
+                      ("campi mancanti: %s" % ", ".join(buchi[:6])) if buchi
+                      else "tutte e tre le misure con %d campi" % len(CAMPI_ATTESI)))
+
+    # 2. la quota pagata deve tornare dal rapporto fra pagato e finanziamento
+    scarti = []
+    for etichetta in MISURE:
+        d = misure.get(etichetta) or {}
+        fin, pag, quota = d.get("finanziamento_pnrr"), d.get("pagato_pnrr"), d.get("quota_pagata")
+        if fin and pag is not None:
+            atteso = round(100 * pag / fin, 1)
+            if quota is None or abs(atteso - quota) > 0.2:
+                scarti.append("%s: dichiarata %s, ricalcolata %s" % (NOMI[etichetta], quota, atteso))
+        elif quota:
+            scarti.append("%s: quota %s senza finanziamento" % (NOMI[etichetta], quota))
+    esiti.append(voce("quota_pagata_ricalcolata",
+                      ROSSO if scarti else OK,
+                      "; ".join(scarti) if scarti else "le quote tornano da pagato/finanziamento"))
+
+    # 3. gerarchie fra i conteggi
+    rotte = []
+    for etichetta in MISURE:
+        d = misure.get(etichetta) or {}
+
+        def n(campo):
+            return d.get(campo) or 0      # un campo vuoto non deve far saltare il controllo
+
+        if n("gare_aggiudicate") > n("gare"):
+            rotte.append("%s: gare aggiudicate %s > gare %s" % (NOMI[etichetta], it(n("gare_aggiudicate")), it(n("gare"))))
+        if n("gare") > n("cig"):
+            rotte.append("%s: gare %s > CIG %s" % (NOMI[etichetta], it(n("gare")), it(n("cig"))))
+        if n("cig_con_aggiudicazione") > n("cig"):
+            rotte.append("%s: CIG con aggiudicazione %s > CIG %s" % (NOMI[etichetta], it(n("cig_con_aggiudicazione")), it(n("cig"))))
+        if n("cig_con_sal") > n("cig"):
+            rotte.append("%s: CIG con SAL %s > CIG %s" % (NOMI[etichetta], it(n("cig_con_sal")), it(n("cig"))))
+        if n("sal") < n("cig_con_sal"):
+            rotte.append("%s: SAL %s < contratti con SAL %s" % (NOMI[etichetta], it(n("sal")), it(n("cig_con_sal"))))
+        if n("sal_in_ritardo") > n("sal"):
+            rotte.append("%s: SAL in ritardo %s > SAL %s" % (NOMI[etichetta], it(n("sal_in_ritardo")), it(n("sal"))))
+        if n("cup_con_pagamenti") > n("cup"):
+            rotte.append("%s: CUP con pagamenti %s > CUP %s" % (NOMI[etichetta], it(n("cup_con_pagamenti")), it(n("cup"))))
+    esiti.append(voce("conteggi_coerenti", ROSSO if rotte else OK,
+                      "; ".join(rotte[:5]) if rotte else "le gerarchie fra i conteggi tengono"))
+
+    # 4. gli importi: la base d'asta dei lotti aggiudicati e l'importo aggiudicato sono due cose
+    #    diverse (li separa il ribasso). Se coincidono, stiamo leggendo due volte la stessa fonte:
+    #    è l'errore corretto il 4 novembre 2026.
+    sospetti, note = [], []
+    for etichetta in MISURE:
+        d = misure.get(etichetta) or {}
+        base, agg = d.get("base_asta_lotti_aggiudicati") or 0.0, d.get("aggiudicato") or 0.0
+        assegnato = d.get("importo_assegnato") or 0.0
+        if base <= 0 and agg <= 0:
+            continue
+        if agg <= 0:
+            note.append("%s: nessun importo di aggiudicazione" % NOMI[etichetta])
+            continue
+        if abs(agg - base) < 1.0:
+            sospetti.append("%s: base d'asta e aggiudicato coincidono (%s)" % (NOMI[etichetta], milioni(agg)))
+        elif agg > base * 1.05:
+            sospetti.append("%s: aggiudicato %s sopra la base d'asta %s" % (NOMI[etichetta], milioni(agg), milioni(base)))
+        if assegnato and base > assegnato * 1.5:
+            note.append("%s: base d'asta dei lotti (%s) oltre una volta e mezzo l'assegnato (%s)"
+                        % (NOMI[etichetta], milioni(base), milioni(assegnato)))
+    esiti.append(voce("importi_plausibili",
+                      ROSSO if sospetti else (ATTENZIONE if note else OK),
+                      "; ".join(sospetti + note) if (sospetti or note)
+                      else "aggiudicato sotto la base d'asta e base d'asta in scala con l'assegnato"))
+
+    # 5. il perimetro non può muoversi molto da un mese all'altro
+    precedente_nome = None
+    altri = sorted(p.name for p in ISTANTANEE.iterdir() if p.is_dir() and re.match(r"\d{4}-\d{2}$", p.name))
+    prima_di = [m for m in altri if m < mese]
+    if prima_di:
+        precedente_nome = prima_di[-1]
+    precedente = leggi_json(ISTANTANEE / precedente_nome / "sintesi.json") if precedente_nome else None
+    if precedente:
+        scarti = []
+        for etichetta in MISURE:
+            a = (precedente.get("misure", {}).get(etichetta) or {}).get("cup") or 0
+            b = (misure.get(etichetta) or {}).get("cup") or 0
+            if a and abs(b - a) / a * 100 > 3:
+                scarti.append("%s: %s → %s" % (NOMI[etichetta], it(a), it(b)))
+        esiti.append(voce("perimetro_stabile",
+                          ROSSO if scarti else OK,
+                          ("il perimetro si è mosso molto rispetto a %s: %s" % (precedente_nome, "; ".join(scarti)))
+                          if scarti else "perimetro invariato rispetto a %s" % precedente_nome))
+    else:
+        esiti.append(voce("perimetro_stabile", OK, "prima istantanea: non c'è un mese con cui confrontare"))
+    return esiti
+
+
+# --------------------------------------------------------------------------- flussi
+def controlla_flussi(mese: str) -> list:
+    flussi = leggi_json(ISTANTANEE / mese / "flussi.json")
+    if not flussi:
+        return [voce("flussi_presenti", ATTENZIONE, "nessun flusso per %s: lancia flussi.py" % mese)]
+    esiti = []
+    f = flussi.get("flussi", {})
+    finestra = flussi.get("finestra", [])
+
+    # 1. i mesi sono in fila e finiscono col mese dell'istantanea
+    attesi = []
+    if finestra:
+        a, m = (int(x) for x in finestra[0].split("-"))
+        ultimo_a, ultimo_m = (int(x) for x in finestra[-1].split("-"))
+        while (a, m) <= (ultimo_a, ultimo_m):
+            attesi.append("%04d-%02d" % (a, m))
+            m += 1
+            if m == 13:
+                a, m = a + 1, 1
+    buchi = [m for m in attesi if m not in finestra]
+    esiti.append(voce("flussi_mesi_contigui",
+                      ROSSO if buchi else (ATTENZIONE if finestra and finestra[-1] != mese else OK),
+                      ("mancano i mesi %s" % ", ".join(buchi[:6])) if buchi
+                      else ("la serie finisce a %s invece che a %s" % (finestra[-1], mese)
+                            if finestra and finestra[-1] != mese else
+                            "%d mesi in fila, da %s a %s" % (len(finestra), finestra[0], finestra[-1]))))
+
+    # 2. ogni mese prima dell'ultimo deve avere i suoi CUP e i suoi CIG
+    scarni = []
+    for m in finestra[:-1]:
+        if not (f.get("cup_generati", {}).get(m) or 0):
+            scarni.append("%s: nessun CUP generato" % m)
+        if not (f.get("cig", {}).get(m) or 0):
+            scarni.append("%s: nessun CIG pubblicato" % m)
+    esiti.append(voce("flussi_mesi_pieni",
+                      ROSSO if scarni else OK,
+                      ("mesi senza dati: %s" % "; ".join(scarni[:4])) if scarni
+                      else "tutti i mesi chiusi hanno CUP e CIG"))
+
+    # 3. i CUP dei nostri perimetri non possono superare quelli nazionali
+    rotte = []
+    for m in finestra:
+        naz = f.get("cup_generati", {}).get(m) or 0
+        nostro = f.get("cup_generati_perimetri", {}).get(m) or 0
+        if nostro > naz:
+            rotte.append("%s: %s nei perimetri su %s in Italia" % (m, it(nostro), it(naz)))
+    esiti.append(voce("flussi_coerenza_perimetri",
+                      ROSSO if rotte else OK,
+                      "; ".join(rotte[:4]) if rotte else "i CUP dei perimetri stanno dentro il totale nazionale"))
+
+    # 4. se non ci sono aggiudicazioni non ci può essere importo
+    rotte = []
+    for m in finestra:
+        n = f.get("gare_aggiudicate", {}).get(m) or 0
+        imp = f.get("importo_aggiudicato", {}).get(m) or 0.0
+        if n == 0 and imp > 0:
+            rotte.append("%s: %s di importo senza aggiudicazioni" % (m, milioni(imp)))
+    esiti.append(voce("flussi_importi_coerenti",
+                      ROSSO if rotte else OK,
+                      "; ".join(rotte[:4]) if rotte else "gli importi seguono le aggiudicazioni"))
+    return esiti
+
+
+# --------------------------------------------------------------------------- bollettino
+PAROLE_VIETATE = [r"\bNone\b", r"\bnan\b", r"\bNaN\b", r"\binf\b", r"[{}]"]
+
+
+def controlla_testo_bollettino(testo: str) -> list:
+    """Guarda il testo del bollettino prima di scriverlo: un numero che non si legge è un rosso."""
+    sporcizie = [p for p in PAROLE_VIETATE if re.search(p, testo)]
+    esiti = [voce("bollettino_testo_pulito",
+                  ROSSO if sporcizie else OK,
+                  ("nel testo compaiono %s" % ", ".join(sporcizie)) if sporcizie
+                  else "nessun segnaposto o numero illeggibile")]
+    righe = [r for r in testo.splitlines() if r.startswith("| **")]
+    esiti.append(voce("bollettino_righe_misure",
+                      OK if len(righe) == len(MISURE) else ROSSO,
+                      "%d righe di misura su %d attese" % (len(righe), len(MISURE))))
+    return esiti
+
+
+# --------------------------------------------------------------------------- tutto
+def controlla_tutto(mese: str, testo_bollettino: str = None, impronte: bool = False,
+                    con_fonti: bool = True) -> list:
+    esiti = controlla_fonti(mese, impronte=impronte) if con_fonti else []
+    esiti += controlla_date_osservazione(mese)
+    esiti += controlla_istantanea(mese)
+    esiti += controlla_flussi(mese)
+    if testo_bollettino is not None:
+        esiti += controlla_testo_bollettino(testo_bollettino)
+    return esiti
+
+
+def riepilogo(esiti: list) -> dict:
+    return {"ok": sum(1 for e in esiti if e["livello"] == OK),
+            "attenzione": sum(1 for e in esiti if e["livello"] == ATTENZIONE),
+            "rosso": sum(1 for e in esiti if e["livello"] == ROSSO)}
+
+
+SIMBOLO = {OK: "ok  ", ATTENZIONE: "attenzione", ROSSO: "ROSSO"}
+
+
+def stampa(esiti: list) -> None:
+    for e in esiti:
+        print("   [%-10s] %-30s %s" % (SIMBOLO[e["livello"]], e["nome"], e["dettaglio"]))
+    r = riepilogo(esiti)
+    print("   %d ok · %d attenzione · %d rossi" % (r["ok"], r["attenzione"], r["rosso"]))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Validatori del ciclo mensile CUP.")
+    ap.add_argument("--mese", default=date.today().strftime("%Y-%m"))
+    ap.add_argument("--impronte", action="store_true", help="verifica anche gli sha256 del manifest")
+    args = ap.parse_args()
+    esiti = controlla_tutto(args.mese, impronte=args.impronte)
+    print("VALIDATORI — %s" % args.mese)
+    stampa(esiti)
+    return 1 if riepilogo(esiti)["rosso"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

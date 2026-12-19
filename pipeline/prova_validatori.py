@@ -1,0 +1,185 @@
+# -*- coding: utf-8 -*-
+"""Prova dei validatori: si costruiscono istantanee sbagliate apposta e si controlla che
+i validatori le prendano. Niente rete, niente fonti: solo la logica dei controlli.
+
+Uso: python _test_validatori.py
+"""
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import validatori as V  # noqa: E402
+
+MESE = "2026-12"
+
+
+def buona():
+    misura = {"cup": 1000, "importo_assegnato": 1_000_000_000.0, "cig": 5000, "gare": 4000,
+              "gare_aggiudicate": 3000, "base_asta_lotti_aggiudicati": 800_000_000.0,
+              "cig_con_aggiudicazione": 2500, "aggiudicato": 700_000_000.0,
+              "cig_con_sal": 500, "sal": 1200, "sal_in_ritardo": 10,
+              "certificato_pagamento": 50_000_000.0, "pagato_pnrr": 400_000_000.0,
+              "finanziamento_pnrr": 800_000_000.0, "cup_con_pagamenti": 900, "quota_pagata": 50.0}
+    return {"mese": MESE, "generato_il": "2026-12-19T00:00:00Z",
+            "fonti_usate": {"italia_domani_osservazione_file": "16/11/2026",
+                            "italia_domani_osservazione_pagina": "13/06/26",
+                            "anac_cig_mesi": ["cig_2026_12.zip"]},
+            "misure": {e: dict(misura) for e in V.MISURE}}
+
+
+def flussi_buoni():
+    mesi = ["2026-11", "2026-12"]
+    return {"mese": MESE, "finestra": mesi,
+            "flussi": {"cup_generati": {m: 1000 for m in mesi},
+                       "cup_generati_perimetri": {m: 0 for m in mesi},
+                       "cig": {m: 500 for m in mesi},
+                       "gare_aggiudicate": {m: 10 for m in mesi},
+                       "importo_aggiudicato": {m: 1_000_000.0 for m in mesi},
+                       "sal": {m: 5 for m in mesi},
+                       "certificato": {m: 0.0 for m in mesi}}}
+
+
+def esegui(istantanee: Path, mese=MESE, flussi=None, testo=None):
+    vecchio = V.ISTANTANEE
+    V.ISTANTANEE = istantanee
+    try:
+        # senza i controlli sulle fonti: qui si provano le regole dell'istantanea e dei flussi,
+        # e le fonti vere possono non esserci (chi clona il repository non le ha ancora scaricate)
+        return V.controlla_tutto(mese, testo_bollettino=testo, con_fonti=False)
+    finally:
+        V.ISTANTANEE = vecchio
+
+
+def livello(esiti, nome):
+    return next((e["livello"] for e in esiti if e["nome"] == nome), None)
+
+
+def scrivi(cartella: Path, sintesi, flussi=None, mese=MESE):
+    (cartella / mese).mkdir(parents=True, exist_ok=True)
+    (cartella / mese / "sintesi.json").write_text(json.dumps(sintesi), encoding="utf-8")
+    if flussi is not None:
+        (cartella / mese / "flussi.json").write_text(json.dumps(flussi), encoding="utf-8")
+
+
+def caso(nome, modifica, atteso, campo, flussi_modifica=None):
+    with tempfile.TemporaryDirectory() as tmp:
+        cartella = Path(tmp)
+        sintesi = buona()
+        modifica(sintesi)
+        flussi = flussi_buoni()
+        if flussi_modifica:
+            flussi_modifica(flussi)
+        scrivi(cartella, sintesi, flussi)
+        esiti = esegui(cartella)
+        ottenuto = livello(esiti, campo)
+        esito = "ok" if ottenuto == atteso else "FALLITO"
+        print("   [%-7s] %-42s %s: %s (atteso %s)" % (esito, nome, campo, ottenuto, atteso))
+        return esito == "ok"
+
+
+def main() -> int:
+    print("PROVA DEI VALIDATORI")
+    tutti = []
+
+    # 1. istantanea sana: nessun rosso
+    with tempfile.TemporaryDirectory() as tmp:
+        cartella = Path(tmp)
+        scrivi(cartella, buona(), flussi_buoni())
+        esiti = esegui(cartella)
+        r = V.riepilogo(esiti)
+        bene = r["rosso"] == 0
+        print("   [%-7s] %-42s %d rossi su %d controlli" % ("ok" if bene else "FALLITO",
+                                                           "istantanea sana", r["rosso"], len(esiti)))
+        tutti.append(bene)
+
+    # 2. quota pagata sbagliata
+    def quota(s):
+        s["misure"]["pui"]["quota_pagata"] = 91.0
+    tutti.append(caso("quota pagata che non torna", quota, V.ROSSO, "quota_pagata_ricalcolata"))
+
+    # 3. campo vuoto
+    def buco(s):
+        s["misure"]["medie_opere"]["sal"] = None
+    tutti.append(caso("campo dell'istantanea mancante", buco, V.ROSSO, "istantanea_completa"))
+
+    # 4. più gare che CIG
+    def gerarchia(s):
+        s["misure"]["rigenerazione_urbana"]["gare"] = 9000
+    tutti.append(caso("gare in numero maggiore dei CIG", gerarchia, V.ROSSO, "conteggi_coerenti"))
+
+    # 5. base d'asta uguale all'aggiudicato (l'errore del 4 novembre)
+    def coincidono(s):
+        s["misure"]["pui"]["aggiudicato"] = s["misure"]["pui"]["base_asta_lotti_aggiudicati"]
+    tutti.append(caso("aggiudicato uguale alla base d'asta", coincidono, V.ROSSO, "importi_plausibili"))
+
+    # 6. aggiudicato sopra la base d'asta
+    def sopra(s):
+        s["misure"]["medie_opere"]["aggiudicato"] = 900_000_000.0
+    tutti.append(caso("aggiudicato sopra la base d'asta", sopra, V.ROSSO, "importi_plausibili"))
+
+    # 7. perimetro che si muove del 20 per cento in un mese (serve anche il mese prima)
+    with tempfile.TemporaryDirectory() as tmp:
+        cartella = Path(tmp)
+        scrivi(cartella, buona(), flussi_buoni(), mese="2026-11")
+        dicembre = buona()
+        dicembre["misure"]["pui"]["cup"] = 800
+        dicembre["misure"]["pui"]["cup_con_pagamenti"] = 700
+        scrivi(cartella, dicembre, flussi_buoni(), mese=MESE)
+        esiti = esegui(cartella)
+        bene = livello(esiti, "perimetro_stabile") == V.ROSSO
+        print("   [%-7s] %-42s perimetro_stabile: %s (atteso %s)"
+              % ("ok" if bene else "FALLITO", "perimetro che salta in un mese",
+                 livello(esiti, "perimetro_stabile"), V.ROSSO))
+        tutti.append(bene)
+
+    # 8. flussi: mese senza CIG
+    def mese_vuoto(f):
+        f["flussi"]["cig"]["2026-11"] = 0
+    tutti.append(caso("mese chiuso senza CIG", lambda s: None, V.ROSSO, "flussi_mesi_pieni",
+                      flussi_modifica=mese_vuoto))
+
+    # 9. flussi: importo senza aggiudicazioni
+    def importo_solo(f):
+        f["flussi"]["gare_aggiudicate"]["2026-12"] = 0
+    tutti.append(caso("importo aggiudicato senza gare", lambda s: None, V.ROSSO,
+                      "flussi_importi_coerenti", flussi_modifica=importo_solo))
+
+    # 10. flussi: più CUP nei perimetri che in Italia
+    def troppi(f):
+        f["flussi"]["cup_generati_perimetri"]["2026-12"] = 5000
+    tutti.append(caso("CUP dei perimetri oltre il nazionale", lambda s: None, V.ROSSO,
+                      "flussi_coerenza_perimetri", flussi_modifica=troppi))
+
+    # 11. bollettino con un None dentro
+    with tempfile.TemporaryDirectory() as tmp:
+        cartella = Path(tmp)
+        scrivi(cartella, buona(), flussi_buoni())
+        esiti = esegui(cartella, testo="| **misura** | None |\n| **b** | x |\n| **c** | y |\n")
+        bene = livello(esiti, "bollettino_testo_pulito") == V.ROSSO
+        print("   [%-7s] %-42s bollettino_testo_pulito: %s (atteso %s)"
+              % ("ok" if bene else "FALLITO", "bollettino con un None dentro",
+                 livello(esiti, "bollettino_testo_pulito"), V.ROSSO))
+        tutti.append(bene)
+
+    # 12. il file di Italia Domani più fresco della pagina: attenzione, non rosso
+    with tempfile.TemporaryDirectory() as tmp:
+        cartella = Path(tmp)
+        scrivi(cartella, buona(), flussi_buoni())
+        esiti = esegui(cartella)
+        bene = livello(esiti, "pagamenti_data_osservazione") == V.ATTENZIONE
+        print("   [%-7s] %-42s pagamenti_data_osservazione: %s (atteso %s)"
+              % ("ok" if bene else "FALLITO", "pagina e file con date diverse",
+                 livello(esiti, "pagamenti_data_osservazione"), V.ATTENZIONE))
+        tutti.append(bene)
+
+    print()
+    print("%d prove su %d passate" % (sum(1 for x in tutti if x), len(tutti)))
+    return 0 if all(tutti) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

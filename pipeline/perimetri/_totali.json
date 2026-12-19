@@ -1,0 +1,18 @@
+{
+ "_nota": "L'importo del perimetro quando non si ricava dai singoli CUP. Per il PUI gli importi per CUP stanno nell'allegato al decreto e quindi nel CSV; per le altre due misure si pubblica solo il totale, con la sua provenienza.",
+ "01_Medie_opere_comma139": {
+  "importo_assegnato": 1203555353.56,
+  "fonte": "decreto 28/03/2025 n. 28, allegato 3; l'importo aggiornato per CUP viene dal file di monitoraggio dell'ufficio, che non si ripubblica: qui c'è il totale",
+  "cup": 1739
+ },
+ "02_Rigenerazione_urbana": {
+  "importo_assegnato": 4212351600.78,
+  "fonte": "decreti 03/03/2025, allegati 1 e 2: totale PNRR più totale nazionale",
+  "cup": 2264
+ },
+ "03_PUI": {
+  "importo_assegnato": 2555149167.24,
+  "fonte": "decreto 12/06/2024, allegati 2 e 3: somma degli importi per CUP",
+  "cup": 608
+ }
+}

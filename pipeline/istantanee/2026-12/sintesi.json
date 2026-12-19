@@ -1,0 +1,70 @@
+{
+ "mese": "2026-12",
+ "generato_il": "2026-12-19T11:19:52Z",
+ "fonti_usate": {
+  "italia_domani_versione": "6.0",
+  "italia_domani_osservazione_pagina": "13/06/26",
+  "italia_domani_osservazione_file": "16/11/2026",
+  "italia_domani_file": "fonti/italia_domani/PNRR_Pagamenti_di_Progetto.csv.gz",
+  "anac_cig_mesi": [
+   "cig_2026_12.zip"
+  ],
+  "anac_aggiudicazioni_file": "fonti/anac/aggiudicazioni.zip"
+ },
+ "misure": {
+  "medie_opere": {
+   "cup": 1739,
+   "importo_assegnato": 1203555353.56,
+   "cig": 7424,
+   "gare": 5106,
+   "gare_aggiudicate": 4096,
+   "base_asta_lotti_aggiudicati": 806794160.07,
+   "cig_con_aggiudicazione": 3842,
+   "aggiudicato": 628915557.28,
+   "cig_con_sal": 168,
+   "sal": 273,
+   "sal_in_ritardo": 1,
+   "certificato_pagamento": 19144032.92,
+   "pagato_pnrr": 0.0,
+   "finanziamento_pnrr": 0.0,
+   "cup_con_pagamenti": 0,
+   "quota_pagata": null
+  },
+  "rigenerazione_urbana": {
+   "cup": 2264,
+   "importo_assegnato": 4212351600.7799997,
+   "cig": 15914,
+   "gare": 11860,
+   "gare_aggiudicate": 10203,
+   "base_asta_lotti_aggiudicati": 4262208779.99,
+   "cig_con_aggiudicazione": 9438,
+   "aggiudicato": 3860279967.02,
+   "cig_con_sal": 1481,
+   "sal": 4008,
+   "sal_in_ritardo": 139,
+   "certificato_pagamento": 637157338.34,
+   "pagato_pnrr": 1645375141.66,
+   "finanziamento_pnrr": 1990325745.25,
+   "cup_con_pagamenti": 2055,
+   "quota_pagata": 82.7
+  },
+  "pui": {
+   "cup": 608,
+   "importo_assegnato": 2555149167.24,
+   "cig": 4766,
+   "gare": 3730,
+   "gare_aggiudicate": 3216,
+   "base_asta_lotti_aggiudicati": 2081252415.34,
+   "cig_con_aggiudicazione": 2875,
+   "aggiudicato": 1688536129.82,
+   "cig_con_sal": 371,
+   "sal": 997,
+   "sal_in_ritardo": 39,
+   "certificato_pagamento": 158793292.96,
+   "pagato_pnrr": 632168990.85,
+   "finanziamento_pnrr": 898868746.94,
+   "cup_con_pagamenti": 596,
+   "quota_pagata": 70.3
+  }
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "_nota": "Indirizzi da sorvegliare per capire se è uscito qualcosa di nuovo. Il ciclo mensile li interroga e scarica solo ciò che è cambiato. Ogni voce dichiara come interrogarla: metodo (get o head), intestazioni (json o anac), regole di lettura.",
+ "sentinelle": [
+  {
+   "chiave": "italia_domani_pagamenti",
+   "cosa": "versione e data di osservazione del dataset dei pagamenti PNRR",
+   "url": "https://www.italiadomani.gov.it/content/sogei-ng/it/it/catalogo-open-data/pagamenti-dei-progetti-del-pnrr.html",
+   "metodo": "get",
+   "regole": [
+    {
+     "nome": "versioni",
+     "regex": "VERSIONE\\s*([0-9]+(?:\\.[0-9]+)?)",
+     "tutte": true
+    },
+    {
+     "nome": "osservazioni",
+     "regex": "DATA\\s+DI\\s+OSSERVAZIONE\\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{2,4})",
+     "tutte": true
+    }
+   ],
+   "quando": "a rilascio (ultima vista: osservazione 13/06/2026)"
+  },
+  {
+   "chiave": "anac_cig",
+   "cosa": "file mensile nuovo del dataset CIG (dal 2026 è il delta «cig» con file AAAAMM01-cig_csv.zip)",
+   "url": "https://dati.anticorruzione.it/opendata/dataset/cig",
+   "intestazioni": "anac",
+   "metodo": "get",
+   "regole": [
+    {
+     "nome": "mesi",
+     "regex": "(\\d{4})(\\d{2})01-cig_csv\\.zip"
+    }
+   ],
+   "quando": "ogni mese"
+  },
+  {
+   "chiave": "anac_aggiudicazioni",
+   "cosa": "versione del dataset delle aggiudicazioni (importo aggiudicato, ribasso, offerte)",
+   "url": "https://dati.anticorruzione.it/opendata/dataset/aggiudicazioni",
+   "intestazioni": "anac",
+   "metodo": "get",
+   "regole": [
+    {
+     "nome": "versioni",
+     "regex": "(\\d{8})-aggiudicazioni_csv\\.zip",
+     "tutte": true
+    }
+   ],
+   "quando": "ogni mese"
+  },
+  {
+   "chiave": "bdap_mop",
+   "cosa": "data di ultima modifica del dataset «Pagamenti Opere Pubbliche MOP»",
+   "url": "https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/action/package_show?id=bcaca701-28d8-455b-aa9a-c840c5e12b75",
+   "intestazioni": "json",
+   "metodo": "manuale",
+   "regole": [],
+   "quando": "periodico",
+   "nota": "la pagina del dataset si apre a mano (https://bdap-opendata.rgs.mef.gov.it/opendata/spd_mop_sal_mon_reg00_01_9999): mostra «Dati osservati al …»"
+  },
+  {
+   "chiave": "decreti_dait",
+   "cosa": "nuovi decreti del Ministero dell'interno: è l'evento che cambia il perimetro (da guardare a mano)",
+   "url": "https://dait.interno.gov.it/finanza-locale/documentazione",
+   "metodo": "get",
+   "regole": [
+    {
+     "nome": "decreti",
+     "tutte": true,
+     "regex": "Decreto\\s*(\\d{1,2}\\s+(?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\\s+\\d{4})"
+    }
+   ],
+   "quando": "a evento"
+  },
+  {
+   "chiave": "opencup_complessivo",
+   "cosa": "archivio OpenCUP completo: NON si scarica (3,2 GB), si guarda solo se è cambiato di peso",
+   "url": "https://www.opencup.gov.it/portale/documents/21195/299152/OpendataComplessivo.zip",
+   "metodo": "head",
+   "regole": [],
+   "quando": "mensile, si scarica solo se serve un CUP fuori perimetro"
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "mese": "2026-12",
+ "controllato_il": "2026-12-19T11:21:42Z",
+ "riepilogo": {
+  "ok": 15,
+  "attenzione": 1,
+  "rosso": 0
+ },
+ "esiti": [
+  {
+   "nome": "manifest_file_presenti",
+   "livello": "ok",
+   "dettaglio": "105 file del catalogo presenti"
+  },
+  {
+   "nome": "manifest_dimensioni",
+   "livello": "ok",
+   "dettaglio": "le dimensioni dichiarate tornano"
+  },
+  {
+   "nome": "sentinelle_esito",
+   "livello": "ok",
+   "dettaglio": "6 sentinelle hanno risposto (a mano: nessuna)"
+  },
+  {
+   "nome": "anac_cig_freschezza",
+   "livello": "ok",
+   "dettaglio": "ultimo file ANAC dei CIG: 2026_12 (0 mesi prima di 2026-12)"
+  },
+  {
+   "nome": "pagamenti_data_osservazione",
+   "livello": "attenzione",
+   "dettaglio": "la pagina del catalogo dichiara 13/06/26, il file scaricato dichiara 16/11/2026"
+  },
+  {
+   "nome": "istantanea_completa",
+   "livello": "ok",
+   "dettaglio": "tutte e tre le misure con 15 campi"
+  },
+  {
+   "nome": "quota_pagata_ricalcolata",
+   "livello": "ok",
+   "dettaglio": "le quote tornano da pagato/finanziamento"
+  },
+  {
+   "nome": "conteggi_coerenti",
+   "livello": "ok",
+   "dettaglio": "le gerarchie fra i conteggi tengono"
+  },
+  {
+   "nome": "importi_plausibili",
+   "livello": "ok",
+   "dettaglio": "aggiudicato sotto la base d'asta e base d'asta in scala con l'assegnato"
+  },
+  {
+   "nome": "perimetro_stabile",
+   "livello": "ok",
+   "dettaglio": "perimetro invariato rispetto a 2026-06"
+  },
+  {
+   "nome": "flussi_mesi_contigui",
+   "livello": "ok",
+   "dettaglio": "12 mesi in fila, da 2026-01 a 2026-12"
+  },
+  {
+   "nome": "flussi_mesi_pieni",
+   "livello": "ok",
+   "dettaglio": "tutti i mesi chiusi hanno CUP e CIG"
+  },
+  {
+   "nome": "flussi_coerenza_perimetri",
+   "livello": "ok",
+   "dettaglio": "i CUP dei perimetri stanno dentro il totale nazionale"
+  },
+  {
+   "nome": "flussi_importi_coerenti",
+   "livello": "ok",
+   "dettaglio": "gli importi seguono le aggiudicazioni"
+  },
+  {
+   "nome": "bollettino_testo_pulito",
+   "livello": "ok",
+   "dettaglio": "nessun segnaposto o numero illeggibile"
+  },
+  {
+   "nome": "bollettino_righe_misure",
+   "livello": "ok",
+   "dettaglio": "3 righe di misura su 3 attese"
+  }
+ ]
+}

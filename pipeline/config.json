@@ -1,0 +1,13 @@
+{
+ "_nota": "I percorsi sono tutti dentro questa cartella: `python scarica_tutte.py` riempie fonti/, `python costruisci_indici.py` costruisce indici/. Per un'altra macchina non c'è altro da cambiare.",
+ "fonti": "fonti",
+ "indici": {
+  "cup_cig": "indici/anac_cup/cup_cig.sqlite3",
+  "gare": "indici/anac_bando_cig/archivio_gare.sqlite3"
+ },
+ "perimetri": "perimetri",
+ "istantanee": "istantanee",
+ "bollettini": "bollettini",
+ "manifest": "manifest.json",
+ "sentinelle": "sentinelle.json"
+}

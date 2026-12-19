@@ -1,0 +1,86 @@
+# Monitoraggio CUP — la pipeline
+
+Come si sorvegliano, mese per mese, i CUP dei fondi per la finanza locale del Ministero
+dell'interno (medie opere, rigenerazione urbana, piani urbani integrati) usando **solo fonti
+pubbliche**: si scaricano i dati, si calcolano i numeri, si scrive un bollettino di che cosa è
+cambiato, e prima di pubblicarlo una batteria di controlli decide se i numeri si possono dire.
+
+Tutto quello che sta qui è verificabile da chiunque: le fonti sono link pubblici con la loro
+impronta (`manifest.json`), i perimetri sono i CUP degli allegati ai decreti (`perimetri/`), i
+numeri del mese sono in `istantanee/`, il bollettino in `bollettini/`.
+
+## Come si usa
+
+```powershell
+pip install requests duckdb
+
+python scarica_tutte.py            # scarica le fonti (ANAC, Italia Domani, ISTAT, OpenCUP)
+python costruisci_indici.py        # i due indici SQLite dalle fonti appena scaricate
+python ciclo_mensile.py --sentinelle   # che cosa dichiarano le fonti (versioni, mesi nuovi, decreti)
+python ciclo_mensile.py --istantanea   # i numeri chiave delle tre misure -> istantanee/AAAAMM/
+python ciclo_mensile.py --bollettino   # controlli, confronto col mese prima, bollettino
+python flussi.py --mesi 12         # che cosa è NUOVO mese per mese (CUP, CIG, gare, SAL)
+python validatori.py --mese 2026-12    # i controlli a mano
+python prova_validatori.py         # 12 prove: i validatori prendono gli errori?
+```
+
+Il primo giro è lungo (le fonti sono circa 2 GB, gli indici una ventina di minuti). Dopo, un
+ciclo mensile è questione di minuti. Non serve altro: `config.json` dice dove stanno le cose e
+tutti i percorsi sono relativi a questa cartella.
+
+## Le fonti (tutte pubbliche)
+
+| fonte | che cosa ci si prende | licenza |
+|---|---|---|
+| **ANAC — Banca Dati Nazionale dei Contratti Pubblici** | CIG mensili dal 2019, dataset «aggiudicazioni», «stati di avanzamento», ponte CUP→CIG (`cup`) | CC BY 4.0 |
+| **Italia Domani (PNRR)** | pagamenti e finanziamenti per CUP, con la data di estrazione dentro il file | dati aperti |
+| **OpenCUP (DIPE)** | quanti CUP nascono ogni mese in tutta Italia (`DATA_GENERAZIONE_CUP`) | CC BY |
+| **ISTAT** | confini amministrativi e popolazione per comune | CC BY 3.0 IT |
+| **Ministero dell'interno — DAIT** | i decreti che finanziano le misure: è l'evento che cambia il perimetro | pubblici |
+
+`manifest.json` è il catalogo: per ogni file l'indirizzo, la data, i byte, lo sha256, il titolare
+e la licenza. Si può verificare tutto con `python scarica_tutte.py --verifica`.
+
+## I tre livelli dei controlli
+
+`validatori.py` fa 17 controlli; ognuno risponde **ok**, **attenzione** o **rosso**. Se ce n'è
+almeno uno rosso, il bollettino **non viene scritto**: lo script stampa che cosa non torna ed
+esce con codice 1. Con `--forza` si scrive lo stesso, ma in testa porta il riquadro dei
+controlli rossi: chi lo legge deve saperlo. L'esito resta in
+`istantanee/AAAAMM/validazione.json`.
+
+I controlli nascono da errori veri, non da un elenco teorico: l'importo dei lotti aggiudicati
+che in realtà era la **base d'asta** (ora sono due campi distinti, `base_asta_lotti_aggiudicati`
+e `aggiudicato`), una quota pagata stampata in milioni, un file ANAC scaricato a metà, la pagina
+del catalogo che dichiara una data diversa da quella scritta dentro il file.
+
+## Che cosa dicono i numeri (dicembre 2026)
+
+| misura | CUP | assegnato | base d'asta dei lotti aggiudicati | importo aggiudicato | pagato PNRR | quota pagata |
+|---|---|---|---|---|---|---|
+| Medie opere (comma 139) | 1.739 | 1.203,6 M€ | 806,8 M€ | 628,9 M€ | — | — |
+| Rigenerazione urbana | 2.264 | 4.212,4 M€ | 4.262,2 M€ | 3.860,3 M€ | 1.645,4 M€ | 82,7 % |
+| Piani Urbani Integrati | 608 | 2.555,1 M€ | 2.081,3 M€ | 1.688,5 M€ | 632,2 M€ | 70,3 % |
+
+I numeri del mese stanno in `istantanee/2026-12/sintesi.json`, il confronto con giugno nel
+bollettino, i flussi dell'anno in `bollettini/2026-12-flussi.md`.
+
+## Che cosa NON sta qui
+
+- **Le fonti grezze** (`fonti/`): 2 GB, si riscaricano con `scarica_tutte.py` — nel catalogo
+  restano URL e impronte, che è quello che serve per rifare i conti.
+- **Gli indici** (`indici/`): si costruiscono con `costruisci_indici.py` dalle fonti scaricate.
+- **Il file di monitoraggio dell'ufficio** per le medie opere: di quello, per CUP, non si
+  pubblica nulla. Nei CSV dei perimetri quell'importo è vuoto; il totale del perimetro è in
+  `perimetri/_totali.json` con la sua provenienza.
+
+## Come si legge la data di un dato
+
+La data che conta è quella **dentro il file**, non quella che dichiara la pagina del catalogo:
+il 19/12/2026 la pagina di Italia Domani diceva `DATA DI OSSERVAZIONE 13/06/26` mentre il file
+scaricato riportava `Data di Estrazione 16/11/2026`. L'istantanea registra tutte e due
+(`italia_domani_osservazione_file` e `..._pagina`) e il bollettino usa quella del file.
+
+E i conteggi sono **flussi**, non giacenze: `flussi.py` conta le cose nuove mese per mese (CUP
+generati, CIG pubblicati, gare aggiudicate, SAL emessi). Il dataset ANAC «aggiudicazioni» è in
+ritardo sul 2026: i mesi recenti si riempiono quando ANAC lo aggiorna, e il bollettino lo dice.

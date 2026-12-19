@@ -112,6 +112,23 @@ Per chi è curioso di come è fatta questa demo:
   segnali, che ogni fonte presenti la sua attribuzione, che i numeri siano in formato italiano e che il
   dossier dica le stesse cose del JSON.
 
+## `pipeline/` — il monitoraggio mensile, questo sì con dentro il codice
+
+Oltre alla demo, il repository contiene la **pipeline di monitoraggio** con cui si sorvegliano i CUP
+dei fondi per la finanza locale del Ministero dell'interno (medie opere, rigenerazione urbana, piani
+urbani integrati): si scaricano le fonti pubbliche, si calcolano i numeri del mese, si scrive un
+bollettino di **che cosa è cambiato**, e prima di pubblicarlo una batteria di controlli decide se i
+numeri si possono dire.
+
+- `pipeline/LEGGIMI.md` — che cosa fa, come si lancia, quali fonti usa (con licenza), che cosa non è
+  incluso (le fonti grezze: 2 GB, si riscaricano dal catalogo `manifest.json` con URL e sha256).
+- `pipeline/istantanee/` e `pipeline/bollettini/` — i numeri di giugno e dicembre 2026 e il
+  bollettino del mese, con l'esito dei 17 controlli in `validazione.json`.
+- `pipeline/validatori.py` con `prova_validatori.py` — i controlli e le loro 12 prove: un controllo
+  rosso blocca il bollettino, e le prove dicono che i controlli prendono davvero gli errori.
+- La libreria `FollowCUP` qui sopra (il confronto per singolo CUP) resta **privata**, come detto
+  sopra: quello che è pubblico è la demo e questo monitoraggio mensile.
+
 ## Vuoi contribuire, o rifarlo a casa tua
 
 - **Aprire la pagina in locale**: `python3 -m http.server 8000` nella cartella del repository, poi
