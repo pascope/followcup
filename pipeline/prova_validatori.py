@@ -290,6 +290,84 @@ def main() -> int:
                  livello(esiti, "mappa_fonti_allineata"), V.ATTENZIONE))
         tutti.append(bene)
 
+    # 19. qualità del dato: più CIG distinti che righe (impossibile)
+    with tempfile.TemporaryDirectory() as tmp:
+        cartella = Path(tmp)
+        (cartella / MESE).mkdir(parents=True, exist_ok=True)
+        (cartella / MESE / "qualita_anac.json").write_text(json.dumps(
+            {"mese": MESE, "mesi": [{"mese": "2026_12", "righe": 100, "cig_distinti": 200,
+                                      "senza_luogo": 5, "senza_importo": 1, "data_illeggibile": 0,
+                                      "con_esito": 50, "gia_visti_altrove": 0}]}), encoding="utf-8")
+        esiti = esegui(cartella)
+        bene = livello(esiti, "qualita_anac_coerente") == V.ROSSO
+        print("   [%-7s] %-42s qualita_anac_coerente: %s (atteso %s)"
+              % ("ok" if bene else "FALLITO", "più CIG distinti che righe",
+                 livello(esiti, "qualita_anac_coerente"), V.ROSSO))
+        tutti.append(bene)
+
+    # 20. PNRR: la somma delle missioni non torna col totale
+    with tempfile.TemporaryDirectory() as tmp:
+        cartella = Path(tmp)
+        (cartella / MESE).mkdir(parents=True, exist_ok=True)
+        (cartella / MESE / "pnrr.json").write_text(json.dumps(
+            {"mese": MESE, "totale": {"cup": 1000},
+             "missioni": {"M1": {"cup": 400}, "M2": {"cup": 400}}}), encoding="utf-8")
+        esiti = esegui(cartella)
+        bene = livello(esiti, "pnrr_coerente") == V.ROSSO
+        print("   [%-7s] %-42s pnrr_coerente: %s (atteso %s)"
+              % ("ok" if bene else "FALLITO", "missioni che non sommano al totale",
+                 livello(esiti, "pnrr_coerente"), V.ROSSO))
+        tutti.append(bene)
+
+    # 21. appalti: una quota oltre il 100 per cento
+    with tempfile.TemporaryDirectory() as tmp:
+        cartella = Path(tmp)
+        (cartella / MESE).mkdir(parents=True, exist_ok=True)
+        (cartella / MESE / "appalti.json").write_text(json.dumps(
+            {"mese": MESE, "serie_nazionale": [{"mese": "2026-11", "cig": 100,
+                                                "affidamenti_diretti": 50,
+                                                "quota_affidamenti_diretti": 180.0,
+                                                "quota_gare_aperte": 5.0,
+                                                "quota_senza_luogo": 1.0}]}), encoding="utf-8")
+        esiti = esegui(cartella)
+        bene = livello(esiti, "appalti_coerenti") == V.ROSSO
+        print("   [%-7s] %-42s appalti_coerenti: %s (atteso %s)"
+              % ("ok" if bene else "FALLITO", "quota di affidamenti diretti al 180%",
+                 livello(esiti, "appalti_coerenti"), V.ROSSO))
+        tutti.append(bene)
+
+    # 22. chi vince: le prime 10 con più CIG delle prime 100
+    with tempfile.TemporaryDirectory() as tmp:
+        cartella = Path(tmp)
+        (cartella / MESE).mkdir(parents=True, exist_ok=True)
+        (cartella / MESE / "chi_vince.json").write_text(json.dumps(
+            {"mese": MESE, "imprese": 10, "cig_aggiudicati": 50, "righe_aggiudicatari": 100,
+             "concentrazione": {"primi_10": {"cig": 90, "quota": 90.0},
+                                "primi_100": {"cig": 50, "quota": 50.0},
+                                "primi_1000": {"cig": 50, "quota": 50.0}}}), encoding="utf-8")
+        esiti = esegui(cartella)
+        bene = livello(esiti, "chi_vince_coerente") == V.ROSSO
+        print("   [%-7s] %-42s chi_vince_coerente: %s (atteso %s)"
+              % ("ok" if bene else "FALLITO", "prime 10 con più CIG delle prime 100",
+                 livello(esiti, "chi_vince_coerente"), V.ROSSO))
+        tutti.append(bene)
+
+    # 23. stato delle fonti: la pagina c'è e si legge
+    with tempfile.TemporaryDirectory() as tmp:
+        cartella = Path(tmp)
+        (cartella / "STATO_FONTI.md").write_text("# Stato delle fonti\n\nriga\n", encoding="utf-8")
+        vero_pipe = V.PIPE
+        V.PIPE = cartella
+        try:
+            esiti = V.controlla_pipeline(MESE) + V.controlla_generiche(MESE)
+        finally:
+            V.PIPE = vero_pipe
+        bene = livello(esiti, "stato_fonti_presente") == V.OK
+        print("   [%-7s] %-42s stato_fonti_presente: %s (atteso %s)"
+              % ("ok" if bene else "FALLITO", "pagina dello stato delle fonti presente",
+                 livello(esiti, "stato_fonti_presente"), V.OK))
+        tutti.append(bene)
+
     print()
     print("%d prove su %d passate" % (sum(1 for x in tutti if x), len(tutti)))
     return 0 if all(tutti) else 1
