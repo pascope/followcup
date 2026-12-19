@@ -115,16 +115,23 @@ Quindi il rinnovo gira **sul computer** (`rinnovo_mensile.ps1`, con la sua piani
 se manca, apre una segnalazione con le istruzioni.
 
 ```powershell
-powershell -File pianifica_mensile.ps1          # registra l'attività mensile
-powershell -File rinnovo_mensile.ps1            # oppure lo si lancia a mano
-powershell -File rinnovo_mensile.ps1 -SoloProva # dice che cosa farebbe, senza fare nulla
-powershell -File pianifica_mensile.ps1 -Guarda  # com'è registrata; -Togli la cancella
+cd C:\...\CUP\PIPELINE                        # dalla cartella dello script
+.\pianifica_mensile.ps1                      # registra l'attività mensile
+.\rinnovo_mensile.ps1                        # oppure lo si lancia a mano
+.\rinnovo_mensile.ps1 -SoloProva              # dice che cosa farebbe, senza fare nulla
+.\pianifica_mensile.ps1 -Guarda               # com'è registrata; -Togli la cancella
 ```
 
 `rinnovo_mensile.ps1` fa in fila i passi che ci sono: fonti (`--rinnovo`) → indice CUP→CIG →
 archivio dei bandi (solo se sono arrivati CIG nuovi) → flussi → mappa delle fonti → controlli →
 indice pubblico. Scrive un registro per mese in `logs\AAAAMM.log`, **si ferma al primo passo che
-fallisce**, e salta i passi il cui script non c'è. Due cose da sapere se si modifica: i `.ps1`
+fallisce**, e salta i passi il cui script non c'è. Se il comando `powershell` non viene trovato non è un problema: su molte macchine la cartella di
+Windows PowerShell non è nel PATH, ma si è già dentro PowerShell e lo script si lancia lo stesso
+(`.\pianifica_mensile.ps1`). L'attività registrata punta a PowerShell con il **percorso completo**
+(`%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe`), e il trigger mensile si crea con
+`schtasks` perché la classe CIM `MSFT_TaskMonthlyTrigger` su certe build rifiuta i parametri.
+
+Due cose da sapere se si modifica: i `.ps1`
 vogliono il **BOM UTF-8** (PowerShell 5.1 altrimenti li legge come ANSI), e dopo il nome di una
 variabile non si può mettere `:` senza graffe (`"${cartella}: fatto"`).
 
