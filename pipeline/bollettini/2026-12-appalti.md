@@ -4,25 +4,27 @@
 
 ## Il mese, in quattro numeri
 
+_Mese di riferimento: **2026-11** (l'ultimo chiuso). I file ANAC sono delta pubblicati il 1° del mese dopo, quindi il mese in corso ha uno o due giorni di dati._
+
 | | |
 |---|---|
-| CIG pubblicati nel mese | **3.746** |
-| **importo mediano** di un bando | **16.397 €** |
-| quota di **affidamenti diretti** | **96,5%** (3.615 su 3.746) |
-| gare con procedura aperta | 1,4% |
-| bandi oltre i 50 milioni | 3 (0,1%) |
+| CIG pubblicati nel mese | **139.931** |
+| **importo mediano** di un bando | **17.118 €** |
+| quota di **affidamenti diretti** | **87,9%** (123.037 su 139.931) |
+| gare con procedura aperta | 3,6% |
+| bandi oltre i 50 milioni | 912 (0,7%) |
 
 ## Come sono fatti i bandi del mese
 
 | classe di importo | CIG | quota |
 |---|---|---|
-| fino a 40 mila | 2.904 | 77,5% |
-| 40-150 mila | 741 | 19,8% |
-| 150-500 mila | 72 | 1,9% |
-| 0,5-1 milione | 10 | 0,3% |
-| 1-5 milioni | 12 | 0,3% |
-| 5-50 milioni | 4 | 0,1% |
-| oltre 50 milioni | 3 | 0,1% |
+| fino a 40 mila | 98.949 | 70,7% |
+| 40-150 mila | 25.053 | 17,9% |
+| 150-500 mila | 6.726 | 4,8% |
+| 0,5-1 milione | 2.881 | 2,1% |
+| 1-5 milioni | 3.025 | 2,2% |
+| 5-50 milioni | 1.925 | 1,4% |
+| oltre 50 milioni | 912 | 0,7% |
 
 ## Mese per mese
 

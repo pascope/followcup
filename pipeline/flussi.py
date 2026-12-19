@@ -117,9 +117,13 @@ def cig_per_pubblicazione(finestra: list):
     """
     cache = FONTI / "anac" / "_cig_per_mese.json"
     stato = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else {"file": [], "mesi": {}}
+    ultimi = dict(stato.get("ultimi", {}))        # per mese: l'ultimo giorno con dati
     gia_letti = set(stato.get("file", []))
     elenco = sorted(FONTI.glob("anac/cig_*.zip"))
     nuovi = [p for p in elenco if p.name not in gia_letti]
+    if "ultimi" not in stato:                     # cache vecchia: si rilegge, per avere le date
+        nuovi = elenco
+        stato["mesi"] = {}
     conta = defaultdict(int, stato.get("mesi", {}))
 
     if nuovi:
@@ -145,6 +149,9 @@ def cig_per_pubblicazione(finestra: list):
                             m = (r[i_pub] or "")[:7]
                             if m:
                                 conta[m] += 1
+                                giorno = (r[i_pub] or "")[:10]
+                                if giorno > ultimi.get(m, ""):
+                                    ultimi[m] = giorno
                             letti += 1
                     print("      %2d/%2d %s: %d CIG nuovi" % (i, len(nuovi), percorso.name, letti), flush=True)
             except Exception as e:  # noqa: BLE001
@@ -152,7 +159,8 @@ def cig_per_pubblicazione(finestra: list):
                 continue
             stato.setdefault("file", []).append(percorso.name)
         cache.write_text(json.dumps({"file": sorted(set(stato.get("file", []))),
-                                     "mesi": dict(sorted(conta.items()))},
+                                     "mesi": dict(sorted(conta.items())),
+                                     "ultimi": dict(sorted(ultimi.items()))},
                                     ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     else:
         print("   nessun file ANAC nuovo (cache del %s)" % ", ".join(stato.get("file", [])[-1:]))
@@ -242,7 +250,7 @@ def sal_per_mese(finestra: list):
     return {"sal": dict(sal), "certificato": dict(certificato)}
 
 
-def bollettino(mese: str, flussi: dict, finestra: list) -> Path:
+def bollettino(mese: str, flussi: dict, finestra: list, copertura: dict = None) -> Path:
     righe = []
     righe.append("# Flussi CUP — mesi %s → %s" % (finestra[0], finestra[-1]))
     righe.append("")
@@ -277,6 +285,12 @@ def bollettino(mese: str, flussi: dict, finestra: list) -> Path:
     ultimo = finestra[-1]
     righe.append("## L'ultimo mese (%s)" % ultimo)
     righe.append("")
+    copertura = copertura or {}
+    if copertura.get(ultimo):
+        righe.append("_I dati di questo mese arrivano al **%s**: i file ANAC sono delta pubblicati "
+                     "il 1° del mese dopo, quindi il mese in corso ha pochi giorni. Il primo mese "
+                     "pieno è il precedente._" % copertura[ultimo])
+        righe.append("")
     if con_perimetri:
         righe.append("- **CUP generati**: %s in Italia, di cui %s nei nostri tre perimetri" % (
             it(flussi["cup_generati"].get(ultimo, 0)), it(flussi["cup_generati_perimetri"].get(ultimo, 0))))
@@ -311,6 +325,13 @@ def main() -> int:
     flussi = {"cup_generati": nazionali, "cup_generati_perimetri": cup_generati(set(finestra))}
     print("CIG pubblicati per mese (file ANAC in fonti/anac)…")
     flussi["cig"] = cig_per_pubblicazione(set(finestra))
+    # fino a che giorno arrivano davvero i dati dell'ultimo mese: i file ANAC sono delta
+    # pubblicati il 1° del mese dopo, quindi il mese in corso ha uno o due giorni di dati
+    cache_cig = FONTI / "anac" / "_cig_per_mese.json"
+    copertura = {}
+    if cache_cig.exists():
+        ultimi = json.loads(cache_cig.read_text(encoding="utf-8")).get("ultimi", {})
+        copertura = {m: ultimi.get(m) for m in finestra if ultimi.get(m)}
     print("aggiudicazioni per mese (dataset ANAC «aggiudicazioni»)…")
     conta_agg, importi_agg = aggiudicazioni_per_mese(set(finestra))
     flussi["gare_aggiudicate"] = conta_agg
@@ -323,11 +344,12 @@ def main() -> int:
 
     istantanea = ISTANTANEE / args.mese / "flussi.json"
     istantanea.parent.mkdir(parents=True, exist_ok=True)
-    istantanea.write_text(json.dumps({"mese": args.mese, "finestra": finestra, "flussi": flussi},
+    istantanea.write_text(json.dumps({"mese": args.mese, "finestra": finestra, "flussi": flussi,
+                                      "copertura_cig": copertura},
                                      ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("istantanea scritta:", istantanea)
 
-    uscita = bollettino(args.mese, flussi, finestra)
+    uscita = bollettino(args.mese, flussi, finestra, copertura)
     print("\n" + uscita.read_text(encoding="utf-8"))
     return 0
 

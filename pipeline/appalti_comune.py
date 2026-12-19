@@ -14,6 +14,7 @@ Uso: python appalti_comune.py [--mese 2026-12] [--mesi 6] [--quanti 30]
 Scrive `istantanee/AAAAMM/appalti.json` e `bollettini/AAAAMM-appalti.md`.
 """
 import argparse
+import calendar
 import csv
 import io
 import json
@@ -145,6 +146,7 @@ def leggi_cig(finestra_mesi: int) -> dict:
                     "plausibile": 0 < importo <= IMPORTO_MASSIMO,
                     "tipo": (r.get("tipo_scelta_contraente") or "").strip(),
                     "mese": (r.get("data_pubblicazione") or "").strip()[:7],
+                    "giorno": (r.get("data_pubblicazione") or "").strip()[:10],
                 }
         z.close()
     return fuori, [p.stem.replace("cig_", "") for p in file_mensili]
@@ -167,7 +169,8 @@ def main() -> int:
 
     per_mese = defaultdict(lambda: {"cig": 0, "importo": 0.0, "diretti": 0, "diretti_importo": 0.0,
                                     "aperti": 0, "senza_luogo": 0, "fuori_misura": 0,
-                                    "importi": [], "grandi": 0, "classi": defaultdict(int)})
+                                    "importi": [], "grandi": 0, "classi": defaultdict(int),
+                                    "giorni": set(), "ultimo_giorno": ""})
     per_procedura = defaultdict(lambda: {"cig": 0, "importo": 0.0})
     per_comune = defaultdict(lambda: defaultdict(lambda: {"cig": 0, "importi": [], "diretti": 0}))
 
@@ -175,6 +178,10 @@ def main() -> int:
         mese = voce["mese"] or "n.d."
         m = per_mese[mese]
         m["cig"] += 1
+        if voce["giorno"]:
+            m["giorni"].add(voce["giorno"])
+            if voce["giorno"] > m["ultimo_giorno"]:
+                m["ultimo_giorno"] = voce["giorno"]
         if voce["plausibile"]:
             m["importo"] += voce["importo"]
             m["importi"].append(voce["importo"])
@@ -211,10 +218,21 @@ def main() -> int:
             m0, a = 12, a - 1
         mesi_indietro -= 1
     soglia = "%04d-%02d" % (a, m0)
+    def giorni_del_mese(etichetta: str) -> int:
+        try:
+            a, m = (int(x) for x in etichetta.split("-"))
+            return calendar.monthrange(a, m)[1]
+        except Exception:  # noqa: BLE001
+            return 30
+
     serie = []
     for mese in sorted(k for k in per_mese if k != "n.d." and k >= soglia):
         m = per_mese[mese]
+        copertura = m["ultimo_giorno"] or None
+        in_corso = bool(copertura) and int(copertura[8:10]) < giorni_del_mese(mese)
         serie.append({"mese": mese, "cig": m["cig"], "importo": round(m["importo"], 2),
+                      "copertura": copertura, "giorni_con_dati": len(m["giorni"]),
+                      "in_corso": in_corso,
                       "importo_mediano": round(mediana(m["importi"]), 2),
                       "importi_fuori_misura": m["fuori_misura"],
                       "bandi_oltre_50_milioni": m["grandi"],
@@ -227,10 +245,16 @@ def main() -> int:
                       "senza_luogo": m["senza_luogo"],
                       "quota_senza_luogo": quota(m["senza_luogo"], m["cig"])})
 
+    # il mese di riferimento dei titoli è l'ultimo **chiuso**: l'ultimo file ANAC arriva al 1° del
+    # mese dopo, quindi il mese in corso ha uno o due giorni di dati e non è confrontabile
+    pieni = [x["mese"] for x in serie if not x["in_corso"]]
+    mese_pieno = pieni[-1] if pieni else (serie[-1]["mese"] if serie else args.mese)
+    parziale = next((x for x in serie if x["mese"] == args.mese and x["in_corso"]), None)
+
     # la classifica si fa sul mese **chiuso**: il mese in corso è incompleto e i salti li fa un
     # singolo bando grande (a dicembre bastavano 17 bandi a Cremona per andare in testa)
     mesi_serie = [x["mese"] for x in serie]
-    mese_classifica = mesi_serie[-2] if len(mesi_serie) >= 2 else args.mese
+    mese_classifica = mese_pieno if mese_pieno in mesi_serie else (mesi_serie[-1] if mesi_serie else args.mese)
     classifica, sconosciuti = [], 0
     for codice, c in per_comune.get(mese_classifica, {}).items():
         info = comuni.get(codice)
@@ -250,6 +274,9 @@ def main() -> int:
 
     uscita = {
         "mese": args.mese,
+        "mese_pieno": mese_pieno,
+        "mese_in_corso": ({"mese": parziale["mese"], "copertura": parziale["copertura"],
+                           "cig": parziale["cig"]} if parziale else None),
         "generato_il": date.today().isoformat(),
         "fonti": {"bandi": "ANAC — file mensili dei CIG (luogo_istat, tipo_scelta_contraente, importo)",
                   "comuni": "ISTAT — POSAS 2024 (codice, nome, popolazione)",
@@ -288,8 +315,10 @@ def bollettino(dati: dict) -> str:
              "volta sola, nel mese in cui è stato pubblicato.*"
              % (dati["generato_il"], dati["fonti"]["file_letti"][0], dati["fonti"]["file_letti"][-1]), "",
              "## Il mese, in quattro numeri", ""]
-    mese_voce = next((x for x in dati["serie_nazionale"] if x["mese"] == dati["mese"]), None)
+    mese_voce = next((x for x in dati["serie_nazionale"] if x["mese"] == dati.get("mese_pieno")), None)
     if mese_voce:
+        righe += ["_Mese di riferimento: **%s** (l'ultimo chiuso). I file ANAC sono delta pubblicati "
+                  "il 1° del mese dopo, quindi il mese in corso ha uno o due giorni di dati._" % dati["mese_pieno"], ""]
         righe += ["| | |", "|---|---|",
                   "| CIG pubblicati nel mese | **%s** |" % it(mese_voce["cig"]),
                   "| **importo mediano** di un bando | **%s €** |" % it(mese_voce["importo_mediano"]),

@@ -264,7 +264,12 @@ def pagina(mese: str) -> str:
     sent = carica(CFG.istantanee / mese / "sentinelle.json") or {}
 
     serie = appalti.get("serie_nazionale") or []
-    mese_voce = next((x for x in serie if x["mese"] == mese), None)
+    # il mese dei titoli è l'ultimo **chiuso**: i file ANAC sono delta pubblicati il 1° del mese
+    # dopo, quindi il mese in corso ha uno o due giorni di dati (a dicembre: il 1° dicembre)
+    mese_pieno = appalti.get("mese_pieno") or mese
+    parziale = appalti.get("mese_in_corso") or None
+    mese_voce = next((x for x in serie if x["mese"] == mese_pieno), None)
+    etichetta_mese = mese_in_parole(mese_pieno)
     t_pnrr = pnrr.get("totale") or {}
     c_vince = vince.get("concentrazione") or {}
 
@@ -279,24 +284,26 @@ def pagina(mese: str) -> str:
          "<style>%s</style>" % CSS, "</head>", "<body>"]
 
     p.append('<div class="console-bar"><span class="console-wordmark">FollowCUP</span>'
-             '<span class="console-section">numeri · %s</span></div>' % mese_in_parole(mese))
+             '<span class="console-section">numeri · al %s</span></div>'
+             % date.today().strftime("%d/%m/%Y"))
 
     # ---------------------------------------------------------------- testata
     p.append('<header class="hero"><div class="dentro">')
     p.append('<p class="occhiello">I numeri, mese per mese</p>')
-    p.append("<h1>Quello che i dati aperti dicono.<em>%s</em></h1>" % mese_in_parole(mese))
+    p.append("<h1>Quello che i dati aperti dicono.<em>dati al %s</em></h1>"
+             % date.today().strftime("%d/%m/%Y"))
     p.append('<p class="sotto">Appalti, PNRR, aggiudicatari: tutto da fonti pubbliche, lette dai nostri '
              'script e passate da 26 controlli prima di essere pubblicate. Ogni numero ha accanto '
              'che cosa vuol dire e che cosa no.</p>')
     p.append('<div class="agganci">')
     if mese_voce:
-        p.append('<a class="aggancio" href="#appalti"><span>appalti</span><strong>%s €</strong>'
-                 '<em>il bando tipico del mese</em></a>' % it(mese_voce["importo_mediano"]))
-        p.append('<a class="aggancio" href="#appalti"><span>affidamenti diretti</span><strong>%s %%</strong>'
+        p.append('<a class="aggancio" href="#appalti"><span>appalti · %s</span><strong>%s €</strong>'
+                 '<em>il bando tipico</em></a>' % (etichetta_mese, it(mese_voce["importo_mediano"])))
+        p.append('<a class="aggancio" href="#appalti"><span>affidamenti diretti</span><strong>%s%%</strong>'
                  '<em>dei bandi pubblicati</em></a>' % it(mese_voce["quota_affidamenti_diretti"], 1))
     if t_pnrr:
         p.append('<a class="aggancio" href="#pnrr"><span>PNRR pagato</span><strong>%s</strong>'
-                 '<em>%s %% del finanziato</em></a>'
+                 '<em>%s%% del finanziato</em></a>'
                  % (milioni(t_pnrr.get("pagato")), it(pnrr.get("totale_quota_pagata"), 1)))
     if c_vince:
         p.append('<a class="aggancio" href="#vince"><span>chi vince</span><strong>%s %%</strong>'
@@ -310,12 +317,15 @@ def pagina(mese: str) -> str:
     # ---------------------------------------------------------------- appalti
     if mese_voce:
         corpo = [verdetto(
-            "Il bando tipico vale <b>%s euro</b>, e %s su cento sono <b>affidamenti diretti</b>."
-            % (it(mese_voce["importo_mediano"]), it(mese_voce["quota_affidamenti_diretti"], 0)),
-            "Su %s CIG pubblicati nel mese: %s senza gara, %s per cento con procedura aperta. "
-            "Il mese in corso è parziale."
-            % (it(mese_voce["cig"]), it(mese_voce["affidamenti_diretti"]),
-               it(mese_voce["quota_gare_aperte"], 1)))]
+            "Il bando tipico vale <b>%s euro</b>, e il <b>%s%%</b> dei bandi è affidamento diretto."
+            % (it(mese_voce["importo_mediano"]), it(mese_voce["quota_affidamenti_diretti"], 1)),
+            "Nel mese chiuso di %s: %s CIG pubblicati, di cui %s senza gara; con procedura aperta "
+            "solo il %s%%.%s"
+            % (etichetta_mese, it(mese_voce["cig"]), it(mese_voce["affidamenti_diretti"]),
+               it(mese_voce["quota_gare_aperte"], 1),
+               (" Il mese in corso (%s) ha per ora %s CIG: i dati arrivano al %s."
+                % (mese_in_parole(parziale["mese"]), it(parziale["cig"]), parziale["copertura"]))
+               if parziale else ""))]
         corpo.append('<div class="colonne">')
         corpo.append(numero("CIG pubblicati", it(mese_voce["cig"]), "nel mese"))
         corpo.append(numero("importo mediano", it(mese_voce["importo_mediano"]) + " €", "metà dei bandi sta sotto"))
@@ -362,9 +372,9 @@ def pagina(mese: str) -> str:
     # ---------------------------------------------------------------- PNRR
     if pnrr.get("missioni"):
         corpo = [verdetto(
-            "Su <b>%s</b> finanziati dal PNRR ne sono pagati <b>%s</b>: il %s per cento."
+            "Su <b>%s</b> finanziati dal PNRR ne sono pagati <b>%s</b>: il <b>%s%%</b>."
             % (milioni(t_pnrr.get("finanziamento_pnrr")), milioni(t_pnrr.get("pagato")),
-               it(pnrr.get("totale_quota_pagata"), 0)),
+               it(pnrr.get("totale_quota_pagata"), 1)),
             "%s progetti in %d missioni. %s hanno già passato la data di fine prevista senza una "
             "data effettiva." % (it(t_pnrr.get("cup")), len(pnrr["missioni"]), it(t_pnrr.get("scaduti"))))]
         corpo.append('<div class="colonne">')
@@ -397,8 +407,8 @@ def pagina(mese: str) -> str:
     if vince.get("imprese"):
         prima = (vince.get("primi") or [{}])[0]
         corpo = [verdetto(
-            "Il <b>%s per cento</b> delle imprese ha vinto un solo CIG; le prime cento prendono il "
-            "<b>%s per cento</b> dei contratti."
+            "Il <b>%s%%</b> delle imprese ha vinto un solo CIG; le prime cento prendono il "
+            "<b>%s%%</b> dei contratti."
             % (it(c_vince.get("quota_imprese_con_un_solo_cig"), 0), it(c_vince["primi_100"]["quota"], 0)),
             "%s imprese su %s CIG aggiudicati. In testa %s: %s CIG vinti, importo mediano %s euro."
             % (it(vince["imprese"]), it(vince["cig_aggiudicati"]),
@@ -434,9 +444,9 @@ def pagina(mese: str) -> str:
         agg = qualita.get("aggiudicazioni") or {}
         ultimo = qualita["mesi"][-1]
         corpo = [verdetto(
-            "Nel file di %s, <b>%s righe su cento</b> sono ripetute: lo stesso CIG scritto più volte."
+            "Nel file di %s, il <b>%s%%</b> delle righe è ripetuto: lo stesso CIG scritto più volte."
             % (ultimo["mese"], it(100 * ultimo["righe_ripetute"] / (ultimo["righe"] or 1), 1)),
-            "E il %s per cento dei CIG di quel mese era già comparso in un altro file: dal 2026 i file "
+            "E il %s%% dei CIG di quel mese era già comparso in un altro file: dal 2026 i file "
             "sono delta. Chi somma i mesi senza togliere i doppioni gonfia i numeri."
             % it(100 * ultimo["gia_visti_altrove"] / (ultimo["cig_distinti"] or 1), 1))]
         corpo.append('<div class="colonne">')
@@ -467,13 +477,20 @@ def pagina(mese: str) -> str:
     f = flussi.get("flussi") or {}
     finestra = flussi.get("finestra") or []
     if finestra:
-        ultimo = finestra[-1]
+        copertura = flussi.get("copertura_cig") or {}
+        chiusi = [m for m in finestra if copertura.get(m) and int(copertura[m][8:10]) >= 28]
+        ultimo = chiusi[-1] if chiusi else finestra[-1]
+        in_corso = finestra[-1] if finestra[-1] != ultimo else None
         corpo = [verdetto(
-            "Nel mese sono stati pubblicati <b>%s CIG</b> e <b>%s CUP</b> nuovi in tutta Italia."
-            % (it(f.get("cig", {}).get(ultimo, 0)), it(f.get("cup_generati", {}).get(ultimo, 0))),
-            "Flussi, non giacenze: quello che nasce nel mese. Gare aggiudicate: %s, per %s."
+            "In %s sono stati pubblicati <b>%s CIG</b> e <b>%s CUP</b> nuovi in tutta Italia."
+            % (mese_in_parole(ultimo), it(f.get("cig", {}).get(ultimo, 0)),
+               it(f.get("cup_generati", {}).get(ultimo, 0))),
+            "Flussi, non giacenze: quello che nasce nel mese. Gare aggiudicate: %s, per %s.%s"
             % (it(f.get("gare_aggiudicate", {}).get(ultimo, 0)),
-               milioni(f.get("importo_aggiudicato", {}).get(ultimo, 0))))]
+               milioni(f.get("importo_aggiudicato", {}).get(ultimo, 0)),
+               (" Il mese in corso (%s) ha per ora %s CIG: i file ANAC arrivano al %s."
+                % (mese_in_parole(in_corso), it(f.get("cig", {}).get(in_corso, 0)),
+                   copertura.get(in_corso) or "n.d.")) if in_corso else ""))]
         corpo.append(grafico([(m[5:], f.get("cig", {}).get(m, 0)) for m in finestra]))
         righe = [[m, it(f.get("cup_generati", {}).get(m, 0)), it(f.get("cig", {}).get(m, 0)),
                   it(f.get("gare_aggiudicate", {}).get(m, 0)),
