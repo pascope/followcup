@@ -136,10 +136,12 @@ numeri si possono dire.
   di monitoraggio dell'ufficio: di quello c'è solo il totale del perimetro, con la provenienza scritta.
 - `pipeline/validatori.py` con `prova_validatori.py` — i controlli e le loro 14 prove: un controllo
   rosso blocca il bollettino, e le prove dicono che i controlli prendono davvero gli errori.
-- **Si rinnova da solo**: `.github/workflows/rinnovo-mensile.yml` parte il 5 di ogni mese, chiede
-  alle fonti se sono cambiate (byte trasferiti e data di modifica: si riscarica solo quello che è
-  cambiato), rifà indici, numeri e bollettino, e apre una pull request con il mese nuovo — che si
-  guarda prima di approvare. Se un controllo è rosso non propone niente.
+- **Si rinnova da solo**: `.github/workflows/rinnovo-mensile.yml` è il turno di riserva del rinnovo
+  mensile. Il 6 di ogni mese guarda se il mese è già pubblicato qui (lo produce il computer, il 5
+  alle 18:00, con la sua pianificazione) e, se non c'è, lo fa lui: chiede alle fonti se sono cambiate
+  (byte trasferiti e data di modifica: si riscarica solo quello che è cambiato), rifà indici, numeri
+  e bollettino, e apre una pull request con il mese nuovo — che si guarda prima di approvare. Se un
+  controllo è rosso non propone niente.
 - La libreria `FollowCUP` qui sopra (il confronto per singolo CUP) resta **privata**, come detto
   sopra: quello che è pubblico è la demo e questo monitoraggio mensile.
 

@@ -32,16 +32,19 @@ tutti i percorsi sono relativi a questa cartella.
 
 ## Si rinnova da solo, ogni mese
 
-`.github/workflows/rinnovo-mensile.yml` fa partire il ciclo **il 5 di ogni mese**: `scarica_tutte.py
---rinnovo` (domanda al server per ogni fonte: se la firma — byte trasferiti e data di modifica —
-non è cambiata non si scarica niente, se è cambiata si riscarica solo quello), poi
-`costruisci_indici.py`, sentinelle, istantanea, flussi, validatori, bollettino. Se tutto va bene
-apre una **pull request** con i numeri del mese: si guarda e si approva. Se un controllo è rosso il
-bollettino non viene scritto e il lavoro fallisce, quindi non arriva nessuna proposta. Si può
-lanciare a mano da Actions → «Rinnovo mensile dei dati» → *Run workflow*.
+`.github/workflows/rinnovo-mensile.yml` è il **turno di riserva** del rinnovo: il 6 di ogni mese
+alle 5:00 UTC guarda se il mese è già pubblicato qui (lo fa il computer il 5 alle 18:00, con la sua
+pianificazione) e, se non c'è, lo fa lui. Cioè: `scarica_tutte.py --rinnovo` (domanda al server per
+ogni fonte: se la firma — byte trasferiti e data di modifica — non è cambiata non si scarica
+niente, se è cambiata si riscarica solo quello), poi `costruisci_indici.py`, sentinelle, istantanea,
+flussi, validatori, bollettino. Se tutto va bene apre una **pull request** con i numeri del mese: si
+guarda e si approva. Se un controllo è rosso il bollettino non viene scritto e il lavoro fallisce,
+quindi non arriva nessuna proposta.
 
-Il rinnovo non riscarica per forza: la prima volta registra la firma di ogni file senza scaricare
-nulla, e dai mesi dopo scarica solo ciò che è cambiato. L'esito sta in `fonti/novita.json`.
+Si può lanciare a mano da Actions → «Rinnovo mensile dei dati» → *Run workflow* (l'opzione «forza»
+rifà il mese anche se è già pubblicato). Il rinnovo non riscarica per forza: la prima volta registra
+la firma di ogni file senza scaricare nulla, e dai mesi dopo scarica solo ciò che è cambiato.
+L'esito sta in `fonti/novita.json`.
 
 ## Le fonti (tutte pubbliche)
 

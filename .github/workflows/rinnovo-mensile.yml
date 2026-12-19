@@ -1,13 +1,27 @@
 name: Rinnovo mensile dei dati
 
-# Il 5 di ogni mese, alle 6:20 UTC: scarica le fonti (solo quelle cambiate), ricostruisce gli
-# indici, rifà i numeri del mese e il bollettino, e propone il risultato con una pull request.
-# Si può lanciare anche a mano da Actions -> «Rinnovo mensile dei dati» -> Run workflow.
+# Due turni, uno di riserva.
+#
+#   il 5 di ogni mese alle 18:00 lo fa il computer (CUP\PIPELINE\rinnovo_mensile.ps1), che poi
+#   pubblica qui il mese nuovo;
+#   il 6 alle 5:00 UTC (le 6:00 italiane) questo lavoro guarda se il mese è già pubblicato:
+#   se c'è non fa niente, se non c'è — perché il computer era spento — lo fa lui.
+#
+# In tutti e due i casi il risultato arriva come pull request: si guarda e si approva. Se un
+# controllo è rosso il bollettino non viene scritto, il lavoro fallisce e non arriva niente.
+#
+# A mano: Actions -> «Rinnovo mensile dei dati» -> Run workflow (con «forza» rifà il mese anche
+# se è già pubblicato).
 
 on:
   schedule:
-    - cron: "20 6 5 * *"
+    - cron: "0 5 6 * *"
   workflow_dispatch:
+    inputs:
+      forza:
+        description: "Rifai il mese anche se è già pubblicato"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,35 +39,58 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Dipendenze
-        run: pip install -r pipeline/requirements.txt
-
       - name: Mese di lavoro
         id: mese
         run: echo "mese=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
 
+      - name: "0. Il mese l'ha già fatto il computer?"
+        id: controllo
+        env:
+          MESE: ${{ steps.mese.outputs.mese }}
+          FORZA: ${{ inputs.forza }}
+        run: |
+          if [ -f "pipeline/istantanee/$MESE/sintesi.json" ] && [ "$FORZA" != "true" ]; then
+            echo "fatto=si" >> "$GITHUB_OUTPUT"
+            echo "Il mese $MESE è già pubblicato (l'ha fatto il rinnovo sul computer): non rifaccio niente."
+          else
+            echo "fatto=no" >> "$GITHUB_OUTPUT"
+            echo "Il mese $MESE non c'è: lo faccio qui."
+          fi
+
+      - name: Dipendenze
+        if: steps.controllo.outputs.fatto != 'si'
+        run: pip install -r pipeline/requirements.txt
+
       - name: "1. Fonti: si chiede al server che cosa è cambiato"
+        if: steps.controllo.outputs.fatto != 'si'
         run: python pipeline/scarica_tutte.py --rinnovo
 
       - name: "2. Indici (CUP→CIG e archivio dei bandi)"
+        if: steps.controllo.outputs.fatto != 'si'
         run: python pipeline/costruisci_indici.py
 
       - name: "3. Sentinelle: che cosa dichiarano le fonti"
+        if: steps.controllo.outputs.fatto != 'si'
         run: python pipeline/ciclo_mensile.py --sentinelle --mese ${{ steps.mese.outputs.mese }}
 
       - name: "4. I numeri del mese"
+        if: steps.controllo.outputs.fatto != 'si'
         run: python pipeline/ciclo_mensile.py --istantanea --mese ${{ steps.mese.outputs.mese }}
 
       - name: "5. I flussi dell'anno"
+        if: steps.controllo.outputs.fatto != 'si'
         run: python pipeline/flussi.py --mesi 12 --mese ${{ steps.mese.outputs.mese }}
 
       - name: "6. Validatori e bollettino (si ferma se un controllo è rosso)"
+        if: steps.controllo.outputs.fatto != 'si'
         run: python pipeline/ciclo_mensile.py --bollettino --mese ${{ steps.mese.outputs.mese }}
 
-      - name: "7. Cosa è cambiato nelle fonti"
+      - name: "7. Che cosa è cambiato nelle fonti"
+        if: steps.controllo.outputs.fatto != 'si'
         run: cat pipeline/fonti/novita.json
 
       - name: "8. Proposta: una pull request con i numeri nuovi"
+        if: steps.controllo.outputs.fatto != 'si'
         env:
           GH_TOKEN: ${{ github.token }}
           MESE: ${{ steps.mese.outputs.mese }}
@@ -70,7 +107,7 @@ jobs:
           git commit -m "Rinnovo mensile $MESE: fonti, numeri e bollettino"
           git push origin HEAD
           corpo=$(printf '%s\n' \
-            "Rinnovo automatico del $MESE." "" \
-            "Controlli: 17 (vedi pipeline/istantanee/$MESE/validazione.json). Se uno era rosso il bollettino non è stato scritto e questo lavoro sarebbe fallito." "" \
-            "Che cosa è cambiato nelle fonti: \`pipeline/fonti/novita.json\` (non committato: riguarda i file scaricati).")
+            "Rinnovo del $MESE fatto dal controllo automatico: il computer non aveva pubblicato il mese." "" \
+            "Controlli: 17, esito in \`pipeline/istantanee/$MESE/validazione.json\`. Se uno era rosso il bollettino non sarebbe stato scritto e questo lavoro sarebbe fallito." "" \
+            "Numeri del mese: \`pipeline/istantanee/$MESE/sintesi.json\`; confronto con il mese prima e bollettino in \`pipeline/bollettini/$MESE-bollettino.md\`.")
           gh pr create --title "Rinnovo mensile $MESE" --body "$corpo" --base main --head rinnovo-$MESE
