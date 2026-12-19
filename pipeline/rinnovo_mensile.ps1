@@ -74,6 +74,7 @@ if (-not (Esegui "segnali incrociati" @("segnali.py", "--mese", $Mese))) { exit 
 if (-not (Esegui "aste mese per mese" @("aste.py", "--mese", $Mese))) { exit 1 }
 if (-not (Esegui "mappa delle fonti" @("mappa_fonti.py", "--mese", $Mese))) { exit 1 }
 if (-not (Esegui "validatori e bollettino" @("ciclo_mensile.py", "--bollettino", "--mese", $Mese))) { exit 1 }
+if (-not (Esegui "pagina pubblica del monitoraggio" @("pagina_monitoraggio.py", "--mese", $Mese))) { exit 1 }
 
 # 4. si mette da parte: il repository privato ha il gancio che rifà la suite dei test
 if (-not $SoloProva) {

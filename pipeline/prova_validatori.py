@@ -207,6 +207,89 @@ def main() -> int:
                  livello(esiti, "cup_generati_coerenti"), V.OK))
         tutti.append(bene)
 
+    # 15. segnali: un conteggio impossibile (più CUP senza gara dei CUP del perimetro)
+    def segnali_impossibili(cartella: Path):
+        (cartella / MESE).mkdir(parents=True, exist_ok=True)
+        misure = {}
+        for e in V.MISURE:
+            misure[e] = {"cup": 100, "cig": 10,
+                         "senza_gara": {"cup": 90, "quota": 90.0, "per_regione": {}},
+                         "gara_senza_esito": {"cup": 30, "quota": 30.0, "per_regione": {}},
+                         "sal_senza_pagamenti": {"cup": 0, "quota": 0.0, "per_regione": {}},
+                         "aggiudicato_senza_sal": {"cig": 1, "quota": 10.0, "cig_aggiudicati": 10},
+                         "costo_diverso": {"cup": 0, "confrontabili": 0, "primi": []},
+                         "assente_da_opencup": {"cup": 0, "quota": 0.0}}
+        (cartella / MESE / "segnali.json").write_text(
+            json.dumps({"mese": MESE, "misure": misure}), encoding="utf-8")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        cartella = Path(tmp)
+        segnali_impossibili(cartella)
+        scrivi(cartella, buona(), flussi_buoni())
+        esiti = esegui(cartella)
+        bene = livello(esiti, "segnali_coerenti") == V.ROSSO
+        print("   [%-7s] %-42s segnali_coerenti: %s (atteso %s)"
+              % ("ok" if bene else "FALLITO", "segnali con conteggi impossibili",
+                 livello(esiti, "segnali_coerenti"), V.ROSSO))
+        tutti.append(bene)
+
+    # 16. aste: coppie in numero maggiore dei CIG del perimetro
+    def aste_impossibili(cartella: Path):
+        (cartella / MESE).mkdir(parents=True, exist_ok=True)
+        misure = {}
+        for e in V.MISURE:
+            misure[e] = {"cig": 10, "coppie": 25, "quota_coppie": 250.0,
+                         "base_asta": 1000.0, "aggiudicato": 900.0,
+                         "ribasso_medio": 10.0, "ribasso_mediano": 0.0,
+                         "serie_mensile": [{"mese": "2026-01", "coppie": 25}]}
+        (cartella / MESE / "aste.json").write_text(
+            json.dumps({"mese": MESE, "misure": misure}), encoding="utf-8")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        cartella = Path(tmp)
+        aste_impossibili(cartella)
+        scrivi(cartella, buona(), flussi_buoni())
+        esiti = esegui(cartella)
+        bene = livello(esiti, "aste_coerenti") == V.ROSSO
+        print("   [%-7s] %-42s aste_coerenti: %s (atteso %s)"
+              % ("ok" if bene else "FALLITO", "più coppie che CIG",
+                 livello(esiti, "aste_coerenti"), V.ROSSO))
+        tutti.append(bene)
+
+    # 17. aste: un ribasso medio fuori scala (per esempio un importo letto male)
+    with tempfile.TemporaryDirectory() as tmp:
+        cartella = Path(tmp)
+        aste_impossibili(cartella)
+        dati = json.loads((cartella / MESE / "aste.json").read_text(encoding="utf-8"))
+        for e in dati["misure"]:
+            dati["misure"][e].update({"coppie": 5, "ribasso_medio": 180.0})
+        (cartella / MESE / "aste.json").write_text(json.dumps(dati), encoding="utf-8")
+        scrivi(cartella, buona(), flussi_buoni())
+        esiti = esegui(cartella)
+        bene = livello(esiti, "aste_coerenti") == V.ROSSO
+        print("   [%-7s] %-42s aste_coerenti: %s (atteso %s)"
+              % ("ok" if bene else "FALLITO", "ribasso medio fuori scala",
+                 livello(esiti, "aste_coerenti"), V.ROSSO))
+        tutti.append(bene)
+
+    # 18. la mappa delle fonti che non torna con il catalogo
+    with tempfile.TemporaryDirectory() as tmp:
+        cartella = Path(tmp)
+        vecchio = (V.PIPE / "MAPPA_FONTI.md")
+        finta = cartella / "MAPPA_FONTI.md"
+        finta.write_text("# Mappa delle fonti\n\n## Le fonti in locale (7 file, 1.0 GB)\n", encoding="utf-8")
+        vero_pipe = V.PIPE
+        V.PIPE = cartella
+        try:
+            esiti = V.controlla_pipeline(MESE)
+        finally:
+            V.PIPE = vero_pipe
+        bene = livello(esiti, "mappa_fonti_allineata") == V.ATTENZIONE
+        print("   [%-7s] %-42s mappa_fonti_allineata: %s (atteso %s)"
+              % ("ok" if bene else "FALLITO", "mappa con un numero di file sbagliato",
+                 livello(esiti, "mappa_fonti_allineata"), V.ATTENZIONE))
+        tutti.append(bene)
+
     print()
     print("%d prove su %d passate" % (sum(1 for x in tutti if x), len(tutti)))
     return 0 if all(tutti) else 1

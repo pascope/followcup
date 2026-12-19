@@ -152,6 +152,14 @@ numeri si possono dire.
 - La libreria `FollowCUP` qui sopra (il confronto per singolo CUP) resta **privata**, come detto
   sopra: quello che è pubblico è la demo e questo monitoraggio mensile.
 
+### La pagina del monitoraggio
+
+**https://pascope.github.io/followcup/monitoraggio.html** — i numeri del mese in una pagina che
+si legge: le tre misure, che cosa è cambiato dal mese prima, i flussi con il grafico dei CIG
+pubblicati mese per mese, i segnali incrociati, il bando e l'aggiudicazione. La genera
+`pipeline/pagina_monitoraggio.py` dai JSON del mese: niente JavaScript, niente librerie esterne, si
+apre anche da sola. Il collegamento c'è anche dalla pagina della demo.
+
 ### Le quattro cose che produce ogni mese
 
 Oltre al bollettino, il rinnovo lascia quattro prodotti. Ognuno ha il suo script, il suo file e i
