@@ -142,6 +142,12 @@ numeri si possono dire.
   (byte trasferiti e data di modifica: si riscarica solo quello che è cambiato), rifà indici, numeri
   e bollettino, e apre una pull request con il mese nuovo — che si guarda prima di approvare. Se un
   controllo è rosso non propone niente.
+- **Il turno del computer** sta in `pipeline/rinnovo_mensile.ps1` e `pipeline/pianifica_mensile.ps1`:
+  orchestrazione con registro per mese, stop al primo passo che fallisce, prova a vuoto
+  (`-SoloProva`), registrazione in Utilità di pianificazione con trigger mensile e recupero se il
+  computer era spento. Sono script di Windows e il controllo automatico `pipeline-windows` li esegue
+  in sola lettura su `windows-latest` a ogni push. Accanto c'è `confronta_istantanee.py`, che
+  confronta due istantanee campo per campo.
 - La libreria `FollowCUP` qui sopra (il confronto per singolo CUP) resta **privata**, come detto
   sopra: quello che è pubblico è la demo e questo monitoraggio mensile.
 

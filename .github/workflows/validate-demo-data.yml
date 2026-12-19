@@ -71,3 +71,32 @@ jobs:
       - name: "Controlla i numeri pubblicati (senza le fonti: solo istantanea e flussi)"
         run: python3 pipeline/controlla_pubblicati.py
 
+  pipeline-windows:
+    name: Pipeline — il turno del computer (script di Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Solo lettura: il rinnovo si prova con -SoloProva (elenca i passi e non esegue niente) e
+      # la registrazione si guarda con -Guarda. Nessuna attività viene registrata su questo runner.
+      - name: "Il rinnovo: prova a vuoto (che cosa farebbe, senza farlo)"
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File pipeline/rinnovo_mensile.ps1 -SoloProva -Mese 2026-12
+
+      - name: "La registrazione: com'è fatta, senza registrarla"
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File pipeline/pianifica_mensile.ps1 -Guarda
+
+      - name: "I passi elencati dalla prova a vuoto sono tutti quelli attesi"
+        shell: powershell
+        run: |
+          $attesi = @("scarica_tutte.py --rinnovo", "costruisci_indici.py", "ciclo_mensile.py --sentinelle", `
+                      "ciclo_mensile.py --istantanea", "flussi.py --mesi 12", "ciclo_mensile.py --bollettino")
+          $testo = Get-Content "pipeline/logs/*.log" -Raw -Encoding UTF8
+          $mancanti = @()
+          foreach ($a in $attesi) { if ($testo -notmatch [regex]::Escape($a)) { $mancanti += $a } }
+          if ($mancanti.Count -gt 0) {
+            Write-Host "Passi mancanti nel registro della prova a vuoto: $($mancanti -join ', ')"
+            exit 1
+          }
+          Write-Host "Tutti i passi del rinnovo sono nel registro."
+

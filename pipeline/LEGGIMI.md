@@ -46,6 +46,36 @@ rifà il mese anche se è già pubblicato). Il rinnovo non riscarica per forza: 
 la firma di ogni file senza scaricare nulla, e dai mesi dopo scarica solo ciò che è cambiato.
 L'esito sta in `fonti/novita.json`.
 
+### Il turno del computer (Windows)
+
+Il primo turno del rinnovo sta in due script PowerShell, qui accanto:
+
+```powershell
+powershell -File pianifica_mensile.ps1     # registra l'attività: il 5 di ogni mese alle 18:00
+powershell -File rinnovo_mensile.ps1       # oppure lo si lancia a mano
+powershell -File rinnovo_mensile.ps1 -SoloProva   # dice che cosa farebbe, senza fare nulla
+powershell -File pianifica_mensile.ps1 -Guarda    # com'è registrata; -Togli la cancella
+```
+
+`rinnovo_mensile.ps1` fa in fila: fonti (`--rinnovo`) → indice CUP→CIG → archivio dei bandi **solo
+se sono arrivati CIG nuovi** → sentinelle → istantanea → flussi → validatori e bollettino → commit.
+Scrive un registro per mese in `logs\AAAAMM.log` e **si ferma al primo passo che fallisce**: un
+bollettino su dati a metà non si pubblica. Se dopo il rinnovo esiste una cartella `followcup`
+accanto al repository, ci copia dentro la pipeline e la pubblica — è il segnale che il turno del
+computer ce l'ha fatta; se quella cartella non c'è (clone singolo), il passo si salta da solo.
+
+`pianifica_mensile.ps1` registra l'attività con un trigger **mensile** (classe CIM
+`MSFT_TaskMonthlyTrigger`), `StartWhenAvailable` (se il computer è spento recupera al primo avvio),
+limite di 6 ore e un ritardo casuale di 15 minuti. Due cose da sapere se si modifica: i file
+`.ps1` vogliono il **BOM UTF-8** (PowerShell 5.1 altrimenti li legge come ANSI e le lettere
+accentate rompono il parser), e dopo il nome di una variabile non si può mettere `:` senza graffe
+(`"${cartella}: fatto"`).
+
+Il controllo automatico `pipeline-windows` (in `validate-demo-data.yml`) esegue i due script in
+**sola lettura** su `windows-latest`: la prova a vuoto del rinnovo, `-Guarda` per la registrazione,
+e verifica che i passi elencati siano tutti quelli attesi. Nessuna attività viene registrata sul
+runner.
+
 ## Le fonti (tutte pubbliche)
 
 | fonte | che cosa ci si prende | licenza |

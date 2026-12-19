@@ -2,5 +2,7 @@
 pipeline/fonti/
 pipeline/indici/
 pipeline/.tmp/
+# registro del rinnovo mensile: un file per mese, si riscrive a ogni giro
+pipeline/logs/
 __pycache__/
 *.pyc
