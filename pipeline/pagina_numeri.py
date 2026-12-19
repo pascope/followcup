@@ -337,7 +337,7 @@ def pagina(mese: str) -> str:
         corpo.append(grafico([(x["mese"][5:], x["cig"]) for x in ultimi]))
         comuni = appalti.get("comuni") or []
         if comuni:
-            corpo.append('<p class="etichetta">Dove si bandisce di più — %s</p>'
+            corpo.append('<p class="etichetta">Dove si bandisce di più · %s</p>'
                          % mese_in_parole(appalti.get("mese_classifica") or mese))
             corpo.append(barre([(c["comune"], c["cig"], it(c["cig"]),
                                  "%s ab. · %s%% diretti" % (it(c["popolazione"]),
@@ -355,7 +355,7 @@ def pagina(mese: str) -> str:
                             tabella(["classe di importo", "CIG", "quota"], righe, numeriche=(1, 2))))
         if comuni:
             righe = [[c["comune"], it(c["popolazione"]), it(c["cig"]),
-                      it(c["cig_per_10mila_abitanti"], 1) if c["cig_per_10mila_abitanti"] else "—",
+                      it(c["cig_per_10mila_abitanti"], 1) if c["cig_per_10mila_abitanti"] else "n.d.",
                       it(c["importo_mediano"]) + " €", it(c["quota_affidamenti_diretti"], 1) + " %"]
                      for c in comuni[:20]]
             corpo.append(chiuso("Classifica dei comuni, per numero di bandi",
@@ -364,8 +364,8 @@ def pagina(mese: str) -> str:
                                         numeriche=(1, 2, 3, 4, 5))))
         corpo.append('<div class="nota"><b>Perché la mediana e non il totale</b>Nella banca dati ANAC '
                      'ci sono importi impossibili: in un solo mese 833 bandi sopra il miliardo di euro, '
-                     'con valori ripetuti a milioni. Le somme si gonfiano, la mediana no. La classifica '
-                     'dei comuni va per numero di bandi, non per importo.</div>')
+                     'con valori ripetuti a milioni. Le somme risultano alterate, mentre la mediana non cambia: '
+                     'la classifica dei comuni va per numero di bandi, non per importo.</div>')
         p.append('<a id="appalti"></a>')
         p.append(sezione("01 · appalti pubblici", "Quanto si spende, e come viene affidato",
                          "\n".join(corpo)))
@@ -427,16 +427,16 @@ def pagina(mese: str) -> str:
                             it(c_vince["imprese_con_un_solo_cig"]) + " imprese"))
         corpo.append("</div>")
         righe = [[v["denominazione"][:46], it(v["cig_vinti"]),
-                  it(v["importo_mediano"]) + " €" if v["importo_mediano"] is not None else "—",
-                  milioni(v["importo_totale"]) if v["importo_totale"] is not None else "—"]
+                  it(v["importo_mediano"]) + " €" if v["importo_mediano"] is not None else "n.d.",
+                  milioni(v["importo_totale"]) if v["importo_totale"] is not None else "n.d."]
                  for v in (vince.get("primi") or [])]
         corpo.append(chiuso("Le %d imprese in testa" % len(vince.get("primi") or []),
                             tabella(["impresa", "CIG vinti", "importo mediano", "importo totale"],
                                     righe, numeriche=(1, 2, 3))))
         corpo.append('<div class="nota"><b>Vincere molti CIG non è un illecito</b>Ci sono imprese che '
                      'forniscono materiale sanitario o servizi e prendono migliaia di affidamenti '
-                     'piccoli: per questo accanto al numero c\'è la mediana. Dice se sono mille '
-                     'contrattini o poche opere grandi.</div>')
+                     'piccoli: per questo accanto al numero c\'è la mediana, che distingue molti contratti di '
+                     'piccolo importo da poche opere di grande dimensione.</div>')
         p.append('<a id="vince"></a>')
         p.append(sezione("03 · aggiudicatari", "Chi vince gli appalti", "\n".join(corpo)))
 
@@ -470,9 +470,11 @@ def pagina(mese: str) -> str:
         corpo.append(chiuso("Le misure, mese per mese",
                             tabella(["mese del file", "righe", "CIG distinti", "righe ripetute",
                                      "senza luogo", "già visti altrove"], righe, numeriche=(1, 2, 3, 4, 5))))
-        corpo.append('<div class="nota"><b>A che cosa serve</b>Non dice che cosa succede nel mondo: '
-                     'dice quanto pesare un dato quando lo si usa. E i file mensili non hanno il CUP: '
-                     'il legame con il progetto sta in un altro dataset di ANAC.</div>')
+        corpo.append('<div class="nota"><b>Che cosa dicono queste misure</b>Riguardano la qualità '
+                     'della fonte, non l\'andamento della spesa: dicono quanto pesare un dato quando '
+                     'lo si usa in un incrocio. I file mensili dei CIG, inoltre, non contengono il '
+                     'CUP: il collegamento con il progetto si trova nel dataset «cup», pubblicato a '
+                     'parte.</div>')
         p.append(sezione("04 · qualità del dato", "Quanto ci si può fidare della fonte", "\n".join(corpo)))
 
     # ---------------------------------------------------------------- flussi
@@ -502,9 +504,11 @@ def pagina(mese: str) -> str:
                             tabella(["mese", "CUP generati in Italia", "CIG pubblicati",
                                      "gare aggiudicate", "importo aggiudicato", "SAL emessi"],
                                     righe, numeriche=(1, 2, 3, 4, 5))))
-        corpo.append('<div class="nota"><b>Il dataset delle aggiudicazioni è in ritardo</b>ANAC lo '
-                     'aggiorna con calma: i mesi recenti si riempiono dopo. I CIG pubblicati invece '
-                     'sono tempestivi.</div>')
+        corpo.append('<div class="nota"><b>Il dataset delle aggiudicazioni arriva più tardi</b>'
+                     'Le aggiudicazioni di un mese compaiono nel dataset ANAC quando questo viene '
+                     'aggiornato: i mesi più recenti dell\'anno in corso sono quindi incompleti. I '
+                     'CIG pubblicati, che arrivano dai file mensili, sono invece aggiornati di mese '
+                     'in mese.</div>')
         p.append(sezione("05 · flussi", "Che cosa è nuovo, mese per mese", "\n".join(corpo)))
 
     # ---------------------------------------------------------------- stato delle fonti
@@ -512,24 +516,24 @@ def pagina(mese: str) -> str:
         voci = []
         if sent.get("anac_cig"):
             ultimo_mese = sent["anac_cig"].get("ultimo_mese") or "n.d."
-            voci.append(("ANAC — CIG mensili",
+            voci.append(("ANAC · CIG mensili",
                          "ultimo file: %s (%s)"
                          % (mese_in_parole(ultimo_mese.replace("_", "-")) if "_" in ultimo_mese else ultimo_mese,
                             ultimo_mese), "ok", "ok"))
         if sent.get("anac_aggiudicazioni"):
             versioni = sent["anac_aggiudicazioni"].get("versioni") or []
-            voci.append(("ANAC — aggiudicazioni", "ultima versione: %s" % (versioni[-1] if versioni else "n.d."),
+            voci.append(("ANAC · aggiudicazioni", "ultima versione: %s" % (versioni[-1] if versioni else "n.d."),
                          "in ritardo sul 2026", "ko"))
         if sent.get("italia_domani_pagamenti"):
             oss = sent["italia_domani_pagamenti"].get("osservazioni") or []
-            voci.append(("Italia Domani — pagamenti", "osservazione dichiarata: %s" % (oss[0] if oss else "n.d."), "ok", "ok"))
+            voci.append(("Italia Domani · pagamenti", "osservazione dichiarata: %s" % (oss[0] if oss else "n.d."), "ok", "ok"))
         if sent.get("opencup_complessivo"):
             byte = sent["opencup_complessivo"].get("byte")
-            voci.append(("OpenCUP — archivio completo", "%s GB" % it(byte / 1e9, 2) if byte else "n.d.",
+            voci.append(("OpenCUP · archivio completo", "%s GB" % it(byte / 1e9, 2) if byte else "n.d.",
                          "a richiesta", "ok"))
         if sent.get("bdap_mop"):
             manutenzione = bool(sent["bdap_mop"].get("manutenzione"))
-            voci.append(("OpenBDAP — opere pubbliche",
+            voci.append(("OpenBDAP · opere pubbliche",
                          "manutenzione straordinaria" if manutenzione else "risponde",
                          "non risponde" if manutenzione else "ok", "ko" if manutenzione else "ok"))
         corpo = ['<div class="fonti">']
@@ -538,11 +542,12 @@ def pagina(mese: str) -> str:
                          '<div class="stato %s">%s</div></div>'
                          % (html.escape(nome), html.escape(dettaglio), classe, html.escape(stato)))
         corpo.append("</div>")
-        corpo.append('<div class="nota" style="margin-top:26px"><b>Perché questa sezione c\'è</b>I '
-                     'limiti si dichiarano prima che li trovi qualcuno: il catalogo OpenBDAP risponde '
-                     'a ogni indirizzo con la pagina che annuncia manutenzione straordinaria, e le '
-                     'banche dati italiane non si lasciano scaricare da un datacenter — per questo il '
-                     'rinnovo gira su una rete normale e non in cloud.</div>')
+        corpo.append('<div class="nota" style="margin-top:26px"><b>Perché questa sezione c\'è</b>'
+                     'L\'accesso ai dati non è sempre disponibile: il catalogo OpenBDAP risponde a '
+                     'ogni indirizzo con la pagina che annuncia manutenzione straordinaria, e le '
+                     'banche dati italiane non consentono il download dai centri di elaborazione '
+                     'dati. Per questo il rinnovo gira da una rete normale, non in cloud. I limiti '
+                     'si dichiarano qui, prima che se ne accorga chi legge.</div>')
         p.append(sezione("06 · stato delle fonti", "A che punto sono i dati", "\n".join(corpo)))
 
     p.append("</main>")
@@ -553,7 +558,7 @@ def pagina(mese: str) -> str:
              "Il codice e il metodo: <a href=\"%s/tree/main/pipeline\">pipeline/</a> · "
              "le fonti: <a href=\"%s/blob/main/pipeline/MAPPA_FONTI.md\">mappa delle fonti</a> · "
              "l'indice: <a href=\"%s/releases/tag/indice-cup-cig\">CUP→CIG</a>.</p>" % (REPO, REPO, REPO))
-    p.append("<p>Dati dei rispettivi titolari: ANAC CC BY 4.0 · Presidenza del Consiglio — Italia "
+    p.append("<p>Dati dei rispettivi titolari: ANAC CC BY 4.0 · Presidenza del Consiglio dei ministri (Italia Domani), "
              "Domani CC BY 4.0 · ISTAT CC BY 3.0 IT · OpenCUP CC BY. Pagina generata il %s.</p>"
              % date.today().strftime("%d/%m/%Y"))
     p.append("</div></footer>")
