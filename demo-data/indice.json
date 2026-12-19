@@ -10,12 +10,12 @@
     }
   },
   {
-    "cup": "F59F11000100001",
-    "titolo": "Prolungamento moli portuali",
-    "ente": "Autorita di Sistema Portuale del Mar Tirreno Centrale (Salerno)",
+    "cup": "B31F20000030005",
+    "titolo": "Adeguamento idraulico del rio Maltempo (metropolitana di Genova)",
+    "ente": "Comune di Genova",
     "verdetto": {
       "livello": "ok",
-      "label": "Fonti coerenti",
+      "label": "Nessun segnale di attenzione",
       "segnali": 3
     }
   },

@@ -1,22 +1,22 @@
 ==============================================================
 DOSSIER CUP B10J22000000001
 ==============================================================
-Generato il 2026-11-29 14:28:55 — piattaforma locale.
+Generato il 2026-12-19 09:56:22 — piattaforma locale.
 I segnali richiedono verifica e non provano anomalie. Dati da fonti ufficiali aperte, licenza indicata per ciascuna sezione (per lo più CC BY / CC BY 4.0; SILOS senza licenza formale).
 
 ==============================================================
 VERIFICA INCROCIATA (watchdog)
 ==============================================================
 Verdetto: attenzione — Punti da verificare
-  [ok] Importi coerenti: gare ANAC 88% del finanziamento PNRR (967,110 € su 1,100,000 €).
+  [ok] Importi coerenti: gare ANAC 88% del finanziamento PNRR (967.110 € su 1.100.000 €).
   [attenzione] Il CUP non risulta nel monitoraggio MOP (dichiaratamente non esaustivo): possibile buco di monitoraggio: da verificare.
-  [attenzione] Stato PNRR disallineato tra fonti: OpenCUP indica attivo, ReGiS (Italia Domani) indica ['Attivo', 'Progetto con iter concluso']: da verificare.
+  [ok] OpenCUP e ReGiS (Italia Domani) concordano sullo stato del CUP (Attivo).
   fonte pnrr: ok · finanziamento 1 100 000.00 €
   fonte anac: ok · gare 967 110.20 €
   fonte mop: assente
   fonte silos: assente
   fonte opencoesione: assente
-Cautele: I segnali richiedono verifica e non provano anomalie: differenze di importo possono essere legittime (lotti, stralci, più gare per un CUP, copertura parziale del PNRR). Le coperture locali (ANAC: mesi dichiarati; MOP: snapshot se presente) limitano i confronti.
+Cautele: I segnali richiedono verifica e non provano anomalie: differenze di importo possono essere legittime (lotti, stralci, più gare per un CUP, copertura parziale del PNRR). Le coperture locali (ANAC: mesi dichiarati; MOP: snapshot se presente) limitano i confronti. «osservato_il» delle singole fonti è il momento dell'interrogazione, non la data di aggiornamento del dataset.
 
 ==============================================================
 PROGRAMMA PNRR (OpenCUP)

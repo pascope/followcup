@@ -8,6 +8,7 @@ on:
 
 jobs:
   validate-json:
+    name: JSON validi e file dossier completi
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -42,3 +43,14 @@ jobs:
               sys.exit(1)
           print(f"Tutti i {len(indice)} casi demo hanno i file dossier completi.")
           EOF
+
+  validate-semantica:
+    name: Coerenza fra segnali, dati e dossier
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Esegue il validatore semantico
+        run: python3 valida_demo.py
