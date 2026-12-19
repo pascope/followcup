@@ -49,6 +49,13 @@ la licenza. Si verifica con `python scarica_tutte.py --verifica`. La pagina **`M
 generata dal catalogo (non scritta a mano), dice per ogni fonte che cosa ci si prende, a che domanda
 risponde, quanto è fresca — e i limiti noti.
 
+## La pagina dei numeri
+
+I cinque prodotti qui sotto non restano file nel repository: `pagina_numeri.py` li mette in una
+pagina — **numeri.html**, nello stile della demo, senza JavaScript né librerie — che il rinnovo
+rifà ogni mese. La tavolozza e i caratteri sono quelli di `index.html` (fondo scuro, testo color
+crema, accento arancione, monospazio per le etichette): le due pagine sono la stessa cosa.
+
 ## Le cinque cose che escono ogni mese
 
 Oltre all'indice, il rinnovo lascia cinque prodotti, ognuno con il suo script, il suo file e il suo

@@ -39,7 +39,10 @@ jobs:
         env:
           MESE: ${{ steps.mese.outputs.mese }}
         run: |
-          if [ -f "pipeline/istantanee/$MESE/sintesi.json" ]; then
+          # il segnale è `flussi.json`, che è un file generico e viene pubblicato: dopo che le
+          # istantanee delle misure sono uscite dal repository pubblico, `sintesi.json` qui non
+          # c'è mai — e il controllo avrebbe detto «manca il mese» ogni volta
+          if [ -f "pipeline/istantanee/$MESE/flussi.json" ]; then
             echo "c_e=si" >> "$GITHUB_OUTPUT"
             echo "Il mese $MESE è pubblicato."
           else
@@ -63,7 +66,7 @@ jobs:
             exit 0
           fi
           cat > corpo.md <<EOF
-          Il rinnovo di **$MESE** non risulta pubblicato: \`pipeline/istantanee/$MESE/sintesi.json\` non c'è.
+          Il rinnovo di **$MESE** non risulta pubblicato: \`pipeline/istantanee/$MESE/flussi.json\` non c'è.
 
           Il rinnovo gira **sul computer** (il 5 di ogni mese alle 18:00), non qui: i server di ANAC
           rispondono \`403\` ai runner di GitHub e il sito di Italia Domani non risponde affatto, quindi

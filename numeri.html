@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FollowCUP · i numeri</title>
+<meta name="description" content="Gli appalti pubblici, il PNRR e i loro aggiudicatari nei dati aperti italiani: quanti bandi, quanto è grande quello tipico, quanta parte è affidamento diretto." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#13120F; --ink:#EDE9DD; --surface:#1C1A15; --muted:#A39E8F;
+  --border:rgba(243,241,234,0.12); --accent:#FF4D1C; --accent-text:#FFA06B;
+  --ok:#5FD98A; --parziale:#D4C9A8;
+  --radius:14px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0; padding-top:36px; background:var(--cream); color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif; -webkit-font-smoothing:antialiased; line-height:1.55;}
+body::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background-image:
+    radial-gradient(circle, rgba(243,241,234,0.38) 1.3px, transparent 1.8px),
+    radial-gradient(circle, rgba(255,77,28,0.18) 1.3px, transparent 1.8px),
+    linear-gradient(rgba(255,77,28,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,77,28,0.05) 1px, transparent 1px);
+  background-size:28px 28px, 72px 72px, 64px 64px, 64px 64px;}
+.console-bar{position:fixed; top:0; left:0; right:0; height:36px; z-index:50; display:flex;
+  justify-content:space-between; align-items:center; padding:0 20px;
+  font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.04em;
+  background:rgba(19,18,15,.92); border-bottom:1px solid var(--border); backdrop-filter:blur(8px);}
+.console-wordmark{color:var(--ink); font-weight:600;}
+.console-section{color:var(--muted);}
+.dentro{max-width:1120px; margin:0 auto; padding:0 48px;}
+@media (max-width:640px){ .dentro{padding:0 20px;} }
+header.hero{padding:96px 0 56px; border-bottom:1px solid var(--border);}
+.occhiello{font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--accent-text); margin:0 0 18px;}
+h1{font-family:'Space Grotesk',sans-serif; font-size:clamp(2.4rem,5vw,4.2rem); font-weight:700;
+  line-height:1.05; letter-spacing:-.02em; margin:0 0 20px; max-width:20ch;}
+h1 em{font-style:normal; color:var(--muted); display:block; font-size:.45em; font-weight:600;
+  letter-spacing:-.005em; margin-top:.35em;}
+p.sotto{max-width:62ch; color:var(--muted); font-size:17px; margin:0;}
+section{padding:64px 0; border-bottom:1px solid var(--border);}
+.etichetta{font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--accent-text); margin:0 0 10px;}
+h2{font-family:'Space Grotesk',sans-serif; font-size:clamp(1.6rem,2.6vw,2.3rem); font-weight:600;
+  letter-spacing:-.015em; margin:0 0 14px;}
+p.spiega{max-width:68ch; color:var(--muted); margin:0 0 26px; font-size:15.5px;}
+.colonne{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin:0 0 26px;}
+.numero{border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); padding:18px 20px;}
+.numero span{display:block; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--muted); margin-bottom:8px;}
+.numero strong{display:block; font-family:'Space Grotesk',sans-serif; font-size:27px; font-weight:700;
+  letter-spacing:-.02em; line-height:1.1;}
+.numero em{font-style:normal; display:block; margin-top:8px; font-size:12.5px; color:var(--muted);}
+.numero.accento{border-color:rgba(255,77,28,.45);}
+.numero.accento strong{color:var(--accent-text);}
+table{border-collapse:collapse; width:100%; font-size:14px; margin:0 0 22px;
+  border:1px solid var(--border); border-radius:var(--radius); overflow:hidden;}
+th{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.09em; text-transform:uppercase;
+  color:var(--muted); text-align:left; padding:11px 12px; background:var(--surface);
+  border-bottom:1px solid var(--border); font-weight:500;}
+td{padding:10px 12px; border-bottom:1px solid var(--border); color:var(--ink);}
+tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:rgba(243,241,234,.03);}
+td.num,th.num{text-align:right; font-variant-numeric:tabular-nums; font-family:'JetBrains Mono',monospace; font-size:13px;}
+.nota{border-left:2px solid var(--accent); padding:12px 16px; margin:0 0 22px;
+  background:rgba(46,27,16,.55); border-radius:0 var(--radius) var(--radius) 0; font-size:14px; color:var(--ink);}
+.nota b{display:block; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--accent-text); margin-bottom:6px;}
+.grafico{width:100%; height:auto; margin:0 0 22px;}
+.grafico .asse{font-family:'JetBrains Mono',monospace; font-size:10px; fill:var(--muted);}
+.grafico .valore{font-family:'JetBrains Mono',monospace; font-size:10.5px; fill:var(--ink);}
+footer{padding:56px 0 72px; color:var(--muted); font-size:13.5px;}
+footer a{color:var(--accent-text); text-decoration:none; border-bottom:1px solid rgba(255,160,107,.35);}
+footer a:hover{border-bottom-color:var(--accent-text);}
+.indietro{display:inline-block; margin-top:26px; font-family:'JetBrains Mono',monospace; font-size:12.5px;
+  letter-spacing:.06em; text-transform:uppercase; color:var(--ink); text-decoration:none;
+  border:1px solid var(--border); border-radius:999px; padding:9px 16px;}
+.indietro:hover{border-color:var(--accent); color:var(--accent-text);}
+</style>
+</head>
+<body>
+<div class="console-bar"><span class="console-wordmark">FollowCUP</span><span class="console-section">numeri · dicembre 2026</span></div>
+<header class="hero"><div class="dentro">
+<p class="occhiello">I numeri, mese per mese</p>
+<h1>Quello che i dati aperti dicono.<em>Appalti, PNRR, aggiudicatari: dicembre 2026.</em></h1>
+<p class="sotto">Tutto quello che sta qui viene da fonti pubbliche (ANAC, Italia Domani, ISTAT, OpenCUP) lette dai nostri script, con i loro controlli: se un numero non torna, non si pubblica. Accanto a ogni numero c'è che cosa vuol dire e che cosa no.</p>
+<a class="indietro" href="index.html">&larr; la verifica di un CUP</a>
+</div></header>
+<main>
+<section><div class="dentro">
+<p class="etichetta">01 · appalti pubblici</p>
+<h2>Quanto si spende, e come viene affidato</h2>
+<p class="spiega">Dai file mensili ANAC dei CIG, con il codice ISTAT del luogo: ogni CIG conta una volta, nel mese in cui è stato pubblicato. Il mese in corso è parziale.</p>
+<div class="colonne">
+<div class="numero"><span>CIG pubblicati nel mese</span><strong>3.746</strong></div>
+<div class="numero accento"><span>importo mediano di un bando</span><strong>16.397 €</strong><em>la metà dei bandi sta sotto</em></div>
+<div class="numero"><span>affidamenti diretti</span><strong>96,5 %</strong><em>3.615 su 3.746 bandi</em></div>
+<div class="numero"><span>gare con procedura aperta</span><strong>1,4 %</strong></div>
+</div>
+<svg viewBox="0 0 720 150" class="grafico" role="img">
+<line x1="0" y1="128" x2="720" y2="128" stroke="rgba(243,241,234,0.12)"/>
+<rect x="12.6" y="107.3" width="34.8" height="20.7" fill="#FF4D1C" rx="2" opacity="0.55"/>
+<text x="30.0" y="142" text-anchor="middle" class="asse">01</text>
+<rect x="72.6" y="101.0" width="34.8" height="27.0" fill="#FF4D1C" rx="2" opacity="0.58"/>
+<text x="90.0" y="142" text-anchor="middle" class="asse">02</text>
+<rect x="132.6" y="97.8" width="34.8" height="30.2" fill="#FF4D1C" rx="2" opacity="0.59"/>
+<text x="150.0" y="142" text-anchor="middle" class="asse">03</text>
+<rect x="192.6" y="95.8" width="34.8" height="32.2" fill="#FF4D1C" rx="2" opacity="0.60"/>
+<text x="210.0" y="142" text-anchor="middle" class="asse">04</text>
+<rect x="252.6" y="96.6" width="34.8" height="31.4" fill="#FF4D1C" rx="2" opacity="0.60"/>
+<text x="270.0" y="142" text-anchor="middle" class="asse">05</text>
+<rect x="312.6" y="25.2" width="34.8" height="102.8" fill="#FF4D1C" rx="2" opacity="0.94"/>
+<text x="330.0" y="142" text-anchor="middle" class="asse">06</text>
+<rect x="372.6" y="22.3" width="34.8" height="105.7" fill="#FF4D1C" rx="2" opacity="0.95"/>
+<text x="390.0" y="142" text-anchor="middle" class="asse">07</text>
+<rect x="432.6" y="61.4" width="34.8" height="66.6" fill="#FF4D1C" rx="2" opacity="0.77"/>
+<text x="450.0" y="142" text-anchor="middle" class="asse">08</text>
+<rect x="492.6" y="34.9" width="34.8" height="93.1" fill="#FF4D1C" rx="2" opacity="0.89"/>
+<text x="510.0" y="142" text-anchor="middle" class="asse">09</text>
+<rect x="552.6" y="99.4" width="34.8" height="28.6" fill="#FF4D1C" rx="2" opacity="0.59"/>
+<text x="570.0" y="142" text-anchor="middle" class="asse">10</text>
+<rect x="612.6" y="12.0" width="34.8" height="116.0" fill="#FF4D1C" rx="2" opacity="1.00"/>
+<text x="630.0" y="142" text-anchor="middle" class="asse">11</text>
+<text x="630.0" y="11.0" text-anchor="middle" class="valore">139.931</text>
+<rect x="672.6" y="124.9" width="34.8" height="3.1" fill="#FF4D1C" rx="2" opacity="0.46"/>
+<text x="690.0" y="142" text-anchor="middle" class="asse">12</text>
+<text x="690.0" y="119.9" text-anchor="middle" class="valore">3.746</text>
+</svg>
+<table><thead><tr>
+<th>mese</th>
+<th class="num">CIG pubblicati</th>
+<th class="num">importo mediano</th>
+<th class="num">affidamenti diretti</th>
+<th class="num">gare aperte</th>
+</tr></thead><tbody>
+<tr><td>2026-12</td><td class="num">3.746</td><td class="num">16.397 €</td><td class="num">96,5 %</td><td class="num">1,4 %</td></tr>
+<tr><td>2026-11</td><td class="num">139.931</td><td class="num">17.118 €</td><td class="num">87,9 %</td><td class="num">3,6 %</td></tr>
+<tr><td>2026-10</td><td class="num">34.507</td><td class="num">39.481 €</td><td class="num">51,3 %</td><td class="num">14,8 %</td></tr>
+<tr><td>2026-09</td><td class="num">112.331</td><td class="num">18.150 €</td><td class="num">85,9 %</td><td class="num">4,2 %</td></tr>
+<tr><td>2026-08</td><td class="num">80.297</td><td class="num">19.000 €</td><td class="num">84,8 %</td><td class="num">4,6 %</td></tr>
+<tr><td>2026-07</td><td class="num">127.504</td><td class="num">19.200 €</td><td class="num">86,2 %</td><td class="num">4,2 %</td></tr>
+<tr><td>2026-06</td><td class="num">123.987</td><td class="num">20.000 €</td><td class="num">86,5 %</td><td class="num">3,9 %</td></tr>
+<tr><td>2026-05</td><td class="num">37.884</td><td class="num">28.338 €</td><td class="num">69,5 %</td><td class="num">7,4 %</td></tr>
+<tr><td>2026-04</td><td class="num">38.867</td><td class="num">30.000 €</td><td class="num">65,3 %</td><td class="num">7,6 %</td></tr>
+<tr><td>2026-03</td><td class="num">36.429</td><td class="num">29.200 €</td><td class="num">65,4 %</td><td class="num">8,1 %</td></tr>
+<tr><td>2026-02</td><td class="num">32.524</td><td class="num">27.301 €</td><td class="num">58,1 %</td><td class="num">7,4 %</td></tr>
+<tr><td>2026-01</td><td class="num">24.978</td><td class="num">31.200 €</td><td class="num">60,9 %</td><td class="num">8,5 %</td></tr>
+</tbody></table>
+<p class="etichetta">Come sono fatti i bandi del mese</p>
+<table><thead><tr>
+<th>classe di importo</th>
+<th class="num">CIG</th>
+<th class="num">quota</th>
+</tr></thead><tbody>
+<tr><td>fino a 40 mila</td><td class="num">2.904</td><td class="num">77,5 %</td></tr>
+<tr><td>40-150 mila</td><td class="num">741</td><td class="num">19,8 %</td></tr>
+<tr><td>150-500 mila</td><td class="num">72</td><td class="num">1,9 %</td></tr>
+<tr><td>0,5-1 milione</td><td class="num">10</td><td class="num">0,3 %</td></tr>
+<tr><td>1-5 milioni</td><td class="num">12</td><td class="num">0,3 %</td></tr>
+<tr><td>5-50 milioni</td><td class="num">4</td><td class="num">0,1 %</td></tr>
+<tr><td>oltre 50 milioni</td><td class="num">3</td><td class="num">0,1 %</td></tr>
+</tbody></table>
+<p class="etichetta">I comuni, nel mese chiuso (2026-11)</p>
+<table><thead><tr>
+<th>comune</th>
+<th class="num">abitanti</th>
+<th class="num">CIG</th>
+<th class="num">CIG ogni 10mila</th>
+<th class="num">importo mediano</th>
+<th class="num">affidamenti diretti</th>
+</tr></thead><tbody>
+<tr><td>Roma</td><td class="num">5.503.494</td><td class="num">10.438</td><td class="num">19,0</td><td class="num">20.000 €</td><td class="num">82,0 %</td></tr>
+<tr><td>Milano</td><td class="num">2.742.998</td><td class="num">4.269</td><td class="num">15,6</td><td class="num">19.331 €</td><td class="num">89,3 %</td></tr>
+<tr><td>Torino</td><td class="num">1.702.398</td><td class="num">3.000</td><td class="num">17,6</td><td class="num">26.976 €</td><td class="num">88,7 %</td></tr>
+<tr><td>Napoli</td><td class="num">1.827.408</td><td class="num">2.691</td><td class="num">14,7</td><td class="num">23.703 €</td><td class="num">65,8 %</td></tr>
+<tr><td>Bologna</td><td class="num">780.196</td><td class="num">1.986</td><td class="num">25,5</td><td class="num">26.500 €</td><td class="num">82,4 %</td></tr>
+<tr><td>Firenze</td><td class="num">725.226</td><td class="num">1.926</td><td class="num">26,6</td><td class="num">27.736 €</td><td class="num">81,8 %</td></tr>
+<tr><td>Padova</td><td class="num">415.004</td><td class="num">1.847</td><td class="num">44,5</td><td class="num">23.469 €</td><td class="num">91,4 %</td></tr>
+<tr><td>Bari</td><td class="num">632.452</td><td class="num">1.594</td><td class="num">25,2</td><td class="num">19.700 €</td><td class="num">83,4 %</td></tr>
+<tr><td>Palermo</td><td class="num">1.260.854</td><td class="num">1.571</td><td class="num">12,5</td><td class="num">21.146 €</td><td class="num">77,8 %</td></tr>
+<tr><td>Genova</td><td class="num">1.124.844</td><td class="num">1.451</td><td class="num">12,9</td><td class="num">17.118 €</td><td class="num">87,8 %</td></tr>
+<tr><td>Bolzano/Bozen</td><td class="num">212.714</td><td class="num">1.429</td><td class="num">67,2</td><td class="num">17.598 €</td><td class="num">91,2 %</td></tr>
+<tr><td>Venezia</td><td class="num">500.580</td><td class="num">1.130</td><td class="num">22,6</td><td class="num">17.314 €</td><td class="num">90,6 %</td></tr>
+</tbody></table>
+<div class="nota"><b>Perché la mediana e non il totale</b>Nella banca dati ANAC ci sono importi impossibili: in un solo mese 833 bandi sopra il miliardo di euro, con valori ripetuti a milioni. Le somme si gonfiano; la mediana no. La classifica dei comuni va per numero di bandi, non per importo.</div>
+</div></section>
+<section><div class="dentro">
+<p class="etichetta">02 · PNRR</p>
+<h2>Finanziato, pagato, e a che punto</h2>
+<p class="spiega">Dai file di Italia Domani: l'anagrafica dei progetti (missione, stato, date di inizio e fine previste ed effettive) e i pagamenti per CUP.</p>
+<div class="colonne">
+<div class="numero"><span>progetti PNRR</span><strong>285.994</strong><em>un progetto per CUP</em></div>
+<div class="numero"><span>finanziato PNRR</span><strong>168.978,2 M€</strong></div>
+<div class="numero accento"><span>pagato PNRR</span><strong>105.017,2 M€</strong><em>62,1 % del finanziato</em></div>
+<div class="numero"><span>scaduti</span><strong>96.463</strong><em>fine prevista passata, senza data effettiva</em></div>
+</div>
+<table><thead><tr>
+<th></th>
+<th>missione</th>
+<th class="num">progetti</th>
+<th class="num">finanziato PNRR</th>
+<th class="num">pagato PNRR</th>
+<th class="num">quota pagata</th>
+<th class="num">scaduti</th>
+</tr></thead><tbody>
+<tr><td>M1</td><td>Digitalizzazione</td><td class="num">105.202</td><td class="num">34.406,9 M€</td><td class="num">14.633,6 M€</td><td class="num">42,5 %</td><td class="num">25.684</td></tr>
+<tr><td>M2</td><td>Rivoluzione verde</td><td class="num">38.301</td><td class="num">46.902,4 M€</td><td class="num">33.384,1 M€</td><td class="num">71,2 %</td><td class="num">8.062</td></tr>
+<tr><td>M3</td><td>Mobilità sostenibile</td><td class="num">1.589</td><td class="num">23.379,1 M€</td><td class="num">14.475,7 M€</td><td class="num">61,9 %</td><td class="num">1.435</td></tr>
+<tr><td>M4</td><td>Istruzione e ricerca</td><td class="num">91.622</td><td class="num">29.815,7 M€</td><td class="num">18.904,4 M€</td><td class="num">63,4 %</td><td class="num">41.927</td></tr>
+<tr><td>M5</td><td>Inclusione e coesione</td><td class="num">29.098</td><td class="num">14.645,2 M€</td><td class="num">9.950,0 M€</td><td class="num">67,9 %</td><td class="num">11.795</td></tr>
+<tr><td>M6</td><td>Salute</td><td class="num">10.376</td><td class="num">14.851,0 M€</td><td class="num">9.435,2 M€</td><td class="num">63,5 %</td><td class="num">7.279</td></tr>
+<tr><td>M7</td><td>REPowerEU</td><td class="num">9.806</td><td class="num">4.977,9 M€</td><td class="num">4.234,2 M€</td><td class="num">85,1 %</td><td class="num">281</td></tr>
+</tbody></table>
+<div class="nota"><b>Attenzione alla data dell'anagrafica</b>I progetti sono quelli del file con estrazione 13/06/2026; i pagamenti sono di un altro rilascio (estrazione 16/11/2026). Un progetto la cui fine prevista cade dopo la data dell'anagrafica risulta «scaduto» anche se nel frattempo è stato chiuso.</div>
+</div></section>
+<section><div class="dentro">
+<p class="etichetta">03 · aggiudicatari</p>
+<h2>Chi vince gli appalti</h2>
+<p class="spiega">Dai dataset ANAC «aggiudicatari» (chi vince, per CIG) e «aggiudicazioni» (quanto). Imprese riconosciute dal codice fiscale; tutto il mercato nazionale.</p>
+<div class="colonne">
+<div class="numero"><span>imprese aggiudicatarie</span><strong>522.311</strong></div>
+<div class="numero"><span>CIG aggiudicati</span><strong>4.818.810</strong></div>
+<div class="numero"><span>imprese con un solo CIG</span><strong>46,3 %</strong><em>241.898 imprese</em></div>
+<div class="numero accento"><span>prime 100 imprese</span><strong>13,8 %</strong><em>dei CIG aggiudicati</em></div>
+</div>
+<table><thead><tr>
+<th>impresa</th>
+<th class="num">CIG vinti</th>
+<th class="num">importo mediano</th>
+</tr></thead><tbody>
+<tr><td>MEDTRONIC ITALIA</td><td class="num">32.328</td><td class="num">95.400 €</td></tr>
+<tr><td>JOHNSON & JOHNSON MEDICAL SPA</td><td class="num">22.754</td><td class="num">98.400 €</td></tr>
+<tr><td>TIM S.P.A.</td><td class="num">22.367</td><td class="num">90.115 €</td></tr>
+<tr><td>SANOFI</td><td class="num">21.526</td><td class="num">101.972 €</td></tr>
+<tr><td>VIATRIS ITALIA S.R.L.</td><td class="num">19.743</td><td class="num">3.239 €</td></tr>
+<tr><td>PFIZER SRL</td><td class="num">18.801</td><td class="num">84.749 €</td></tr>
+<tr><td>A2A ENERGIA S.P.A.</td><td class="num">18.140</td><td class="num">25.000 €</td></tr>
+<tr><td>BOSTON SCIENTIFIC SPA</td><td class="num">16.057</td><td class="num">97.682 €</td></tr>
+<tr><td>ROCHE SOCIETA' PER AZIONI</td><td class="num">13.974</td><td class="num">238.792 €</td></tr>
+<tr><td>NOVARTIS FARMA S.P.A.</td><td class="num">13.468</td><td class="num">164.578 €</td></tr>
+<tr><td>B. BRAUN MILANO SPA</td><td class="num">13.093</td><td class="num">58.999 €</td></tr>
+<tr><td>FRESENIUS KABI ITALIA S.R.L. IN BREVE FKI S.R.</td><td class="num">13.011</td><td class="num">54.240 €</td></tr>
+</tbody></table>
+<div class="nota"><b>Vincere molti CIG non è un illecito</b>Ci sono imprese che forniscono materiale sanitario o servizi e prendono migliaia di affidamenti piccoli. Per questo accanto al numero c'è la mediana: dice se sono mille contrattini o poche opere grandi.</div>
+</div></section>
+<section><div class="dentro">
+<p class="etichetta">04 · qualità del dato</p>
+<h2>Quanto ci si può fidare della fonte</h2>
+<p class="spiega">Le misure che rendono difficile un incrocio: righe ripetute, campi vuoti, date illeggibili, doppioni fra mesi.</p>
+<div class="colonne">
+<div class="numero"><span>righe nel dataset aggiudicazioni</span><strong>4.862.077</strong><em>nazionale, tutte le annualità</em></div>
+<div class="numero"><span>date di aggiudicazione illeggibili</span><strong>0,9 %</strong><em>non nella forma AAAA-MM-GG</em></div>
+<div class="numero"><span>file mensili guardati</span><strong>4</strong><em>ultimi della serie</em></div>
+</div>
+<table><thead><tr>
+<th>mese del file</th>
+<th class="num">righe</th>
+<th class="num">CIG distinti</th>
+<th class="num">righe ripetute</th>
+<th class="num">senza luogo</th>
+<th class="num">già visti in un altro mese</th>
+</tr></thead><tbody>
+<tr><td>2026_09</td><td class="num">168.977</td><td class="num">162.176</td><td class="num">4,0 %</td><td class="num">2,0 %</td><td class="num">0,0 %</td></tr>
+<tr><td>2026_10</td><td class="num">565.864</td><td class="num">544.422</td><td class="num">3,8 %</td><td class="num">1,3 %</td><td class="num">5,5 %</td></tr>
+<tr><td>2026_11</td><td class="num">122.112</td><td class="num">118.397</td><td class="num">3,0 %</td><td class="num">5,1 %</td><td class="num">25,8 %</td></tr>
+<tr><td>2026_12</td><td class="num">241.682</td><td class="num">232.266</td><td class="num">3,9 %</td><td class="num">2,6 %</td><td class="num">11,6 %</td></tr>
+</tbody></table>
+<div class="nota"><b>A che cosa serve</b>Non dice che cosa succede nel mondo: dice quanto pesare un dato quando lo si usa. Dal 2026 i file ANAC sono delta e contengono anche bandi pubblicati prima: chi somma i mesi senza togliere i doppioni gonfia i numeri. E i file mensili non hanno il CUP: il legame con il progetto sta in un altro dataset.</div>
+</div></section>
+<section><div class="dentro">
+<p class="etichetta">05 · flussi</p>
+<h2>Che cosa è nuovo, mese per mese</h2>
+<p class="spiega">I CUP generati in tutta Italia (OpenCUP), i CIG pubblicati e le gare aggiudicate (ANAC).</p>
+<svg viewBox="0 0 720 150" class="grafico" role="img">
+<line x1="0" y1="128" x2="720" y2="128" stroke="rgba(243,241,234,0.12)"/>
+<rect x="12.6" y="42.9" width="34.8" height="85.1" fill="#FF4D1C" rx="2" opacity="0.85"/>
+<text x="30.0" y="142" text-anchor="middle" class="asse">01</text>
+<rect x="72.6" y="23.0" width="34.8" height="105.0" fill="#FF4D1C" rx="2" opacity="0.95"/>
+<text x="90.0" y="142" text-anchor="middle" class="asse">02</text>
+<rect x="132.6" y="14.4" width="34.8" height="113.6" fill="#FF4D1C" rx="2" opacity="0.99"/>
+<text x="150.0" y="142" text-anchor="middle" class="asse">03</text>
+<rect x="192.6" y="28.5" width="34.8" height="99.5" fill="#FF4D1C" rx="2" opacity="0.92"/>
+<text x="210.0" y="142" text-anchor="middle" class="asse">04</text>
+<rect x="252.6" y="31.0" width="34.8" height="97.0" fill="#FF4D1C" rx="2" opacity="0.91"/>
+<text x="270.0" y="142" text-anchor="middle" class="asse">05</text>
+<rect x="312.6" y="25.2" width="34.8" height="102.8" fill="#FF4D1C" rx="2" opacity="0.94"/>
+<text x="330.0" y="142" text-anchor="middle" class="asse">06</text>
+<rect x="372.6" y="22.3" width="34.8" height="105.7" fill="#FF4D1C" rx="2" opacity="0.95"/>
+<text x="390.0" y="142" text-anchor="middle" class="asse">07</text>
+<rect x="432.6" y="61.4" width="34.8" height="66.6" fill="#FF4D1C" rx="2" opacity="0.77"/>
+<text x="450.0" y="142" text-anchor="middle" class="asse">08</text>
+<rect x="492.6" y="34.9" width="34.8" height="93.1" fill="#FF4D1C" rx="2" opacity="0.89"/>
+<text x="510.0" y="142" text-anchor="middle" class="asse">09</text>
+<rect x="552.6" y="99.4" width="34.8" height="28.6" fill="#FF4D1C" rx="2" opacity="0.59"/>
+<text x="570.0" y="142" text-anchor="middle" class="asse">10</text>
+<rect x="612.6" y="12.0" width="34.8" height="116.0" fill="#FF4D1C" rx="2" opacity="1.00"/>
+<text x="630.0" y="142" text-anchor="middle" class="asse">11</text>
+<text x="630.0" y="11.0" text-anchor="middle" class="valore">139.931</text>
+<rect x="672.6" y="124.9" width="34.8" height="3.1" fill="#FF4D1C" rx="2" opacity="0.46"/>
+<text x="690.0" y="142" text-anchor="middle" class="asse">12</text>
+<text x="690.0" y="119.9" text-anchor="middle" class="valore">3.746</text>
+</svg>
+<table><thead><tr>
+<th>mese</th>
+<th class="num">CUP generati in Italia</th>
+<th class="num">CIG pubblicati</th>
+<th class="num">gare aggiudicate</th>
+<th class="num">importo aggiudicato</th>
+<th class="num">SAL emessi</th>
+</tr></thead><tbody>
+<tr><td>2026-12</td><td class="num">5</td><td class="num">3.746</td><td class="num">126</td><td class="num">5,0 M€</td><td class="num">13</td></tr>
+<tr><td>2026-11</td><td class="num">86.664</td><td class="num">139.931</td><td class="num">51</td><td class="num">1,6 M€</td><td class="num">5</td></tr>
+<tr><td>2026-10</td><td class="num">94.346</td><td class="num">34.507</td><td class="num">38</td><td class="num">6,3 M€</td><td class="num">2</td></tr>
+<tr><td>2026-09</td><td class="num">58.940</td><td class="num">112.331</td><td class="num">20</td><td class="num">0,6 M€</td><td class="num">5</td></tr>
+<tr><td>2026-08</td><td class="num">31.853</td><td class="num">80.297</td><td class="num">19</td><td class="num">0,3 M€</td><td class="num">10</td></tr>
+<tr><td>2026-07</td><td class="num">82.384</td><td class="num">127.504</td><td class="num">36</td><td class="num">13,7 M€</td><td class="num">16</td></tr>
+<tr><td>2026-06</td><td class="num">129.755</td><td class="num">123.987</td><td class="num">117</td><td class="num">105,7 M€</td><td class="num">5</td></tr>
+<tr><td>2026-05</td><td class="num">92.049</td><td class="num">116.961</td><td class="num">108</td><td class="num">4,7 M€</td><td class="num">12</td></tr>
+<tr><td>2026-04</td><td class="num">51.042</td><td class="num">120.046</td><td class="num">121</td><td class="num">6,4 M€</td><td class="num">5</td></tr>
+<tr><td>2026-03</td><td class="num">57.486</td><td class="num">137.065</td><td class="num">209</td><td class="num">14,8 M€</td><td class="num">32</td></tr>
+<tr><td>2026-02</td><td class="num">49.602</td><td class="num">126.623</td><td class="num">311</td><td class="num">19,8 M€</td><td class="num">36</td></tr>
+<tr><td>2026-01</td><td class="num">48.080</td><td class="num">102.621</td><td class="num">15.457</td><td class="num">2.158,9 M€</td><td class="num">598</td></tr>
+</tbody></table>
+<div class="nota"><b>Flussi, non giacenze</b>Qui si conta quello che nasce nel mese: CUP nuovi, CIG pubblicati, gare aggiudicate, stati di avanzamento. Il dataset ANAC delle aggiudicazioni è in ritardo sul 2026: i mesi recenti si riempiono quando ANAC lo aggiorna.</div>
+</div></section>
+<section><div class="dentro">
+<p class="etichetta">06 · stato delle fonti</p>
+<h2>A che punto sono i dati</h2>
+<p class="spiega">Per ogni fonte: che cosa contiene oggi e se risponde. È la pagina dei limiti dichiarati.</p>
+<table><thead><tr>
+<th>fonte</th>
+<th>che cosa contiene oggi</th>
+<th>stato</th>
+</tr></thead><tbody>
+<tr><td>ANAC — CIG mensili</td><td>2026_12</td><td>ok</td></tr>
+<tr><td>ANAC — aggiudicazioni</td><td>20261201</td><td>in ritardo sul 2026</td></tr>
+<tr><td>Italia Domani — pagamenti</td><td>13/06/26</td><td>ok</td></tr>
+<tr><td>OpenCUP — archivio completo</td><td>3,44 GB</td><td>a richiesta</td></tr>
+<tr><td>OpenBDAP — opere pubbliche</td><td>manutenzione straordinaria</td><td>non risponde</td></tr>
+</tbody></table>
+<div class="nota"><b>Perché questa sezione c'è</b>I limiti si dichiarano prima che li trovi qualcuno. Aprile 2026: il catalogo OpenBDAP risponde a ogni indirizzo con la pagina del portale che annuncia manutenzione straordinaria; e le banche dati italiane non si lasciano scaricare da un datacenter, per questo il rinnovo gira su una rete normale e non in cloud.</div>
+</div></section>
+</main>
+<footer><div class="dentro">
+<p>Numeri calcolati da <code>flussi.py</code>, <code>qualita_anac.py</code>, <code>pnrr_missioni.py</code>, <code>appalti_comune.py</code>, <code>chi_vince.py</code> sulle fonti pubbliche, e passati da 26 controlli prima di essere pubblicati. Il codice e il metodo: <a href="https://github.com/pascope/followcup/tree/main/pipeline">pipeline/</a> · le fonti: <a href="https://github.com/pascope/followcup/blob/main/pipeline/MAPPA_FONTI.md">mappa delle fonti</a> · l'indice: <a href="https://github.com/pascope/followcup/releases/tag/indice-cup-cig">CUP→CIG</a>.</p>
+<p>Dati dei rispettivi titolari: ANAC CC BY 4.0 · Presidenza del Consiglio — Italia Domani CC BY 4.0 · ISTAT CC BY 3.0 IT · OpenCUP CC BY. Pagina generata il 19/12/2026.</p>
+</div></footer>
+</body></html>

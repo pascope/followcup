@@ -130,6 +130,14 @@ il numero si può dire.
   della release [`indice-cup-cig`](https://github.com/pascope/followcup/releases/tag/indice-cup-cig),
   con l'impronta sha256 e la pagina di metodo `pipeline/INDICE_CUP_CIG.md`. Si rifà in meno di due
   minuti dalle fonti.
+### La pagina dei numeri
+
+**https://pascope.github.io/followcup/numeri.html** — gli appalti, il PNRR, gli aggiudicatari, la
+qualità del dato e lo stato delle fonti in una pagina **nello stile della demo**: fondo scuro,
+testo color crema, accento arancione, etichette in monospazio. La genera `pipeline/pagina_numeri.py`
+dai JSON del mese (niente JavaScript, niente librerie) e il rinnovo la rifà ogni volta. Il
+collegamento è anche nella pagina della demo.
+
 ### Cinque cose che escono ogni mese, tutte fuori dal perimetro dell'ufficio
 
 | | dove | che cosa risponde |
