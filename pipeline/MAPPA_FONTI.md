@@ -1,6 +1,6 @@
 # Mappa delle fonti
 
-*Pagina generata il 19/12/2026 da `manifest.json` con `mappa_fonti.py`: i numeri, gli indirizzi, le date e le impronte vengono dal catalogo, non si scrivono a mano.*
+*Pagina generata il 20/12/2026 da `manifest.json` con `mappa_fonti.py`: i numeri, gli indirizzi, le date e le impronte vengono dal catalogo, non si scrivono a mano.*
 
 Che cosa usa il monitoraggio CUP, da dove viene, a che domanda risponde e quanto è fresco. Le fonti sono tutte pubbliche; per ognuna c'è la licenza. Il catalogo completo — con impronta sha256 di ogni file — è `manifest.json`, e si verifica con `python scarica_tutte.py --verifica`.
 

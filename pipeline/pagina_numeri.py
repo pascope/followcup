@@ -17,6 +17,7 @@ Uso: python pagina_numeri.py [--mese 2026-12] [--uscita .../followcup/numeri.htm
 import argparse
 import html
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -28,6 +29,14 @@ from configura import CFG  # noqa: E402
 
 PIPE = Path(__file__).resolve().parent
 REPO = "https://github.com/pascope/followcup"
+
+
+def quanti_controlli() -> int:
+    """Quanti controlli hanno passato questi numeri. Si contano dal codice dei validatori
+    (i nomi distinti che possono rispondere), così la pagina non resta indietro quando se
+    ne aggiunge uno."""
+    testo = (PIPE / "validatori.py").read_text(encoding="utf-8")
+    return len(set(re.findall(r'voce\(\s*"([A-Za-z0-9_]+)"', testo)))
 
 MESI_IT = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto",
            "settembre", "ottobre", "novembre", "dicembre"]
@@ -406,8 +415,8 @@ def pagina(mese: str) -> str:
              '<span class="riga-2">numeri di %s%s</span></h1>'
              % (etichetta_mese, ", aggiornati al %s" % data_in_parole(copertura) if copertura else ""))
     p.append('<p class="sotto">Appalti, PNRR, aggiudicatari: tutto da fonti pubbliche, lette dai nostri '
-             'script e passate da 26 controlli prima di essere pubblicate. Ogni numero ha accanto '
-             'che cosa vuol dire e che cosa no.</p>')
+             'script e passate da %d controlli prima di essere pubblicate. Ogni numero ha accanto '
+             'che cosa vuol dire e che cosa no.</p>' % quanti_controlli())
     p.append('<nav class="agganci" aria-label="Le sezioni della pagina">')
     if mese_voce:
         p.append('<a class="aggancio" href="#appalti"><span>CIG pubblicati</span><strong>%s</strong>'
@@ -686,11 +695,11 @@ def pagina(mese: str) -> str:
     p.append('<footer><div class="dentro">')
     p.append("<p>Numeri calcolati da <code>flussi.py</code>, <code>qualita_anac.py</code>, "
              "<code>pnrr_missioni.py</code>, <code>appalti_comune.py</code>, <code>chi_vince.py</code> "
-             "sulle fonti pubbliche, e passati da 26 controlli prima di essere pubblicati. "
+             "sulle fonti pubbliche, e passati da %d controlli prima di essere pubblicati. "
              "Il <a href=\"%s/tree/main/pipeline\">codice e il metodo sono su GitHub</a>; "
              "le fonti con licenze e indirizzi nella <a href=\"%s/blob/main/pipeline/MAPPA_FONTI.md\">"
              "mappa delle fonti</a>; l'<a href=\"%s/releases/tag/indice-cup-cig\">indice CUP→CIG in CSV</a>.</p>"
-             % (REPO, REPO, REPO))
+             % (quanti_controlli(), REPO, REPO, REPO))
     p.append("<p>Dati dei rispettivi titolari: ANAC CC BY 4.0 · Presidenza del Consiglio dei ministri "
              "(Italia Domani) CC BY 4.0 · ISTAT CC BY 3.0 IT · OpenCUP CC BY. "
              "Pagina generata il %s.</p>" % oggi.strftime("%d/%m/%Y"))

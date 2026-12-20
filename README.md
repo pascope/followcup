@@ -154,9 +154,10 @@ Due cose imparate leggendo i dati: **gli importi ANAC non sono affidabili** (in 
 sopra il miliardo, valori ripetuti a milioni: per questo si mostra la mediana e non la somma), e
 **i file mensili non contengono il CUP** — il legame CUP→CIG si fa solo dal dataset «cup».
 
-- `pipeline/validatori.py` con `prova_validatori.py` — **26 controlli** e **23 prove**: un controllo
-  rosso blocca la pubblicazione, e le prove dicono che i controlli prendono davvero gli errori
-  (costruiscono dati sbagliati apposta e verificano che vengano fermati).
+- `pipeline/validatori.py` con `prova_validatori.py` — **31 controlli** (27 sull'istantanea
+  completa, quattro per quando un pezzo manca) e **23 prove**: un controllo rosso blocca la
+  pubblicazione, e le prove dicono che i controlli prendono davvero gli errori (costruiscono dati
+  sbagliati apposta e verificano che vengano fermati).
 - `pipeline/` è **autosufficiente**: gli indici (CUP→CIG e archivio dei bandi, 1,2 GB) si
   ricostruiscono dalle fonti con `costruisci_indici.py`.
 - **Il rinnovo gira sul computer, non in cloud**: provato il 19/12/2026 con GitHub Actions — i server

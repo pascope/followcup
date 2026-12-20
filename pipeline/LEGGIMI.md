@@ -92,14 +92,15 @@ python indice_pubblico.py              # scrive il CSV compresso e la pagina di 
 
 ## I controlli
 
-`validatori.py` fa **26 controlli** su fonti, numeri, flussi e testi; ognuno risponde **ok**,
-**attenzione** o **rosso**, e un rosso ferma la pubblicazione. Nascono da errori veri, non da un
-elenco teorico: l'importo dei lotti aggiudicati che in realtà era la **base d'asta** (ora sono due
-campi distinti), una quota pagata stampata in milioni, un file ANAC scaricato a metà, la pagina del
-catalogo che dichiara una data diversa da quella scritta dentro il file, i CUP generati contati
-come righe invece che come CUP distinti.
+`validatori.py` ha **31 controlli distinti** su fonti, numeri, flussi e testi: 27 girano
+sull'istantanea completa, gli altri quattro esistono per quando un pezzo manca (istantanea,
+flussi, segnali, aste). Ognuno risponde **ok**, **attenzione** o **rosso**, e un rosso ferma la
+pubblicazione. Nascono da errori veri, non da un elenco teorico: l'importo dei lotti aggiudicati
+che in realtà era la **base d'asta** (ora sono due campi distinti), una quota pagata stampata in
+milioni, un file ANAC scaricato a metà, la pagina del catalogo che dichiara una data diversa da
+quella scritta dentro il file, i CUP generati contati come righe invece che come CUP distinti.
 
-`prova_validatori.py` costruisce dati sbagliati apposta — 18 casi — e verifica che i controlli li
+`prova_validatori.py` costruisce dati sbagliati apposta — 23 prove — e verifica che i controlli li
 prendano: si lancia quando si aggiunge o si cambia un controllo. Gira a ogni push.
 
 ## Si rinnova da solo, ma non in cloud
