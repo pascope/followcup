@@ -445,6 +445,45 @@ def main() -> int:
                  livello(esiti, "finanziamento_coerente"), V.ROSSO))
         tutti.append(bene)
 
+    # 28. subappalti: gare per numero di subappalti che non sommano ai CIG
+    with tempfile.TemporaryDirectory() as tmp:
+        cartella = Path(tmp)
+        (cartella / MESE).mkdir(parents=True, exist_ok=True)
+        (cartella / MESE / "subappalti.json").write_text(json.dumps(
+            {"mese": MESE, "righe": 200, "subappalti": 150, "cig": 100,
+             "subappaltanti": 10, "subappaltatrici": 40, "stesso_soggetto": 0,
+             "per_cig": {"uno": 40, "due": 10, "tre": 5, "da_quattro_a_dieci": 5,
+                         "oltre_dieci": 0, "mediana": 1, "massimo": 9},
+             "concentrazione": {"con_un_solo": 20, "quota_con_un_solo": 50.0},
+             "categorie": [{"codice": "OG1", "subappalti": 150, "quota": 100.0}],
+             "anni": [{"anno": 2025, "subappalti": 150, "cig": 100}],
+             "lavorazioni": {"cig_con_tipo": 90, "quota": 90.0, "tipi": []}}), encoding="utf-8")
+        esiti = esegui(cartella)
+        bene = livello(esiti, "subappalti_coerente") == V.ROSSO
+        print("   [%-7s] %-42s subappalti_coerente: %s (atteso %s)"
+              % ("ok" if bene else "FALLITO", "gare per numero di subappalti che non sommano",
+                 livello(esiti, "subappalti_coerente"), V.ROSSO))
+        tutti.append(bene)
+
+    # 29. subappalti: più gare con subappalto che autorizzazioni
+    with tempfile.TemporaryDirectory() as tmp:
+        cartella = Path(tmp)
+        (cartella / MESE).mkdir(parents=True, exist_ok=True)
+        (cartella / MESE / "subappalti.json").write_text(json.dumps(
+            {"mese": MESE, "righe": 200, "subappalti": 50, "cig": 100,
+             "subappaltanti": 10, "subappaltatrici": 40, "stesso_soggetto": 0,
+             "per_cig": {"uno": 40, "due": 10, "tre": 5, "da_quattro_a_dieci": 40,
+                         "oltre_dieci": 5, "mediana": 1, "massimo": 12},
+             "concentrazione": {"con_un_solo": 20, "quota_con_un_solo": 50.0},
+             "categorie": [], "anni": [],
+             "lavorazioni": {"cig_con_tipo": 90, "quota": 90.0, "tipi": []}}), encoding="utf-8")
+        esiti = esegui(cartella)
+        bene = livello(esiti, "subappalti_coerente") == V.ROSSO
+        print("   [%-7s] %-42s subappalti_coerente: %s (atteso %s)"
+              % ("ok" if bene else "FALLITO", "più gare con subappalto che autorizzazioni",
+                 livello(esiti, "subappalti_coerente"), V.ROSSO))
+        tutti.append(bene)
+
     print()
     print("%d prove su %d passate" % (sum(1 for x in tutti if x), len(tutti)))
     return 0 if all(tutti) else 1

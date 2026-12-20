@@ -601,6 +601,44 @@ def controlla_generiche(mese: str) -> list:
                           "%s CIG, %s famiglie che sommano al totale, quote in scala"
                           % (it(finanz.get("cig")), len(finanz.get("famiglie") or []))))
 
+    sub = leggi_json(ISTANTANEE / mese / "subappalti.json")
+    if sub:
+        rotte = []
+        subappalti = sub.get("subappalti") or 0
+        if subappalti > (sub.get("righe") or 0):
+            rotte.append("più autorizzazioni (%s) che righe (%s)"
+                         % (it(subappalti), it(sub.get("righe"))))
+        if (sub.get("cig") or 0) > subappalti:
+            rotte.append("più gare con subappalto (%s) che autorizzazioni (%s)"
+                         % (it(sub.get("cig")), it(subappalti)))
+        pcg = sub.get("per_cig") or {}
+        somma_gare = sum((pcg.get(k) or 0) for k in ("uno", "due", "tre", "da_quattro_a_dieci",
+                                                    "oltre_dieci"))
+        if somma_gare != (sub.get("cig") or 0):
+            rotte.append("le gare per numero di subappalti sommano %s, non %s"
+                         % (it(somma_gare), it(sub.get("cig"))))
+        conc = sub.get("concentrazione") or {}
+        if (conc.get("con_un_solo") or 0) > (sub.get("subappaltatrici") or 0):
+            rotte.append("imprese con un solo subappalto (%s) oltre le subappaltatrici (%s)"
+                         % (it(conc.get("con_un_solo")), it(sub.get("subappaltatrici"))))
+        for riga_categoria in (sub.get("categorie") or []) + (sub.get("lavorazioni") or {}).get("tipi", []):
+            q = riga_categoria.get("quota")
+            if q is not None and not (0 <= q <= 100):
+                rotte.append("quota %s%% fuori scala" % it(q, 1))
+        lav = sub.get("lavorazioni") or {}
+        if (lav.get("cig_con_tipo") or 0) > (sub.get("cig") or 0):
+            rotte.append("gare con il tipo di lavorazione (%s) oltre le gare con subappalto (%s)"
+                         % (it(lav.get("cig_con_tipo")), it(sub.get("cig"))))
+        if sum((a.get("subappalti") or 0) for a in sub.get("anni") or []) > subappalti:
+            rotte.append("la somma degli anni supera le autorizzazioni")
+        if (sub.get("stesso_soggetto") or 0) > (sub.get("righe") or 0):
+            rotte.append("righe con lo stesso codice fiscale (%s) oltre le righe"
+                         % it(sub.get("stesso_soggetto")))
+        esiti.append(voce("subappalti_coerente", ROSSO if rotte else OK,
+                          "; ".join(rotte[:4]) if rotte else
+                          "%s autorizzazioni su %s gare, %s subappaltatrici: i conti tornano"
+                          % (it(subappalti), it(sub.get("cig")), it(sub.get("subappaltatrici")))))
+
     stato = PIPE / "STATO_FONTI.md"
     if stato.exists():
         testo = stato.read_text(encoding="utf-8")

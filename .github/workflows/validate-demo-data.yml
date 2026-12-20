@@ -79,7 +79,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      # 27 prove: si costruiscono istantanee sbagliate apposta e si verifica che i validatori
+      # 29 prove: si costruiscono istantanee sbagliate apposta e si verifica che i validatori
       # le prendano. Non serve rete né avere le fonti scaricate.
       - name: Prova dei validatori
         run: python3 pipeline/prova_validatori.py

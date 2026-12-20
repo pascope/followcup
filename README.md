@@ -164,7 +164,7 @@ numeri di testa (CIG pubblicati, bando tipico, quanti affidamenti diretti). Lo g
 
 ![La pagina dei numeri di FollowCUP](screenshot-numeri.png)
 
-### Sette cose che escono ogni mese, tutte fuori dal perimetro dell'ufficio
+### Otto cose che escono ogni mese, tutte fuori dal perimetro dell'ufficio
 
 | | dove | che cosa risponde |
 |---|---|---|
@@ -175,13 +175,14 @@ numeri di testa (CIG pubblicati, bando tipico, quanti affidamenti diretti). Lo g
 | **Chi vince** | `pipeline/bollettini/AAAA-MM-chi-vince.md` | 522 mila imprese, concentrazione del mercato, prime per CIG vinti |
 | **Avanzamento e ritardi** | `pipeline/bollettini/AAAA-MM-avanzamento.md` | 1,27 milioni di stati di avanzamento su 344 mila CIG: quanti **in ritardo** (2,6%), di quanti giorni (mediana 60), quanto **certificato**, quante proroghe |
 | **Chi paga le opere** | `pipeline/bollettini/AAAA-MM-finanziamento.md` | 2,4 milioni di CIG con la composizione del finanziamento: l'ente che appalta 37,5% dei soldi, lo Stato 35,0%, le risorse vincolate (PNRR compreso) 13,1%, i privati 1,0% |
+| **Il subappalto** | `pipeline/bollettini/AAAA-MM-subappalti.md` | 330 mila autorizzazioni su 121 mila gare, categorie SOA (edifici civili 24,3%, strade 17,0%), 95 mila imprese subappaltatrici e che lavori sono: manutenzione straordinaria 33,0%. Senza importi: il dataset non li ha |
 
 Due cose imparate leggendo i dati: **gli importi ANAC non sono affidabili** (in un mese 833 bandi
 sopra il miliardo, valori ripetuti a milioni: per questo si mostra la mediana e non la somma), e
 **i file mensili non contengono il CUP** — il legame CUP→CIG si fa solo dal dataset «cup».
 
-- `pipeline/validatori.py` con `prova_validatori.py` — **33 controlli** (29 sull'istantanea
-  completa, quattro per quando un pezzo manca) e **27 prove**: un controllo rosso blocca la
+- `pipeline/validatori.py` con `prova_validatori.py` — **34 controlli** (30 sull'istantanea
+  completa, quattro per quando un pezzo manca) e **29 prove**: un controllo rosso blocca la
   pubblicazione, e le prove dicono che i controlli prendono davvero gli errori (costruiscono dati
   sbagliati apposta e verificano che vengano fermati).
 - `pipeline/` è **autosufficiente**: gli indici (CUP→CIG e archivio dei bandi, 1,2 GB) si

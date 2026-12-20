@@ -1,0 +1,295 @@
+{
+ "mese": "2026-12",
+ "generato_il": "2026-12-20",
+ "fonti": {
+  "subappalti": "ANAC — Banca Dati Nazionale dei Contratti Pubblici, dataset «subappalti»: per CIG le autorizzazioni di subappalto (chi subappalta, chi riceve il lavoro, categoria SOA, data)",
+  "lavorazioni": "ANAC — dataset «lavorazioni»: il tipo di lavorazione di ogni CIG"
+ },
+ "nota": "il dataset non ha importi: si contano autorizzazioni e CIG, non soldi; le date mancanti (22.174 righe) o impossibili (13) restano fuori dalla lettura per anno; la categoria è normalizzata togliendo gli spazi («OG 1» e «OG1» sono la stessa)",
+ "righe": 334301,
+ "subappalti": 330140,
+ "cig": 121030,
+ "senza_data": 22174,
+ "data_impossibile": 13,
+ "subappaltanti": 12681,
+ "subappaltatrici": 95372,
+ "stesso_soggetto": 957,
+ "per_cig": {
+  "uno": 63952,
+  "due": 25052,
+  "tre": 11752,
+  "da_quattro_a_dieci": 16595,
+  "oltre_dieci": 3679,
+  "mediana": 1,
+  "massimo": 764
+ },
+ "concentrazione": {
+  "prime_10": {
+   "subappalti": 3395,
+   "quota": 1.0
+  },
+  "con_un_solo": 52805,
+  "quota_con_un_solo": 55.4
+ },
+ "categorie": [
+  {
+   "codice": "OG1",
+   "descrizione": "OG 1 - EDIFICI CIVILI E INDUSTRIALI",
+   "subappalti": 81165,
+   "quota": 24.3
+  },
+  {
+   "codice": "OG3",
+   "descrizione": "OG 3 - STRADE, AUTOSTRADE, PONTI, VIADOTTI, FERROVIE, METROPOLITANE",
+   "subappalti": 56924,
+   "quota": 17.0
+  },
+  {
+   "codice": "FS",
+   "descrizione": "FORNITURA DI SERVIZI",
+   "subappalti": 41785,
+   "quota": 12.5
+  },
+  {
+   "codice": "OS30",
+   "descrizione": "OS 30 - IMPIANTI INTERNI ELETTRICI, TELEFONICI, RADIOTELEFONICI E TELE",
+   "subappalti": 16021,
+   "quota": 4.8
+  },
+  {
+   "codice": "OG11",
+   "descrizione": "OG 11 - IMPIANTI TECNOLOGICI",
+   "subappalti": 15341,
+   "quota": 4.6
+  },
+  {
+   "codice": "OG2",
+   "descrizione": "OG 2 - RESTAURO E MANUTENZIONE DEI BENI IMMOBILI SOTTOPOSTI A TUTELA",
+   "subappalti": 13383,
+   "quota": 4.0
+  },
+  {
+   "codice": "OS6",
+   "descrizione": "OS 6 - FINITURE DI OPERE GENERALI IN MATERIALI LIGNEI, PLASTICI, METAL",
+   "subappalti": 12139,
+   "quota": 3.6
+  },
+  {
+   "codice": "OS28",
+   "descrizione": "OS 28 - IMPIANTI TERMICI E DI CONDIZIONAMENTO",
+   "subappalti": 12102,
+   "quota": 3.6
+  }
+ ],
+ "categorie_totali": 61,
+ "cpv": [
+  {
+   "codice": "45",
+   "subappalti": 259376,
+   "quota": 77.6
+  },
+  {
+   "codice": "50",
+   "subappalti": 19397,
+   "quota": 5.8
+  },
+  {
+   "codice": "72",
+   "subappalti": 8535,
+   "quota": 2.6
+  },
+  {
+   "codice": "71",
+   "subappalti": 7505,
+   "quota": 2.2
+  },
+  {
+   "codice": "44",
+   "subappalti": 7361,
+   "quota": 2.2
+  },
+  {
+   "codice": "90",
+   "subappalti": 5919,
+   "quota": 1.8
+  }
+ ],
+ "anni": [
+  {
+   "anno": 2000,
+   "subappalti": 1,
+   "cig": 1
+  },
+  {
+   "anno": 2001,
+   "subappalti": 3,
+   "cig": 3
+  },
+  {
+   "anno": 2003,
+   "subappalti": 1,
+   "cig": 1
+  },
+  {
+   "anno": 2004,
+   "subappalti": 2,
+   "cig": 2
+  },
+  {
+   "anno": 2005,
+   "subappalti": 2,
+   "cig": 2
+  },
+  {
+   "anno": 2006,
+   "subappalti": 13,
+   "cig": 4
+  },
+  {
+   "anno": 2007,
+   "subappalti": 111,
+   "cig": 87
+  },
+  {
+   "anno": 2008,
+   "subappalti": 3427,
+   "cig": 1880
+  },
+  {
+   "anno": 2009,
+   "subappalti": 11674,
+   "cig": 5378
+  },
+  {
+   "anno": 2010,
+   "subappalti": 14612,
+   "cig": 6490
+  },
+  {
+   "anno": 2011,
+   "subappalti": 16024,
+   "cig": 6994
+  },
+  {
+   "anno": 2012,
+   "subappalti": 16386,
+   "cig": 6637
+  },
+  {
+   "anno": 2013,
+   "subappalti": 15870,
+   "cig": 6422
+  },
+  {
+   "anno": 2014,
+   "subappalti": 17599,
+   "cig": 7138
+  },
+  {
+   "anno": 2015,
+   "subappalti": 16570,
+   "cig": 7093
+  },
+  {
+   "anno": 2016,
+   "subappalti": 16087,
+   "cig": 6724
+  },
+  {
+   "anno": 2017,
+   "subappalti": 15165,
+   "cig": 6444
+  },
+  {
+   "anno": 2018,
+   "subappalti": 15445,
+   "cig": 6724
+  },
+  {
+   "anno": 2019,
+   "subappalti": 17074,
+   "cig": 8053
+  },
+  {
+   "anno": 2020,
+   "subappalti": 19177,
+   "cig": 9215
+  },
+  {
+   "anno": 2021,
+   "subappalti": 22411,
+   "cig": 11276
+  },
+  {
+   "anno": 2022,
+   "subappalti": 23352,
+   "cig": 10945
+  },
+  {
+   "anno": 2023,
+   "subappalti": 26530,
+   "cig": 12693
+  },
+  {
+   "anno": 2024,
+   "subappalti": 24730,
+   "cig": 10782
+  },
+  {
+   "anno": 2025,
+   "subappalti": 15717,
+   "cig": 6436
+  },
+  {
+   "anno": 2026,
+   "subappalti": 44,
+   "cig": 40
+  }
+ ],
+ "lavorazioni": {
+  "cig_con_tipo": 106394,
+  "quota": 87.9,
+  "tipi": [
+   {
+    "tipo": "MANUTENZIONE STRAORDINARIA",
+    "cig": 35097,
+    "quota": 33.0
+   },
+   {
+    "tipo": "COSTRUZIONE",
+    "cig": 27860,
+    "quota": 26.2
+   },
+   {
+    "tipo": "RISTRUTTURAZIONE",
+    "cig": 13038,
+    "quota": 12.3
+   },
+   {
+    "tipo": "MANUTENZIONE",
+    "cig": 10151,
+    "quota": 9.5
+   },
+   {
+    "tipo": "MANUTENZIONE ORDINARIA",
+    "cig": 8192,
+    "quota": 7.7
+   },
+   {
+    "tipo": "RESTAURO",
+    "cig": 3847,
+    "quota": 3.6
+   },
+   {
+    "tipo": "ACQUISTO",
+    "cig": 3691,
+    "quota": 3.5
+   },
+   {
+    "tipo": "RECUPERO",
+    "cig": 3212,
+    "quota": 3.0
+   }
+  ]
+ }
+}

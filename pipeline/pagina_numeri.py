@@ -410,6 +410,7 @@ def pagina(mese: str) -> str:
     vince = carica(CFG.istantanee / mese / "chi_vince.json") or {}
     avanz = carica(CFG.istantanee / mese / "avanzamento.json") or {}
     finanz = carica(CFG.istantanee / mese / "finanziamento.json") or {}
+    sub = carica(CFG.istantanee / mese / "subappalti.json") or {}
     sent = carica(CFG.istantanee / mese / "sentinelle.json") or {}
 
     serie = appalti.get("serie_nazionale") or []
@@ -472,6 +473,10 @@ def pagina(mese: str) -> str:
     if c_vince:
         p.append('<a class="aggancio" href="#vince"><span>imprese aggiudicatarie</span><strong>%s</strong>'
                  '<em>su %s CIG</em></a>' % (it(vince.get("imprese")), it(vince.get("cig_aggiudicati"))))
+    if sub.get("subappalti"):
+        p.append('<a class="aggancio" href="#subappalto"><span>gare con un subappalto</span>'
+                 '<strong>%s</strong><em>su %s imprese subappaltatrici</em></a>'
+                 % (it(sub.get("cig")), it(sub.get("subappaltatrici"))))
     if agg:
         p.append('<a class="aggancio" href="#qualita"><span>righe ANAC</span>'
                  '<strong>%s</strong><em>aggiudicazioni, tutte le annualità</em></a>' % it(agg.get("righe")))
@@ -721,6 +726,53 @@ def pagina(mese: str) -> str:
                      'contratti di piccolo importo da poche opere di grande dimensione.</div>')
         p.append(sezione("vince", "05 · aggiudicatari", "Chi vince gli appalti", "\n".join(corpo)))
 
+    # ---------------------------------------------------------------- subappalto
+    if sub.get("subappalti"):
+        cat = sub.get("categorie") or []
+        lav = sub.get("lavorazioni") or {}
+        pcg = sub.get("per_cig") or {}
+        conc = sub.get("concentrazione") or {}
+        prima_cat = cat[0] if cat else {}
+        corpo = [verdetto(
+            "Il subappalto è autorizzato in <b>%s</b> gare: la categoria più frequente è "
+            "<b>%s</b> (%s dei subappalti)."
+            % (it(sub.get("cig")), html.escape(prima_cat.get("codice") or "n.d."),
+               pc(prima_cat.get("quota"))),
+            "%s autorizzazioni in tutto. Le imprese che ricevono un subappalto sono %s, e per il "
+            "%s ne ricevono <b>uno solo</b>; in %s gare il subappalto è uno solo."
+            % (it(sub.get("subappalti")), it(sub.get("subappaltatrici")),
+               pc(conc.get("quota_con_un_solo")), it(pcg.get("uno"))), "cautela")]
+        corpo.append('<div class="colonne">')
+        corpo.append(numero("autorizzazioni", it(sub.get("subappalti")), "di subappalto registrate"))
+        corpo.append(numero("gare con subappalto", it(sub.get("cig")), "CIG con almeno un'autorizzazione"))
+        corpo.append(numero("chi subappalta", it(sub.get("subappaltanti")), "imprese"))
+        corpo.append(numero("chi lo riceve", it(sub.get("subappaltatrici")), "imprese subappaltatrici"))
+        corpo.append("</div>")
+        corpo.append('<h3 class="etichetta">In quali categorie di lavoro (SOA)</h3>')
+        corpo.append(barre([(c["codice"], c["subappalti"], it(c["subappalti"]),
+                             (c.get("descrizione") or "")[:44]) for c in cat]))
+        if lav.get("tipi"):
+            righe = [[x["tipo"], it(x["cig"]), pc(x.get("quota"))] for x in lav["tipi"]]
+            corpo.append(chiuso("Che lavori sono quelli subappaltati",
+                                tabella(["tipo di lavorazione", "gare con subappalto", "quota"], righe,
+                                        numeriche=(1, 2),
+                                        didascalia="Tipo di lavorazione delle gare che hanno "
+                                                  "almeno un subappalto")))
+        if sub.get("anni"):
+            righe = [[str(a["anno"]), it(a["subappalti"]), it(a["cig"])]
+                     for a in reversed(sub["anni"][-10:])]
+            corpo.append(chiuso("Anno per anno",
+                                tabella(["anno", "autorizzazioni", "gare"], righe, numeriche=(1, 2),
+                                        didascalia="Autorizzazioni di subappalto e gare con "
+                                                  "subappalto, per anno di autorizzazione")))
+        corpo.append('<div class="nota"><b>Qui non ci sono soldi</b>Il dataset «subappalti» non '
+                     'ha importi: dice <i>quante</i> autorizzazioni sono state date e <i>fra '
+                     'chi</i>, non quanto valgono. Subappaltare è previsto dal codice dei '
+                     'contratti: quello che si conta è l\'autorizzazione registrata, non un '
+                     'sospetto.</div>')
+        p.append(sezione("subappalto", "06 · il subappalto",
+                         "Chi fa il lavoro, quando non lo fa chi ha vinto", "\n".join(corpo)))
+
     # ---------------------------------------------------------------- qualità del dato
     if qualita.get("mesi"):
         ultimo = qualita["mesi"][-1]
@@ -758,7 +810,7 @@ def pagina(mese: str) -> str:
                      'lo si usa in un incrocio. I file mensili dei CIG, inoltre, non contengono il '
                      'CUP: il collegamento con il progetto si trova nel dataset «cup», pubblicato a '
                      'parte.</div>')
-        p.append(sezione("qualita", "06 · qualità del dato", "Quanto ci si può fidare della fonte",
+        p.append(sezione("qualita", "07 · qualità del dato", "Quanto ci si può fidare della fonte",
                          "\n".join(corpo)))
 
     # ---------------------------------------------------------------- flussi
@@ -798,7 +850,7 @@ def pagina(mese: str) -> str:
                      'aggiornato: i mesi più recenti dell\'anno in corso sono quindi incompleti. I '
                      'CIG pubblicati, che arrivano dai file mensili, sono invece aggiornati di mese '
                      'in mese.</div>')
-        p.append(sezione("flussi", "07 · flussi", "Che cosa è nuovo, mese per mese", "\n".join(corpo)))
+        p.append(sezione("flussi", "08 · flussi", "Che cosa è nuovo, mese per mese", "\n".join(corpo)))
 
     # ---------------------------------------------------------------- stato delle fonti
     if sent:
@@ -840,7 +892,7 @@ def pagina(mese: str) -> str:
                      'banche dati italiane non consentono il download dai centri di elaborazione '
                      'dati. Per questo il rinnovo gira da una rete normale, non in cloud. I limiti '
                      'dei dati sono dichiarati qui, accanto ai numeri che riguardano.</div>')
-        p.append(sezione("fonti", "08 · stato delle fonti", "A che punto sono i dati", "\n".join(corpo)))
+        p.append(sezione("fonti", "09 · stato delle fonti", "A che punto sono i dati", "\n".join(corpo)))
 
     p.append("</main>")
     p.append('<footer><div class="dentro">')
