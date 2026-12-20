@@ -56,6 +56,13 @@ pagina — **numeri.html**, nello stile della demo, senza JavaScript né libreri
 rifà ogni mese. La tavolozza e i caratteri sono quelli di `index.html` (fondo scuro, testo color
 crema, accento arancione, monospazio per le etichette): le due pagine sono la stessa cosa.
 
+Chi vuole seguire i numeri senza tornare a guardare la pagina si iscrive al feed:
+`feed_rss.py` scrive **feed.xml** (RSS 2.0), un elemento per ogni mese chiuso con i numeri di
+testa — CIG pubblicati, bando tipico, quanti affidamenti diretti, quanti bandi oltre i 50
+milioni — e il collegamento alla pagina. I numeri si leggono dagli stessi JSON di `istantanee/`
+che usa la pagina, quindi il feed non può dire una cosa diversa; la pagina dichiara il feed con
+`<link rel="alternate">`. Nessun server: è un file fermo nel repository, come la pagina.
+
 ## Le cinque cose che escono ogni mese
 
 Oltre all'indice, il rinnovo lascia cinque prodotti, ognuno con il suo script, il suo file e il suo
