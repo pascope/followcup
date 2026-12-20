@@ -23,6 +23,22 @@ jobs:
           done
           echo "Tutti i JSON sono validi."
 
+      - name: Verifica che il feed RSS sia XML valido e abbia elementi
+        run: |
+          set -e
+          python3 - <<'EOF'
+          import xml.etree.ElementTree as ET
+
+          radice = ET.parse("feed.xml").getroot()
+          voci = radice.findall("./channel/item")
+          if not voci:
+              raise SystemExit("feed.xml senza elementi")
+          for v in voci[:3]:
+              if not (v.findtext("title") and v.findtext("link") and v.findtext("guid")):
+                  raise SystemExit("elemento del feed incompleto")
+          print(f"feed.xml: XML valido, {len(voci)} elementi.")
+          EOF
+
       - name: Verifica che ogni CUP in indice.json abbia i file dossier
         run: |
           set -e

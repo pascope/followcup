@@ -135,11 +135,10 @@ body::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:non
   @keyframes scrollGrow{to{transform:scaleX(1);}}
 }
 .dentro{max-width:1080px; margin:0 auto; padding:0 48px;}
-@media (max-width:680px){ .dentro{padding:0 20px;} body{font-size:16px;} }
 a:focus-visible, summary:focus-visible, details .corpo:focus-visible{
   outline:2px solid var(--ink); outline-offset:3px; border-radius:4px;}
 summary:focus-visible{outline-offset:-2px;}
-header.hero{padding:104px 0 64px; border-bottom:1px solid var(--border);}
+header.hero{padding:104px 0 64px;}
 .occhiello{font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.14em;
   text-transform:uppercase; color:var(--accent-text); margin:0 0 20px;}
 h1{font-family:'Space Grotesk',sans-serif; font-size:clamp(2.5rem,5.4vw,4.4rem); font-weight:700;
@@ -158,22 +157,28 @@ p.sotto{max-width:60ch; color:var(--muted); margin:0; font-size:18px;}
   font-size:clamp(1.75rem,3.2vw,2.6rem); font-weight:700; letter-spacing:-.02em; line-height:1.1;
   font-variant-numeric:tabular-nums;}
 .aggancio em{font-style:normal; display:block; margin-top:8px; font-size:13.5px; color:var(--muted);}
-section{padding:84px 0; border-bottom:1px solid var(--border); scroll-margin-top:56px;}
-@media (max-width:680px){
-  header.hero{padding:56px 0 40px;} section{padding:56px 0;} footer{padding:44px 0 56px;}
-}
+section{padding:84px 0; scroll-margin-top:56px;}
+/* la cucitura fra un blocco e l'altro si ferma dove finisce il testo: da bordo a bordo
+   sembrava un taglio nella pagina, non una pausa */
+header.hero, section{position:relative;}
+header.hero::after, section::after{content:""; position:absolute; bottom:0; left:50%;
+  transform:translateX(-50%); width:min(calc(100% - 96px), 984px); height:1px;
+  background:var(--border);}
 .etichetta{font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.14em;
   text-transform:uppercase; color:var(--accent-text); margin:0 0 12px; font-weight:400;}
 h2{font-family:'Space Grotesk',sans-serif; font-size:clamp(1.7rem,2.8vw,2.5rem); font-weight:600;
   letter-spacing:-.018em; margin:0 0 18px; max-width:24ch;}
 .verdetto{position:relative; border:1px solid var(--border); border-radius:var(--radius);
-  background:var(--surface); padding:30px 32px; margin:0 0 28px; overflow:hidden;}
+  background:var(--surface); padding:30px 32px; margin:0 0 28px; overflow:hidden;
+  --verdetto-barra:var(--accent); --verdetto-numero:var(--accent-text);}
 .verdetto::before{content:""; position:absolute; top:0; left:0; width:100%; height:3px;
-  background:var(--accent);}
-@media (max-width:680px){ .verdetto{padding:22px 20px;} }
+  background:var(--verdetto-barra);}
+/* la barra e il numero dicono che cosa è la frase: arancione quando è il numero, sabbia quando
+   è un avviso su come leggerlo */
+.verdetto-cautela{--verdetto-barra:var(--parziale); --verdetto-numero:var(--parziale);}
 .verdetto strong{display:block; font-family:'Space Grotesk',sans-serif;
   font-size:clamp(1.35rem,2.2vw,1.9rem); font-weight:600; letter-spacing:-.015em; line-height:1.25;}
-.verdetto strong b{color:var(--accent-text); font-weight:700; font-variant-numeric:tabular-nums;}
+.verdetto strong b{color:var(--verdetto-numero); font-weight:700; font-variant-numeric:tabular-nums;}
 .verdetto span{display:block; margin-top:12px; color:var(--muted); font-size:15.5px;}
 .colonne{display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:14px; margin:0 0 30px;}
 .numero{border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); padding:18px 20px;}
@@ -195,7 +200,6 @@ h2{font-family:'Space Grotesk',sans-serif; font-size:clamp(1.7rem,2.8vw,2.5rem);
 .colonna .pieno-v{width:100%; background:var(--accent); border-radius:3px 3px 0 0; min-height:2px;
   flex:0 0 auto;}
 .colonna .mese{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted);}
-@media (max-width:680px){ .colonna .pista-v{height:120px;} .colonna .valore{font-size:11px;} }
 /* barre orizzontali: una griglia sola per tutte le righe, così le colonne combaciano */
 .barre{display:grid; grid-template-columns:minmax(110px,1.1fr) minmax(0,3fr) max-content;
   column-gap:14px; margin:0 0 30px;}
@@ -208,16 +212,6 @@ h2{font-family:'Space Grotesk',sans-serif; font-size:clamp(1.7rem,2.8vw,2.5rem);
 .barra .val{font-family:'JetBrains Mono',monospace; font-size:13.5px; color:var(--ink);
   text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap;}
 .barra .val small{display:block; color:var(--muted); font-size:12px;}
-@media (max-width:680px){
-  .barre{display:block;}
-  .barra{display:grid; grid-template-columns:1fr auto; grid-template-areas:"nome val" "pista pista";
-    gap:7px 12px; padding:12px 0; border-bottom:1px solid var(--border);}
-  .barra > div{border-bottom:none; padding:0;}
-  .barra:last-child{border-bottom:none;}
-  .barra .nome{grid-area:nome; white-space:normal;}
-  .barra .val{grid-area:val;}
-  .barra .pista{grid-area:pista;}
-}
 details{border:1px solid var(--border); border-radius:var(--radius); background:var(--surface);
   margin:0 0 22px;}
 details summary{cursor:pointer; padding:16px 20px; font-family:'JetBrains Mono',monospace;
@@ -229,7 +223,6 @@ details[open] summary::after{content:"\\2212";}
 details summary:hover{color:var(--ink);}
 /* le tabelle scorrono invece di essere tagliate: sul telefono sono più larghe del foglio */
 details .corpo{padding:0 20px 6px; overflow-x:auto;}
-@media (max-width:680px){ details .corpo{padding:0 12px 6px;} }
 table{border-collapse:collapse; width:100%; min-width:max-content; font-size:14.5px; margin:6px 0 18px;}
 th{font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.06em; text-transform:uppercase;
   color:var(--muted); text-align:left; padding:11px 12px; border-bottom:1px solid var(--border);
@@ -258,12 +251,6 @@ td.num,th.num{text-align:right; font-variant-numeric:tabular-nums; font-family:'
 .fonte .stato.ok{color:var(--ok); background:var(--ok-soft);}
 .fonte .stato.ko{color:var(--danger); background:var(--danger-soft);}
 .fonte .stato.attesa{color:var(--parziale); background:var(--parziale-soft);}
-@media (max-width:680px){
-  .fonti, .fonte, .fonte > div{display:block; width:auto;}
-  .fonte{padding:16px 0; border-bottom:1px solid var(--border);}
-  .fonte > div{border-bottom:none; padding:2px 0; width:auto !important;}
-  .fonte > .stato-cella{text-align:left; padding-top:10px;}
-}
 footer{padding:64px 0 80px; color:var(--muted); font-size:14px;}
 footer a{color:var(--accent-text); text-decoration:none; border-bottom:1px solid rgba(255,160,107,.35);}
 footer a:hover{border-bottom-color:var(--accent-text);}
@@ -272,6 +259,32 @@ footer a:hover{border-bottom-color:var(--accent-text);}
   border:1px solid var(--border); border-radius:999px; padding:10px 18px;
   transition:border-color var(--dur-fast) var(--ease-out);}
 .indietro:hover{border-color:var(--accent); color:var(--accent-text);}
+
+/* un solo punto di rottura per tutto il foglio: sotto i 640 px la pagina si stringe e basta */
+@media (max-width:640px){
+  body{font-size:16px;}
+  .dentro{padding:0 20px;}
+  header.hero{padding:56px 0 40px;}
+  section{padding:56px 0;}
+  footer{padding:44px 0 56px;}
+  header.hero::after, section::after{width:calc(100% - 40px);}
+  .verdetto{padding:22px 20px;}
+  .colonna .pista-v{height:120px;}
+  .colonna .valore{font-size:11px;}
+  .barre{display:block;}
+  .barra{display:grid; grid-template-columns:1fr auto; grid-template-areas:"nome val" "pista pista";
+    gap:7px 12px; padding:12px 0; border-bottom:1px solid var(--border);}
+  .barra > div{border-bottom:none; padding:0;}
+  .barra:last-child{border-bottom:none;}
+  .barra .nome{grid-area:nome; white-space:normal;}
+  .barra .val{grid-area:val;}
+  .barra .pista{grid-area:pista;}
+  details .corpo{padding:0 12px 6px;}
+  .fonti, .fonte, .fonte > div{display:block; width:auto;}
+  .fonte{padding:16px 0; border-bottom:1px solid var(--border);}
+  .fonte > div{border-bottom:none; padding:2px 0; width:auto !important;}
+  .fonte > .stato-cella{text-align:left; padding-top:10px;}
+}
 """
 
 
@@ -356,8 +369,11 @@ def numero(etichetta, valore, nota=""):
                '<em>%s</em>' % html.escape(nota) if nota else ""))
 
 
-def verdetto(frase, sotto):
-    return '<div class="verdetto"><strong>%s</strong><span>%s</span></div>' % (frase, sotto)
+def verdetto(frase, sotto, tipo=""):
+    """La tessera con la frase del numero. Con tipo="cautela" la barra in cima diventa sabbia:
+    si usa quando la frase non è solo un numero ma un avviso su come leggerlo."""
+    classe = "verdetto verdetto-%s" % tipo if tipo else "verdetto"
+    return '<div class="%s"><strong>%s</strong><span>%s</span></div>' % (classe, frase, sotto)
 
 
 def sezione(ancora, occhiello, titolo, corpo):
@@ -399,6 +415,8 @@ def pagina(mese: str) -> str:
          '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' '
          'viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' rx=\'20\' fill=\'%2313120F\'/%3E'
          '%3Ccircle cx=\'50\' cy=\'50\' r=\'28\' fill=\'%23FF4D1C\'/%3E%3C/svg%3E" />',
+         '<link rel="alternate" type="application/rss+xml" title="FollowCUP — i numeri dei dati '
+         'aperti" href="feed.xml" />',
          '<link rel="preconnect" href="https://fonts.googleapis.com">',
          '<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">',
          "<style>%s</style>" % CSS, "</head>", "<body>"]
@@ -579,7 +597,7 @@ def pagina(mese: str) -> str:
                pc(100 * ultimo["righe_ripetute"] / (ultimo["righe"] or 1))),
             "E l'%s dei CIG di quel mese era già comparso in un altro file: dal 2026 i file sono "
             "delta. Chi somma i mesi senza togliere i doppioni gonfia i numeri."
-            % pc(100 * ultimo["gia_visti_altrove"] / (ultimo["cig_distinti"] or 1)))]
+            % pc(100 * ultimo["gia_visti_altrove"] / (ultimo["cig_distinti"] or 1)), "cautela")]
         corpo.append('<div class="colonne">')
         corpo.append(numero("file mensili guardati", it(len(qualita["mesi"])), "gli ultimi della serie"))
         if agg:

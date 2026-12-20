@@ -15,12 +15,31 @@ controlli previsti trovano contraddizioni, o no?
 comunali, cittadini che vogliono capire un'opera del proprio territorio — e a chi ci lavora dentro e vuole
 vedere in fretta se i dati che ha davanti dicono la stessa cosa.
 
+## In English (short)
+
+FollowCUP is a personal, 100% local tool that cross-checks Italian public-spending open data using the
+**CUP** (the national project code) as the reading key: OpenCUP/PNRR projects, ANAC tenders, MOP
+public-works monitoring (State Accountant General), SILOS strategic works (Chamber of Deputies) and
+Italia Domani/ReGiS payments. Cross-checks produce a verdict: do the sources agree, or not?
+
+This repository holds a **static demo** (three real, already-computed cases) and the **monthly pipeline**
+that rebuilds the numbers straight from the public sources and publishes them on the
+[numbers page](https://pascope.github.io/followcup/numeri.html). Monthly updates are also available as a
+feed: [`feed.xml`](https://pascope.github.io/followcup/feed.xml).
+
+Everything runs locally in Python — no server, no cloud — and the data stays under each owner's open
+licence (ANAC CC BY 4.0, Italia Domani CC BY 4.0, ISTAT CC BY 3.0 IT, OpenCUP CC BY). Code: MIT. The rest
+of this document is in Italian.
+
 ## Cos'è questo repository: la demo, non il tool
 
 Questo repository contiene **la demo statica** per GitHub Pages: niente server, solo **3 casi reali già
 verificati e precaricati** (uno per ciascun esito possibile). In più, dalla cartella `pipeline/`, contiene il
-**monitoraggio mensile** dei CUP delle tre misure del Ministero dell'interno: codice, controlli, numeri e
-bollettini — descritto più sotto.
+**monitoraggio mensile dei dati aperti**: i numeri del mese (appalti pubblici, PNRR per missione, appalti
+comune per comune, chi vince gli appalti, qualità del dato ANAC), i controlli che li tengono onesti, la
+pagina [`numeri.html`](https://pascope.github.io/followcup/numeri.html) e l'**indice CUP→CIG** in CSV —
+descritto più sotto. Il monitoraggio delle misure del Ministero dell'interno è lavoro dell'ufficio e vive
+nel repository privato: qui non c'è.
 
 > **La demo mostra confronti già generati e salvati** in `demo-data/`, prodotti da un'istanza locale del tool
 > completo. **Non** interroga le banche dati mentre la usi e **non** permette di analizzare un CUP arbitrario:
@@ -137,6 +156,11 @@ qualità del dato e lo stato delle fonti in una pagina **nello stile della demo*
 testo color crema, accento arancione, etichette in monospazio. La genera `pipeline/pagina_numeri.py`
 dai JSON del mese (niente JavaScript, niente librerie) e il rinnovo la rifà ogni volta. Il
 collegamento è anche nella pagina della demo.
+
+Chi vuole seguire i numeri senza tornare a guardare la pagina si iscrive al **feed RSS**:
+[`feed.xml`](https://pascope.github.io/followcup/feed.xml). Un elemento per ogni mese chiuso, con i
+numeri di testa (CIG pubblicati, bando tipico, quanti affidamenti diretti). Lo genera
+`pipeline/feed_rss.py` dagli stessi JSON della pagina, quindi non può dire una cosa diversa.
 
 ![La pagina dei numeri di FollowCUP](screenshot-numeri.png)
 

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>FollowCUP — i numeri dei dati aperti</title>
+    <link>https://pascope.github.io/followcup/numeri.html</link>
+    <atom:link href="https://pascope.github.io/followcup/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Appalti pubblici, PNRR e aggiudicatari letti dalle fonti pubbliche italiane (ANAC, Italia Domani, ISTAT, OpenCUP): un avviso al mese, con i numeri del mese chiuso e il metodo per ricontrollarli.</description>
+    <language>it-IT</language>
+    <lastBuildDate>Sun, 20 Dec 2026 11:12:59 +0000</lastBuildDate>
+    <generator>FollowCUP — pipeline dei numeri</generator>
+    <copyright>Dati dei rispettivi titolari: ANAC CC BY 4.0, Italia Domani CC BY 4.0, ISTAT CC BY 3.0 IT, OpenCUP CC BY. Codice: https://github.com/pascope/followcup</copyright>
+    <item>
+      <title>Appalti pubblici, novembre 2026: 139.931 CIG</title>
+      <link>https://pascope.github.io/followcup/numeri.html#appalti</link>
+      <guid isPermaLink="false">followcup-2026-11</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Nel mese chiuso di novembre 2026 l&#x27;ANAC ha pubblicato 139.931 CIG. Il bando tipico vale 17.118 euro; il 87,9% dei bandi è affidamento diretto, con procedura aperta solo il 3,6%. Bandi oltre 50 milioni: 912.</description>
+    </item>
+    <item>
+      <title>Appalti pubblici, ottobre 2026: 34.507 CIG</title>
+      <link>https://pascope.github.io/followcup/numeri.html#appalti</link>
+      <guid isPermaLink="false">followcup-2026-10</guid>
+      <pubDate>Sat, 31 Oct 2026 00:00:00 +0000</pubDate>
+      <description>Nel mese chiuso di ottobre 2026 l&#x27;ANAC ha pubblicato 34.507 CIG. Il bando tipico vale 39.481 euro; il 51,3% dei bandi è affidamento diretto, con procedura aperta solo il 14,8%. Bandi oltre 50 milioni: 1.511.</description>
+    </item>
+    <item>
+      <title>Appalti pubblici, settembre 2026: 112.331 CIG</title>
+      <link>https://pascope.github.io/followcup/numeri.html#appalti</link>
+      <guid isPermaLink="false">followcup-2026-09</guid>
+      <pubDate>Wed, 30 Sep 2026 00:00:00 +0000</pubDate>
+      <description>Nel mese chiuso di settembre 2026 l&#x27;ANAC ha pubblicato 112.331 CIG. Il bando tipico vale 18.150 euro; il 85,9% dei bandi è affidamento diretto, con procedura aperta solo il 4,2%. Bandi oltre 50 milioni: 693.</description>
+    </item>
+    <item>
+      <title>Appalti pubblici, agosto 2026: 80.297 CIG</title>
+      <link>https://pascope.github.io/followcup/numeri.html#appalti</link>
+      <guid isPermaLink="false">followcup-2026-08</guid>
+      <pubDate>Mon, 31 Aug 2026 00:00:00 +0000</pubDate>
+      <description>Nel mese chiuso di agosto 2026 l&#x27;ANAC ha pubblicato 80.297 CIG. Il bando tipico vale 19.000 euro; il 84,8% dei bandi è affidamento diretto, con procedura aperta solo il 4,6%. Bandi oltre 50 milioni: 855.</description>
+    </item>
+    <item>
+      <title>Appalti pubblici, luglio 2026: 127.504 CIG</title>
+      <link>https://pascope.github.io/followcup/numeri.html#appalti</link>
+      <guid isPermaLink="false">followcup-2026-07</guid>
+      <pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate>
+      <description>Nel mese chiuso di luglio 2026 l&#x27;ANAC ha pubblicato 127.504 CIG. Il bando tipico vale 19.200 euro; il 86,2% dei bandi è affidamento diretto, con procedura aperta solo il 4,2%. Bandi oltre 50 milioni: 979.</description>
+    </item>
+    <item>
+      <title>Appalti pubblici, giugno 2026: 123.987 CIG</title>
+      <link>https://pascope.github.io/followcup/numeri.html#appalti</link>
+      <guid isPermaLink="false">followcup-2026-06</guid>
+      <pubDate>Tue, 30 Jun 2026 00:00:00 +0000</pubDate>
+      <description>Nel mese chiuso di giugno 2026 l&#x27;ANAC ha pubblicato 123.987 CIG. Il bando tipico vale 20.000 euro; il 86,5% dei bandi è affidamento diretto, con procedura aperta solo il 3,9%. Bandi oltre 50 milioni: 3.028.</description>
+    </item>
+    <item>
+      <title>Appalti pubblici, maggio 2026: 37.884 CIG</title>
+      <link>https://pascope.github.io/followcup/numeri.html#appalti</link>
+      <guid isPermaLink="false">followcup-2026-05</guid>
+      <pubDate>Sun, 31 May 2026 00:00:00 +0000</pubDate>
+      <description>Nel mese chiuso di maggio 2026 l&#x27;ANAC ha pubblicato 37.884 CIG. Il bando tipico vale 28.338 euro; il 69,5% dei bandi è affidamento diretto, con procedura aperta solo il 7,4%. Bandi oltre 50 milioni: 923.</description>
+    </item>
+    <item>
+      <title>Appalti pubblici, aprile 2026: 38.867 CIG</title>
+      <link>https://pascope.github.io/followcup/numeri.html#appalti</link>
+      <guid isPermaLink="false">followcup-2026-04</guid>
+      <pubDate>Thu, 30 Apr 2026 00:00:00 +0000</pubDate>
+      <description>Nel mese chiuso di aprile 2026 l&#x27;ANAC ha pubblicato 38.867 CIG. Il bando tipico vale 30.000 euro; il 65,3% dei bandi è affidamento diretto, con procedura aperta solo il 7,6%. Bandi oltre 50 milioni: 1.409.</description>
+    </item>
+    <item>
+      <title>Appalti pubblici, marzo 2026: 36.429 CIG</title>
+      <link>https://pascope.github.io/followcup/numeri.html#appalti</link>
+      <guid isPermaLink="false">followcup-2026-03</guid>
+      <pubDate>Tue, 31 Mar 2026 00:00:00 +0000</pubDate>
+      <description>Nel mese chiuso di marzo 2026 l&#x27;ANAC ha pubblicato 36.429 CIG. Il bando tipico vale 29.200 euro; il 65,4% dei bandi è affidamento diretto, con procedura aperta solo il 8,1%. Bandi oltre 50 milioni: 513.</description>
+    </item>
+    <item>
+      <title>Appalti pubblici, febbraio 2026: 32.524 CIG</title>
+      <link>https://pascope.github.io/followcup/numeri.html#appalti</link>
+      <guid isPermaLink="false">followcup-2026-02</guid>
+      <pubDate>Sat, 28 Feb 2026 00:00:00 +0000</pubDate>
+      <description>Nel mese chiuso di febbraio 2026 l&#x27;ANAC ha pubblicato 32.524 CIG. Il bando tipico vale 27.301 euro; il 58,1% dei bandi è affidamento diretto, con procedura aperta solo il 7,4%. Bandi oltre 50 milioni: 467.</description>
+    </item>
+    <item>
+      <title>Appalti pubblici, gennaio 2026: 24.978 CIG</title>
+      <link>https://pascope.github.io/followcup/numeri.html#appalti</link>
+      <guid isPermaLink="false">followcup-2026-01</guid>
+      <pubDate>Sat, 31 Jan 2026 00:00:00 +0000</pubDate>
+      <description>Nel mese chiuso di gennaio 2026 l&#x27;ANAC ha pubblicato 24.978 CIG. Il bando tipico vale 31.200 euro; il 60,9% dei bandi è affidamento diretto, con procedura aperta solo il 8,5%. Bandi oltre 50 milioni: 1.123.</description>
+    </item>
+    <item>
+      <title>Appalti pubblici, dicembre 2025: 35.383 CIG</title>
+      <link>https://pascope.github.io/followcup/numeri.html#appalti</link>
+      <guid isPermaLink="false">followcup-2025-12</guid>
+      <pubDate>Wed, 31 Dec 2025 00:00:00 +0000</pubDate>
+      <description>Nel mese chiuso di dicembre 2025 l&#x27;ANAC ha pubblicato 35.383 CIG. Il bando tipico vale 31.895 euro; il 63,5% dei bandi è affidamento diretto, con procedura aperta solo il 9,4%. Bandi oltre 50 milioni: 1.088.</description>
+    </item>
+  </channel>
+</rss>
