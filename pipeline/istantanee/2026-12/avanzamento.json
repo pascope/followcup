@@ -1,0 +1,497 @@
+{
+ "mese": "2026-12",
+ "generato_il": "2026-12-20",
+ "fonti": {
+  "sal": "ANAC — Banca Dati Nazionale dei Contratti Pubblici, dataset «stati di avanzamento» (SAL): per CIG ogni stato di avanzamento emesso, con importo, giorni di scostamento, giorni di proroga e pagamento certificato"
+ },
+ "nota": "l'importo del SAL è cumulativo (a tutto il SAL): i totali si leggono come ordine di grandezza e si mostra la mediana; gli importi oltre il miliardo e i giorni oltre dieci anni sono esclusi; le date fuori dal 2000-oggi sono scartate e contate",
+ "righe": 1274801,
+ "data_illeggibile": 245,
+ "cig": 343824,
+ "sal": {
+  "totale": 1274556,
+  "in_linea": 1234693,
+  "in_ritardo": 32813,
+  "in_anticipo": 7050,
+  "senza_flag": 0,
+  "quota_ritardo": 2.6,
+  "quota_anticipo": 0.6,
+  "quota_senza_flag": 0.0
+ },
+ "ritardi": {
+  "con_giorni": 28846,
+  "giorni_mediana": 60.0,
+  "giorni_p90": 260.0,
+  "giorni_massimi": 3485.0,
+  "oltre": {
+   "oltre 180 giorni": 4738,
+   "oltre un anno": 1532
+  },
+  "oltre_180": 4738,
+  "oltre_un_anno": 1532,
+  "quota_oltre_un_anno": 5.3
+ },
+ "certificazione": {
+  "sal_certificati": 710041,
+  "quota": 55.7,
+  "importo_mediano": 80456.0,
+  "importo_totale": 161094889331.26,
+  "attesa_mediana_giorni": 4,
+  "attesa_p90_giorni": 64
+ },
+ "proroghe": {
+  "sal_con_proroga": 34861,
+  "quota": 2.7,
+  "giorni_mediana": 60.0,
+  "giorni_massimi": 3120.0
+ },
+ "importo_sal": {
+  "mediana": 130683.83,
+  "mediana_ultimo_per_cig": 97300.0,
+  "cig_con_importo": 340348
+ },
+ "sal_per_cig": {
+  "uno": 142957,
+  "due": 62867,
+  "tre": 42144,
+  "quattro_o_piu": 95706,
+  "mediana": 2,
+  "massimi": 1419
+ },
+ "per_anno": [
+  {
+   "anno": 2000,
+   "sal": 4,
+   "in_linea": 4,
+   "in_ritardo": 0,
+   "in_anticipo": 0,
+   "senza_flag": 0,
+   "quota_ritardo": 0.0,
+   "importo_mediano": 200129.54,
+   "certificati": 2,
+   "importo_certificato": 83326.94
+  },
+  {
+   "anno": 2001,
+   "sal": 8,
+   "in_linea": 8,
+   "in_ritardo": 0,
+   "in_anticipo": 0,
+   "senza_flag": 0,
+   "quota_ritardo": 0.0,
+   "importo_mediano": 205229.02,
+   "certificati": 6,
+   "importo_certificato": 996958.3
+  },
+  {
+   "anno": 2002,
+   "sal": 5,
+   "in_linea": 5,
+   "in_ritardo": 0,
+   "in_anticipo": 0,
+   "senza_flag": 0,
+   "quota_ritardo": 0.0,
+   "importo_mediano": 16506.0,
+   "certificati": 1,
+   "importo_certificato": 12751.36
+  },
+  {
+   "anno": 2004,
+   "sal": 11,
+   "in_linea": 11,
+   "in_ritardo": 0,
+   "in_anticipo": 0,
+   "senza_flag": 0,
+   "quota_ritardo": 0.0,
+   "importo_mediano": 262093.51,
+   "certificati": 9,
+   "importo_certificato": 2171680.99
+  },
+  {
+   "anno": 2005,
+   "sal": 15,
+   "in_linea": 14,
+   "in_ritardo": 1,
+   "in_anticipo": 0,
+   "senza_flag": 0,
+   "quota_ritardo": 6.7,
+   "importo_mediano": 420427.16,
+   "certificati": 11,
+   "importo_certificato": 1864120.76
+  },
+  {
+   "anno": 2006,
+   "sal": 15,
+   "in_linea": 15,
+   "in_ritardo": 0,
+   "in_anticipo": 0,
+   "senza_flag": 0,
+   "quota_ritardo": 0.0,
+   "importo_mediano": 208199.0,
+   "certificati": 9,
+   "importo_certificato": 1838193.78
+  },
+  {
+   "anno": 2007,
+   "sal": 258,
+   "in_linea": 253,
+   "in_ritardo": 4,
+   "in_anticipo": 1,
+   "senza_flag": 0,
+   "quota_ritardo": 1.6,
+   "importo_mediano": 135932.79,
+   "certificati": 219,
+   "importo_certificato": 33911154.06
+  },
+  {
+   "anno": 2008,
+   "sal": 7703,
+   "in_linea": 7415,
+   "in_ritardo": 227,
+   "in_anticipo": 61,
+   "senza_flag": 0,
+   "quota_ritardo": 2.9,
+   "importo_mediano": 129267.29,
+   "certificati": 5940,
+   "importo_certificato": 1053442364.01
+  },
+  {
+   "anno": 2009,
+   "sal": 31706,
+   "in_linea": 30138,
+   "in_ritardo": 1327,
+   "in_anticipo": 241,
+   "senza_flag": 0,
+   "quota_ritardo": 4.2,
+   "importo_mediano": 149959.44,
+   "certificati": 24010,
+   "importo_certificato": 4457484349.8
+  },
+  {
+   "anno": 2010,
+   "sal": 48107,
+   "in_linea": 45701,
+   "in_ritardo": 2088,
+   "in_anticipo": 318,
+   "senza_flag": 0,
+   "quota_ritardo": 4.3,
+   "importo_mediano": 162150.9,
+   "certificati": 35526,
+   "importo_certificato": 7103557133.53
+  },
+  {
+   "anno": 2011,
+   "sal": 55548,
+   "in_linea": 53065,
+   "in_ritardo": 2153,
+   "in_anticipo": 330,
+   "senza_flag": 0,
+   "quota_ritardo": 3.9,
+   "importo_mediano": 158668.61,
+   "certificati": 38079,
+   "importo_certificato": 8298115965.52
+  },
+  {
+   "anno": 2012,
+   "sal": 53164,
+   "in_linea": 51072,
+   "in_ritardo": 1863,
+   "in_anticipo": 229,
+   "senza_flag": 0,
+   "quota_ritardo": 3.5,
+   "importo_mediano": 170031.66,
+   "certificati": 34246,
+   "importo_certificato": 8282308827.68
+  },
+  {
+   "anno": 2013,
+   "sal": 54945,
+   "in_linea": 52986,
+   "in_ritardo": 1705,
+   "in_anticipo": 254,
+   "senza_flag": 0,
+   "quota_ritardo": 3.1,
+   "importo_mediano": 171027.21,
+   "certificati": 32023,
+   "importo_certificato": 8289267058.26
+  },
+  {
+   "anno": 2014,
+   "sal": 60777,
+   "in_linea": 58764,
+   "in_ritardo": 1693,
+   "in_anticipo": 320,
+   "senza_flag": 0,
+   "quota_ritardo": 2.8,
+   "importo_mediano": 132978.37,
+   "certificati": 34455,
+   "importo_certificato": 9047840601.07
+  },
+  {
+   "anno": 2015,
+   "sal": 64431,
+   "in_linea": 62165,
+   "in_ritardo": 1967,
+   "in_anticipo": 299,
+   "senza_flag": 0,
+   "quota_ritardo": 3.1,
+   "importo_mediano": 137553.86,
+   "certificati": 37047,
+   "importo_certificato": 9956187346.64
+  },
+  {
+   "anno": 2016,
+   "sal": 59378,
+   "in_linea": 57249,
+   "in_ritardo": 1712,
+   "in_anticipo": 417,
+   "senza_flag": 0,
+   "quota_ritardo": 2.9,
+   "importo_mediano": 127750.0,
+   "certificati": 32696,
+   "importo_certificato": 8229421931.97
+  },
+  {
+   "anno": 2017,
+   "sal": 57908,
+   "in_linea": 56225,
+   "in_ritardo": 1285,
+   "in_anticipo": 398,
+   "senza_flag": 0,
+   "quota_ritardo": 2.2,
+   "importo_mediano": 143400.0,
+   "certificati": 30671,
+   "importo_certificato": 8015628912.53
+  },
+  {
+   "anno": 2018,
+   "sal": 62210,
+   "in_linea": 60979,
+   "in_ritardo": 1046,
+   "in_anticipo": 185,
+   "senza_flag": 0,
+   "quota_ritardo": 1.7,
+   "importo_mediano": 142722.41,
+   "certificati": 32729,
+   "importo_certificato": 8615599640.3
+  },
+  {
+   "anno": 2019,
+   "sal": 67131,
+   "in_linea": 65801,
+   "in_ritardo": 1118,
+   "in_anticipo": 212,
+   "senza_flag": 0,
+   "quota_ritardo": 1.7,
+   "importo_mediano": 149904.07,
+   "certificati": 36029,
+   "importo_certificato": 8631141175.6
+  },
+  {
+   "anno": 2020,
+   "sal": 63871,
+   "in_linea": 62594,
+   "in_ritardo": 1097,
+   "in_anticipo": 180,
+   "senza_flag": 0,
+   "quota_ritardo": 1.7,
+   "importo_mediano": 198998.41,
+   "certificati": 36135,
+   "importo_certificato": 9160171730.36
+  },
+  {
+   "anno": 2021,
+   "sal": 68442,
+   "in_linea": 66501,
+   "in_ritardo": 1715,
+   "in_anticipo": 226,
+   "senza_flag": 0,
+   "quota_ritardo": 2.5,
+   "importo_mediano": 251217.53,
+   "certificati": 40075,
+   "importo_certificato": 11331498765.76
+  },
+  {
+   "anno": 2022,
+   "sal": 84051,
+   "in_linea": 81614,
+   "in_ritardo": 2102,
+   "in_anticipo": 335,
+   "senza_flag": 0,
+   "quota_ritardo": 2.5,
+   "importo_mediano": 222802.77,
+   "certificati": 47322,
+   "importo_certificato": 12921855292.32
+  },
+  {
+   "anno": 2023,
+   "sal": 122531,
+   "in_linea": 119280,
+   "in_ritardo": 2691,
+   "in_anticipo": 560,
+   "senza_flag": 0,
+   "quota_ritardo": 2.2,
+   "importo_mediano": 193367.54,
+   "certificati": 65790,
+   "importo_certificato": 14604845441.12
+  },
+  {
+   "anno": 2024,
+   "sal": 159275,
+   "in_linea": 153878,
+   "in_ritardo": 3983,
+   "in_anticipo": 1414,
+   "senza_flag": 0,
+   "quota_ritardo": 2.5,
+   "importo_mediano": 62095.2,
+   "certificati": 78772,
+   "importo_certificato": 13707346140.36
+  },
+  {
+   "anno": 2025,
+   "sal": 152323,
+   "in_linea": 148219,
+   "in_ritardo": 3034,
+   "in_anticipo": 1070,
+   "senza_flag": 0,
+   "quota_ritardo": 2.0,
+   "importo_mediano": 23199.69,
+   "certificati": 67935,
+   "importo_certificato": 9333149360.98
+  },
+  {
+   "anno": 2026,
+   "sal": 739,
+   "in_linea": 737,
+   "in_ritardo": 2,
+   "in_anticipo": 0,
+   "senza_flag": 0,
+   "quota_ritardo": 0.3,
+   "importo_mediano": 13774.53,
+   "certificati": 304,
+   "importo_certificato": 15149107.27
+  }
+ ],
+ "mesi": [
+  {
+   "mese": "2025-01",
+   "sal": 13427,
+   "in_ritardo": 199
+  },
+  {
+   "mese": "2025-02",
+   "sal": 13803,
+   "in_ritardo": 252
+  },
+  {
+   "mese": "2025-03",
+   "sal": 14613,
+   "in_ritardo": 275
+  },
+  {
+   "mese": "2025-04",
+   "sal": 14347,
+   "in_ritardo": 273
+  },
+  {
+   "mese": "2025-05",
+   "sal": 14710,
+   "in_ritardo": 549
+  },
+  {
+   "mese": "2025-06",
+   "sal": 16798,
+   "in_ritardo": 284
+  },
+  {
+   "mese": "2025-07",
+   "sal": 15400,
+   "in_ritardo": 305
+  },
+  {
+   "mese": "2025-08",
+   "sal": 10097,
+   "in_ritardo": 230
+  },
+  {
+   "mese": "2025-09",
+   "sal": 12159,
+   "in_ritardo": 167
+  },
+  {
+   "mese": "2025-10",
+   "sal": 11327,
+   "in_ritardo": 94
+  },
+  {
+   "mese": "2025-11",
+   "sal": 8768,
+   "in_ritardo": 359
+  },
+  {
+   "mese": "2025-12",
+   "sal": 6874,
+   "in_ritardo": 47
+  },
+  {
+   "mese": "2026-01",
+   "sal": 598,
+   "in_ritardo": 0
+  },
+  {
+   "mese": "2026-02",
+   "sal": 36,
+   "in_ritardo": 0
+  },
+  {
+   "mese": "2026-03",
+   "sal": 32,
+   "in_ritardo": 0
+  },
+  {
+   "mese": "2026-04",
+   "sal": 5,
+   "in_ritardo": 0
+  },
+  {
+   "mese": "2026-05",
+   "sal": 12,
+   "in_ritardo": 0
+  },
+  {
+   "mese": "2026-06",
+   "sal": 5,
+   "in_ritardo": 0
+  },
+  {
+   "mese": "2026-07",
+   "sal": 16,
+   "in_ritardo": 0
+  },
+  {
+   "mese": "2026-08",
+   "sal": 10,
+   "in_ritardo": 0
+  },
+  {
+   "mese": "2026-09",
+   "sal": 5,
+   "in_ritardo": 0
+  },
+  {
+   "mese": "2026-10",
+   "sal": 2,
+   "in_ritardo": 0
+  },
+  {
+   "mese": "2026-11",
+   "sal": 5,
+   "in_ritardo": 2
+  },
+  {
+   "mese": "2026-12",
+   "sal": 13,
+   "in_ritardo": 0
+  }
+ ]
+}

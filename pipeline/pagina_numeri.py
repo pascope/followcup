@@ -204,7 +204,10 @@ h2{font-family:'Space Grotesk',sans-serif; font-size:clamp(1.7rem,2.8vw,2.5rem);
 .barre{display:grid; grid-template-columns:minmax(110px,1.1fr) minmax(0,3fr) max-content;
   column-gap:14px; margin:0 0 30px;}
 .barra{display:contents;}
-.barra > div{padding:10px 0; border-bottom:1px solid var(--border); align-self:center;}
+/* il padding va sul nome e sul valore, non sulla pista: con box-sizing:border-box la
+   pista alta 9 px si mangiava il riempimento e le barre restavano vuote */
+.barra > div{border-bottom:1px solid var(--border); align-self:center;}
+.barra > .nome, .barra > .val{padding:10px 0;}
 .barra:last-child > div{border-bottom:none;}
 .barra .nome{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 .barra .pista{height:9px; background:rgba(243,241,234,.12); border-radius:999px; overflow:hidden;}
@@ -393,6 +396,7 @@ def pagina(mese: str) -> str:
     pnrr = carica(CFG.istantanee / mese / "pnrr.json") or {}
     appalti = carica(CFG.istantanee / mese / "appalti.json") or {}
     vince = carica(CFG.istantanee / mese / "chi_vince.json") or {}
+    avanz = carica(CFG.istantanee / mese / "avanzamento.json") or {}
     sent = carica(CFG.istantanee / mese / "sentinelle.json") or {}
 
     serie = appalti.get("serie_nazionale") or []
@@ -443,6 +447,10 @@ def pagina(mese: str) -> str:
         p.append('<a class="aggancio" href="#pnrr"><span>PNRR finanziato</span><strong>%s</strong>'
                  '<em>milioni di euro, su %s progetti</em></a>'
                  % (it((t_pnrr.get("finanziamento_pnrr") or 0) / 1e6, 1), it(t_pnrr.get("cup"))))
+    if avanz.get("sal"):
+        p.append('<a class="aggancio" href="#avanzamento"><span>lavori in ritardo</span>'
+                 '<strong>%s</strong><em>degli stati di avanzamento, su %s CIG</em></a>'
+                 % (pc(avanz["sal"].get("quota_ritardo")), it(avanz.get("cig"))))
     if c_vince:
         p.append('<a class="aggancio" href="#vince"><span>imprese aggiudicatarie</span><strong>%s</strong>'
                  '<em>su %s CIG</em></a>' % (it(vince.get("imprese")), it(vince.get("cig_aggiudicati"))))
@@ -552,6 +560,58 @@ def pagina(mese: str) -> str:
                         html.escape(pnrr["fonti"].get("estrazione_pagamenti") or "n.d.")))
         p.append(sezione("pnrr", "02 · PNRR", "Finanziato, pagato, e a che punto", "\n".join(corpo)))
 
+    # ---------------------------------------------------------------- avanzamento dei lavori
+    if avanz.get("sal"):
+        s_av = avanz["sal"]
+        r_av = avanz.get("ritardi") or {}
+        c_av = avanz.get("certificazione") or {}
+        p_av = avanz.get("proroghe") or {}
+        anni_av = avanz.get("per_anno") or []
+        corpo = [verdetto(
+            "Il <b>%s</b> degli stati di avanzamento è <b>in ritardo</b>: %s su %s."
+            % (pc(s_av.get("quota_ritardo")), it(s_av.get("in_ritardo")), it(s_av.get("totale"))),
+            "Su %s CIG con almeno un SAL, dal %d. Quando un ritardo c'è, la metà dei casi sta "
+            "entro %s giorni; %s ritardi superano l'anno."
+            % (it(avanz.get("cig")), anni_av[0]["anno"] if anni_av else 0,
+               it(r_av.get("giorni_mediana")), it(r_av.get("oltre_un_anno"))))]
+        corpo.append('<div class="colonne">')
+        corpo.append(numero("CIG con un SAL", it(avanz.get("cig")), "almeno uno stato di avanzamento"))
+        corpo.append(numero("SAL emessi", it(s_av.get("totale")), "dal %d a oggi"
+                            % (anni_av[0]["anno"] if anni_av else 0)))
+        corpo.append(numero("pagamento certificato", pc(c_av.get("quota")),
+                            "dei SAL: mediana %s €" % it(c_av.get("importo_mediano"))))
+        corpo.append(numero("ritardi oltre l'anno", it(r_av.get("oltre_un_anno")),
+                            "%s dei ritardi" % pc(r_av.get("quota_oltre_un_anno"))))
+        corpo.append("</div>")
+        ultimi_anni = anni_av[-12:]
+        corpo.append(grafico([(str(x["anno"]), x["sal"]) for x in ultimi_anni],
+                             "Stati di avanzamento emessi, anno per anno",
+                             "SAL emessi negli ultimi dodici anni: minimo %s, massimo %s, in %s."
+                             % (it(min(x["sal"] for x in ultimi_anni)),
+                                it(max(x["sal"] for x in ultimi_anni)),
+                                max(ultimi_anni, key=lambda x: x["sal"])["anno"])))
+        corpo.append('<h3 class="etichetta">Quanta parte è in ritardo, anno per anno</h3>')
+        corpo.append(barre([(str(x["anno"]), round(x["quota_ritardo"] or 0, 1),
+                             pc(x["quota_ritardo"]), "%s SAL, %s in ritardo"
+                             % (it(x["sal"]), it(x["in_ritardo"])))
+                            for x in anni_av[-8:]]))
+        righe = [[str(x["anno"]), it(x["sal"]), it(x["in_ritardo"]), pc(x["quota_ritardo"]),
+                  it(x["importo_mediano"]) + " €" if x["importo_mediano"] is not None else "n.d.",
+                  it(x["certificati"])]
+                 for x in reversed(anni_av[-10:])]
+        corpo.append(chiuso("Tutti i numeri, anno per anno",
+                            tabella(["anno", "SAL", "in ritardo", "quota", "importo mediano del SAL",
+                                     "certificati"], righe, numeriche=(1, 2, 3, 4, 5),
+                                    didascalia="Stati di avanzamento per anno: quanti, quanti in "
+                                              "ritardo e quanto vale quello tipico")))
+        corpo.append('<div class="nota"><b>Un SAL non è un pagamento</b>Lo stato di avanzamento '
+                     'dice quanti lavori sono stati eseguiti a quella data; il pagamento certificato '
+                     'è un\'altra cosa e c\'è solo per il %s dei SAL. E l\'importo del SAL è '
+                     'cumulativo (a tutto il SAL): per questo si mostra la mediana e non la '
+                     'somma.</div>' % pc(c_av.get("quota")))
+        p.append(sezione("avanzamento", "03 · avanzamento dei lavori",
+                         "I lavori procedono, e di quanto sono in ritardo", "\n".join(corpo)))
+
     # ---------------------------------------------------------------- chi vince
     if vince.get("imprese"):
         prima = (vince.get("primi") or [{}])[0]
@@ -586,7 +646,7 @@ def pagina(mese: str) -> str:
                      'forniscono materiale sanitario o servizi e prendono migliaia di affidamenti '
                      'piccoli: per questo accanto al numero c\'è la mediana, che distingue molti '
                      'contratti di piccolo importo da poche opere di grande dimensione.</div>')
-        p.append(sezione("vince", "03 · aggiudicatari", "Chi vince gli appalti", "\n".join(corpo)))
+        p.append(sezione("vince", "04 · aggiudicatari", "Chi vince gli appalti", "\n".join(corpo)))
 
     # ---------------------------------------------------------------- qualità del dato
     if qualita.get("mesi"):
@@ -625,7 +685,7 @@ def pagina(mese: str) -> str:
                      'lo si usa in un incrocio. I file mensili dei CIG, inoltre, non contengono il '
                      'CUP: il collegamento con il progetto si trova nel dataset «cup», pubblicato a '
                      'parte.</div>')
-        p.append(sezione("qualita", "04 · qualità del dato", "Quanto ci si può fidare della fonte",
+        p.append(sezione("qualita", "05 · qualità del dato", "Quanto ci si può fidare della fonte",
                          "\n".join(corpo)))
 
     # ---------------------------------------------------------------- flussi
@@ -665,7 +725,7 @@ def pagina(mese: str) -> str:
                      'aggiornato: i mesi più recenti dell\'anno in corso sono quindi incompleti. I '
                      'CIG pubblicati, che arrivano dai file mensili, sono invece aggiornati di mese '
                      'in mese.</div>')
-        p.append(sezione("flussi", "05 · flussi", "Che cosa è nuovo, mese per mese", "\n".join(corpo)))
+        p.append(sezione("flussi", "06 · flussi", "Che cosa è nuovo, mese per mese", "\n".join(corpo)))
 
     # ---------------------------------------------------------------- stato delle fonti
     if sent:
@@ -707,7 +767,7 @@ def pagina(mese: str) -> str:
                      'banche dati italiane non consentono il download dai centri di elaborazione '
                      'dati. Per questo il rinnovo gira da una rete normale, non in cloud. I limiti '
                      'dei dati sono dichiarati qui, accanto ai numeri che riguardano.</div>')
-        p.append(sezione("fonti", "06 · stato delle fonti", "A che punto sono i dati", "\n".join(corpo)))
+        p.append(sezione("fonti", "07 · stato delle fonti", "A che punto sono i dati", "\n".join(corpo)))
 
     p.append("</main>")
     p.append('<footer><div class="dentro">')

@@ -527,6 +527,46 @@ def controlla_generiche(mese: str) -> list:
                           "%s imprese, %s CIG: le quote di concentrazione crescono come devono"
                           % (it(vince.get("imprese")), it(vince.get("cig_aggiudicati")))))
 
+    avanz = leggi_json(ISTANTANEE / mese / "avanzamento.json")
+    if avanz:
+        rotte = []
+        s = avanz.get("sal") or {}
+        totale = s.get("totale") or 0
+        parti = sum((s.get(k) or 0) for k in ("in_linea", "in_ritardo", "in_anticipo", "senza_flag"))
+        if parti != totale:
+            rotte.append("in linea + in ritardo + in anticipo = %s, ma i SAL sono %s"
+                         % (it(parti), it(totale)))
+        for campo in ("quota_ritardo", "quota_anticipo", "quota_senza_flag"):
+            v = s.get(campo)
+            if v is not None and not (0 <= v <= 100):
+                rotte.append("%s = %s%%" % (campo, it(v, 1)))
+        if (avanz.get("cig") or 0) > totale:
+            rotte.append("più CIG (%s) che SAL (%s): ogni CIG ne ha almeno uno"
+                         % (it(avanz.get("cig")), it(totale)))
+        r = avanz.get("ritardi") or {}
+        if (r.get("con_giorni") or 0) > (s.get("in_ritardo") or 0):
+            rotte.append("ritardi con i giorni (%s) oltre i SAL in ritardo (%s)"
+                         % (it(r.get("con_giorni")), it(s.get("in_ritardo"))))
+        if (r.get("oltre_un_anno") or 0) > (r.get("con_giorni") or 0):
+            rotte.append("ritardi oltre un anno (%s) oltre i ritardi con i giorni (%s)"
+                         % (it(r.get("oltre_un_anno")), it(r.get("con_giorni"))))
+        catena = [r.get("giorni_mediana"), r.get("giorni_p90"), r.get("giorni_massimi")]
+        if all(v is not None for v in catena) and not (catena[0] <= catena[1] <= catena[2]):
+            rotte.append("giorni di ritardo fuori ordine: mediana %s, p90 %s, massimi %s"
+                         % tuple(it(v) for v in catena))
+        somma_anni = sum((x.get("sal") or 0) for x in avanz.get("per_anno") or [])
+        if somma_anni > totale:
+            rotte.append("la somma degli anni (%s) supera i SAL (%s)"
+                         % (it(somma_anni), it(totale)))
+        spc = avanz.get("sal_per_cig") or {}
+        if sum((spc.get(k) or 0) for k in ("uno", "due", "tre", "quattro_o_piu")) > (avanz.get("cig") or 0):
+            rotte.append("più CIG con SAL di quanti CIG ci siano")
+        esiti.append(voce("avanzamento_coerente", ROSSO if rotte else OK,
+                          "; ".join(rotte[:4]) if rotte else
+                          "%s SAL in %s CIG, %s in ritardo (%s%%): i conti tornano"
+                          % (it(totale), it(avanz.get("cig")), it(s.get("in_ritardo")),
+                             it(s.get("quota_ritardo"), 1))))
+
     stato = PIPE / "STATO_FONTI.md"
     if stato.exists():
         testo = stato.read_text(encoding="utf-8")

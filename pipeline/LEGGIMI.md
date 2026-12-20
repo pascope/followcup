@@ -25,7 +25,7 @@ python chi_vince.py                # concentrazione degli aggiudicatari
 python indice_pubblico.py          # l'indice CUP→CIG da pubblicare (CSV compresso + pagina di metodo)
 python mappa_fonti.py              # la mappa delle fonti (MAPPA_FONTI.md)
 python validatori.py --mese 2026-12    # i controlli a mano
-python prova_validatori.py         # 23 prove: i controlli prendono gli errori?
+python prova_validatori.py         # 25 prove: i controlli prendono gli errori?
 ```
 
 Il primo giro è lungo (le fonti sono circa 2,3 GB, gli indici una decina di minuti). Dopo, un
@@ -51,7 +51,7 @@ risponde, quanto è fresca — e i limiti noti.
 
 ## La pagina dei numeri
 
-I cinque prodotti qui sotto non restano file nel repository: `pagina_numeri.py` li mette in una
+I sei prodotti qui sotto non restano file nel repository: `pagina_numeri.py` li mette in una
 pagina — **numeri.html**, nello stile della demo, senza JavaScript né librerie — che il rinnovo
 rifà ogni mese. La tavolozza e i caratteri sono quelli di `index.html` (fondo scuro, testo color
 crema, accento arancione, monospazio per le etichette): le due pagine sono la stessa cosa.
@@ -63,9 +63,9 @@ milioni — e il collegamento alla pagina. I numeri si leggono dagli stessi JSON
 che usa la pagina, quindi il feed non può dire una cosa diversa; la pagina dichiara il feed con
 `<link rel="alternate">`. Nessun server: è un file fermo nel repository, come la pagina.
 
-## Le cinque cose che escono ogni mese
+## Le sei cose che escono ogni mese
 
-Oltre all'indice, il rinnovo lascia cinque prodotti, ognuno con il suo script, il suo file e il suo
+Oltre all'indice, il rinnovo lascia sei prodotti, ognuno con il suo script, il suo file e il suo
 controllo.
 
 | prodotto | file | che cosa risponde |
@@ -75,6 +75,7 @@ controllo.
 | **Il PNRR per missione** | `bollettini/AAAA-MM-pnrr.md` | 286 mila progetti in 7 missioni: finanziato, pagato, in corso, conclusi, e quanti hanno già passato la data di fine prevista |
 | **Gli appalti per comune** | `bollettini/AAAA-MM-appalti.md` | quanti bandi, quanto è grande quello tipico (mediana), **quanta parte è affidamento diretto**, e la classifica dei comuni del mese chiuso |
 | **Chi vince** | `bollettini/AAAA-MM-chi-vince.md` | 522 mila imprese aggiudicatarie, quanto è concentrato il mercato, e le prime per numero di CIG vinti |
+| **Avanzamento e ritardi** | `bollettini/AAAA-MM-avanzamento.md` | 1,27 milioni di stati di avanzamento (SAL) su 344 mila CIG: quanti sono **in ritardo** (2,6%), di quanti giorni (mediana 60), quanto è stato **certificato** e quanti SAL hanno una proroga. Le date impossibili si scartano e si dichiara |
 
 Due cose imparate leggendo i dati, che valgono più delle tabelle:
 
@@ -82,7 +83,10 @@ Due cose imparate leggendo i dati, che valgono più delle tabelle:
   di euro, con valori ripetuti a milioni. Per questo dove si parla di soldi si mostra la
   **mediana** e non la somma, e gli importi sopra il miliardo si escludono dichiarandolo;
 - **i file mensili non hanno il CUP**: il legame CUP → CIG si può fare solo dal dataset «cup» di
-  ANAC, che è un altro file. È il motivo per cui l'indice si costruisce da lì.
+  ANAC, che è un altro file. È il motivo per cui l'indice si costruisce da lì;
+- **l'importo di un SAL è cumulativo** (a tutto lo stato di avanzamento, non a quel SAL): sommarlo
+  conterebbe più volte gli stessi lavori. Per questo anche lì si mostra la mediana. E un SAL non è
+  un pagamento: il pagamento certificato c'è solo per poco più di metà dei SAL.
 
 ## L'indice CUP → CIG
 
@@ -99,7 +103,7 @@ python indice_pubblico.py              # scrive il CSV compresso e la pagina di 
 
 ## I controlli
 
-`validatori.py` ha **31 controlli distinti** su fonti, numeri, flussi e testi: 27 girano
+`validatori.py` ha **32 controlli distinti** su fonti, numeri, flussi e testi: 28 girano
 sull'istantanea completa, gli altri quattro esistono per quando un pezzo manca (istantanea,
 flussi, segnali, aste). Ognuno risponde **ok**, **attenzione** o **rosso**, e un rosso ferma la
 pubblicazione. Nascono da errori veri, non da un elenco teorico: l'importo dei lotti aggiudicati
@@ -107,7 +111,7 @@ che in realtà era la **base d'asta** (ora sono due campi distinti), una quota p
 milioni, un file ANAC scaricato a metà, la pagina del catalogo che dichiara una data diversa da
 quella scritta dentro il file, i CUP generati contati come righe invece che come CUP distinti.
 
-`prova_validatori.py` costruisce dati sbagliati apposta — 23 prove — e verifica che i controlli li
+`prova_validatori.py` costruisce dati sbagliati apposta — 25 prove — e verifica che i controlli li
 prendano: si lancia quando si aggiunge o si cambia un controllo. Gira a ogni push.
 
 ## Si rinnova da solo, ma non in cloud
@@ -144,7 +148,7 @@ vogliono il **BOM UTF-8** (PowerShell 5.1 altrimenti li legge come ANSI), e dopo
 variabile non si può mettere `:` senza graffe (`"${cartella}: fatto"`).
 
 Il controllo automatico `pipeline-windows` esegue i due script in **sola lettura** su
-`windows-latest` a ogni push; `pipeline-validatori` esegue le 23 prove.
+`windows-latest` a ogni push; `pipeline-validatori` esegue le 25 prove.
 
 ## Che cosa non sta qui
 

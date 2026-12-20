@@ -164,7 +164,7 @@ numeri di testa (CIG pubblicati, bando tipico, quanti affidamenti diretti). Lo g
 
 ![La pagina dei numeri di FollowCUP](screenshot-numeri.png)
 
-### Cinque cose che escono ogni mese, tutte fuori dal perimetro dell'ufficio
+### Sei cose che escono ogni mese, tutte fuori dal perimetro dell'ufficio
 
 | | dove | che cosa risponde |
 |---|---|---|
@@ -173,13 +173,14 @@ numeri di testa (CIG pubblicati, bando tipico, quanti affidamenti diretti). Lo g
 | **Il PNRR per missione** | `pipeline/bollettini/AAAA-MM-pnrr.md` | 286 mila progetti, 7 missioni: finanziato, pagato, scaduti |
 | **Gli appalti per comune** | `pipeline/bollettini/AAAA-MM-appalti.md` | bandi per comune, importo mediano, **quota di affidamenti diretti**, classifica del mese chiuso |
 | **Chi vince** | `pipeline/bollettini/AAAA-MM-chi-vince.md` | 522 mila imprese, concentrazione del mercato, prime per CIG vinti |
+| **Avanzamento e ritardi** | `pipeline/bollettini/AAAA-MM-avanzamento.md` | 1,27 milioni di stati di avanzamento su 344 mila CIG: quanti **in ritardo** (2,6%), di quanti giorni (mediana 60), quanto **certificato**, quante proroghe |
 
 Due cose imparate leggendo i dati: **gli importi ANAC non sono affidabili** (in un mese 833 bandi
 sopra il miliardo, valori ripetuti a milioni: per questo si mostra la mediana e non la somma), e
 **i file mensili non contengono il CUP** — il legame CUP→CIG si fa solo dal dataset «cup».
 
-- `pipeline/validatori.py` con `prova_validatori.py` — **31 controlli** (27 sull'istantanea
-  completa, quattro per quando un pezzo manca) e **23 prove**: un controllo rosso blocca la
+- `pipeline/validatori.py` con `prova_validatori.py` — **32 controlli** (28 sull'istantanea
+  completa, quattro per quando un pezzo manca) e **25 prove**: un controllo rosso blocca la
   pubblicazione, e le prove dicono che i controlli prendono davvero gli errori (costruiscono dati
   sbagliati apposta e verificano che vengano fermati).
 - `pipeline/` è **autosufficiente**: gli indici (CUP→CIG e archivio dei bandi, 1,2 GB) si

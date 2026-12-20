@@ -368,6 +368,43 @@ def main() -> int:
                  livello(esiti, "stato_fonti_presente"), V.OK))
         tutti.append(bene)
 
+    # 24. avanzamento: una quota di ritardo impossibile
+    with tempfile.TemporaryDirectory() as tmp:
+        cartella = Path(tmp)
+        (cartella / MESE).mkdir(parents=True, exist_ok=True)
+        (cartella / MESE / "avanzamento.json").write_text(json.dumps(
+            {"mese": MESE, "righe": 1000, "cig": 400,
+             "sal": {"totale": 1000, "in_linea": 1000, "in_ritardo": 900, "in_anticipo": 0,
+                     "senza_flag": 0, "quota_ritardo": 180.0, "quota_anticipo": 0.0,
+                     "quota_senza_flag": 0.0}}), encoding="utf-8")
+        esiti = esegui(cartella)
+        bene = livello(esiti, "avanzamento_coerente") == V.ROSSO
+        print("   [%-7s] %-42s avanzamento_coerente: %s (atteso %s)"
+              % ("ok" if bene else "FALLITO", "quota di SAL in ritardo al 180%",
+                 livello(esiti, "avanzamento_coerente"), V.ROSSO))
+        tutti.append(bene)
+
+    # 25. avanzamento: i tre esiti non sommano ai SAL (e ritardi oltre i SAL in ritardo)
+    with tempfile.TemporaryDirectory() as tmp:
+        cartella = Path(tmp)
+        (cartella / MESE).mkdir(parents=True, exist_ok=True)
+        (cartella / MESE / "avanzamento.json").write_text(json.dumps(
+            {"mese": MESE, "righe": 1000, "cig": 400,
+             "sal": {"totale": 1000, "in_linea": 900, "in_ritardo": 50, "in_anticipo": 10,
+                     "senza_flag": 0, "quota_ritardo": 5.0, "quota_anticipo": 1.0,
+                     "quota_senza_flag": 0.0},
+             "ritardi": {"con_giorni": 80, "giorni_mediana": 30, "giorni_p90": 200,
+                         "giorni_massimi": 900, "oltre_un_anno": 5},
+             "per_anno": [{"anno": 2025, "sal": 1000}],
+             "sal_per_cig": {"uno": 100, "due": 100, "tre": 100, "quattro_o_piu": 100}}),
+            encoding="utf-8")
+        esiti = esegui(cartella)
+        bene = livello(esiti, "avanzamento_coerente") == V.ROSSO
+        print("   [%-7s] %-42s avanzamento_coerente: %s (atteso %s)"
+              % ("ok" if bene else "FALLITO", "esiti che non sommano ai SAL",
+                 livello(esiti, "avanzamento_coerente"), V.ROSSO))
+        tutti.append(bene)
+
     print()
     print("%d prove su %d passate" % (sum(1 for x in tutti if x), len(tutti)))
     return 0 if all(tutti) else 1

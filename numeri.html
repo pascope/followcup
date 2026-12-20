@@ -120,7 +120,10 @@ h2{font-family:'Space Grotesk',sans-serif; font-size:clamp(1.7rem,2.8vw,2.5rem);
 .barre{display:grid; grid-template-columns:minmax(110px,1.1fr) minmax(0,3fr) max-content;
   column-gap:14px; margin:0 0 30px;}
 .barra{display:contents;}
-.barra > div{padding:10px 0; border-bottom:1px solid var(--border); align-self:center;}
+/* il padding va sul nome e sul valore, non sulla pista: con box-sizing:border-box la
+   pista alta 9 px si mangiava il riempimento e le barre restavano vuote */
+.barra > div{border-bottom:1px solid var(--border); align-self:center;}
+.barra > .nome, .barra > .val{padding:10px 0;}
 .barra:last-child > div{border-bottom:none;}
 .barra .nome{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 .barra .pista{height:9px; background:rgba(243,241,234,.12); border-radius:999px; overflow:hidden;}
@@ -209,10 +212,11 @@ footer a:hover{border-bottom-color:var(--accent-text);}
 <header class="hero"><div class="dentro">
 <p class="occhiello">I numeri, mese per mese</p>
 <h1>Quello che i dati aperti dicono.<span class="riga-2">numeri di novembre 2026, aggiornati al 1° dicembre 2026</span></h1>
-<p class="sotto">Appalti, PNRR, aggiudicatari: tutto da fonti pubbliche, lette dai nostri script e passate da 31 controlli prima di essere pubblicate. Ogni numero ha accanto che cosa vuol dire e che cosa no.</p>
+<p class="sotto">Appalti, PNRR, aggiudicatari: tutto da fonti pubbliche, lette dai nostri script e passate da 32 controlli prima di essere pubblicate. Ogni numero ha accanto che cosa vuol dire e che cosa no.</p>
 <nav class="agganci" aria-label="Le sezioni della pagina">
 <a class="aggancio" href="#appalti"><span>CIG pubblicati</span><strong>139.931</strong><em>nel mese di novembre 2026</em></a>
 <a class="aggancio" href="#pnrr"><span>PNRR finanziato</span><strong>168.978,2</strong><em>milioni di euro, su 285.994 progetti</em></a>
+<a class="aggancio" href="#avanzamento"><span>lavori in ritardo</span><strong>2,6 %</strong><em>degli stati di avanzamento, su 343.824 CIG</em></a>
 <a class="aggancio" href="#vince"><span>imprese aggiudicatarie</span><strong>522.311</strong><em>su 4.818.810 CIG</em></a>
 <a class="aggancio" href="#qualita"><span>righe ANAC</span><strong>4.862.077</strong><em>aggiudicazioni, tutte le annualità</em></a>
 </nav>
@@ -365,8 +369,68 @@ footer a:hover{border-bottom-color:var(--accent-text);}
 </tbody></table></div></details>
 <div class="nota"><b>Attenzione alla data dell'anagrafica</b>I progetti sono del file con estrazione 13/06/2026; i pagamenti di un altro rilascio (16/11/2026). Un progetto la cui fine prevista cade dopo quella data risulta «scaduto» anche se nel frattempo è stato chiuso.</div>
 </div></section>
+<section id="avanzamento" aria-labelledby="tit-avanzamento"><div class="dentro">
+<p class="etichetta">03 · avanzamento dei lavori</p>
+<h2 id="tit-avanzamento">I lavori procedono, e di quanto sono in ritardo</h2>
+<div class="verdetto"><strong>Il <b>2,6 %</b> degli stati di avanzamento è <b>in ritardo</b>: 32.813 su 1.274.556.</strong><span>Su 343.824 CIG con almeno un SAL, dal 2000. Quando un ritardo c'è, la metà dei casi sta entro 60 giorni; 1.532 ritardi superano l'anno.</span></div>
+<div class="colonne">
+<div class="numero"><span>CIG con un SAL</span><strong>343.824</strong><em>almeno uno stato di avanzamento</em></div>
+<div class="numero"><span>SAL emessi</span><strong>1.274.556</strong><em>dal 2000 a oggi</em></div>
+<div class="numero"><span>pagamento certificato</span><strong>55,7 %</strong><em>dei SAL: mediana 80.456 €</em></div>
+<div class="numero"><span>ritardi oltre l&#x27;anno</span><strong>1.532</strong><em>5,3 % dei ritardi</em></div>
+</div>
+<div class="grafico" role="img" aria-label="SAL emessi negli ultimi dodici anni: minimo 739, massimo 159.275, in 2024.">
+<h3 class="etichetta">Stati di avanzamento emessi, anno per anno</h3>
+<div class="colonne-barra">
+<div class="colonna"><div class="pista-v"><span class="valore">&nbsp;</span><div class="pieno-v" style="height:35.6%"></div></div><span class="mese">2015</span></div>
+<div class="colonna"><div class="pista-v"><span class="valore">&nbsp;</span><div class="pieno-v" style="height:32.8%"></div></div><span class="mese">2016</span></div>
+<div class="colonna"><div class="pista-v"><span class="valore">&nbsp;</span><div class="pieno-v" style="height:32.0%"></div></div><span class="mese">2017</span></div>
+<div class="colonna"><div class="pista-v"><span class="valore">&nbsp;</span><div class="pieno-v" style="height:34.4%"></div></div><span class="mese">2018</span></div>
+<div class="colonna"><div class="pista-v"><span class="valore">&nbsp;</span><div class="pieno-v" style="height:37.1%"></div></div><span class="mese">2019</span></div>
+<div class="colonna"><div class="pista-v"><span class="valore">&nbsp;</span><div class="pieno-v" style="height:35.3%"></div></div><span class="mese">2020</span></div>
+<div class="colonna"><div class="pista-v"><span class="valore">&nbsp;</span><div class="pieno-v" style="height:37.8%"></div></div><span class="mese">2021</span></div>
+<div class="colonna"><div class="pista-v"><span class="valore">&nbsp;</span><div class="pieno-v" style="height:46.4%"></div></div><span class="mese">2022</span></div>
+<div class="colonna"><div class="pista-v"><span class="valore">&nbsp;</span><div class="pieno-v" style="height:67.7%"></div></div><span class="mese">2023</span></div>
+<div class="colonna"><div class="pista-v"><span class="valore">159.275</span><div class="pieno-v" style="height:88.0%"></div></div><span class="mese">2024</span></div>
+<div class="colonna"><div class="pista-v"><span class="valore">&nbsp;</span><div class="pieno-v" style="height:84.2%"></div></div><span class="mese">2025</span></div>
+<div class="colonna"><div class="pista-v"><span class="valore">739</span><div class="pieno-v" style="height:1.5%"></div></div><span class="mese">2026</span></div>
+</div></div>
+<h3 class="etichetta">Quanta parte è in ritardo, anno per anno</h3>
+<div class="barre">
+<div class="barra"><div class="nome">2019</div><div class="pista"><div class="pieno" style="width:68.0%"></div></div><div class="val">1,7 %<small>67.131 SAL, 1.118 in ritardo</small></div></div>
+<div class="barra"><div class="nome">2020</div><div class="pista"><div class="pieno" style="width:68.0%"></div></div><div class="val">1,7 %<small>63.871 SAL, 1.097 in ritardo</small></div></div>
+<div class="barra"><div class="nome">2021</div><div class="pista"><div class="pieno" style="width:100.0%"></div></div><div class="val">2,5 %<small>68.442 SAL, 1.715 in ritardo</small></div></div>
+<div class="barra"><div class="nome">2022</div><div class="pista"><div class="pieno" style="width:100.0%"></div></div><div class="val">2,5 %<small>84.051 SAL, 2.102 in ritardo</small></div></div>
+<div class="barra"><div class="nome">2023</div><div class="pista"><div class="pieno" style="width:88.0%"></div></div><div class="val">2,2 %<small>122.531 SAL, 2.691 in ritardo</small></div></div>
+<div class="barra"><div class="nome">2024</div><div class="pista"><div class="pieno" style="width:100.0%"></div></div><div class="val">2,5 %<small>159.275 SAL, 3.983 in ritardo</small></div></div>
+<div class="barra"><div class="nome">2025</div><div class="pista"><div class="pieno" style="width:80.0%"></div></div><div class="val">2,0 %<small>152.323 SAL, 3.034 in ritardo</small></div></div>
+<div class="barra"><div class="nome">2026</div><div class="pista"><div class="pieno" style="width:12.0%"></div></div><div class="val">0,3 %<small>739 SAL, 2 in ritardo</small></div></div>
+</div>
+<details><summary>Tutti i numeri, anno per anno</summary><div class="corpo" tabindex="0" role="group" aria-label="tabella, scorre in orizzontale"><table>
+<caption class="visually-hidden">Stati di avanzamento per anno: quanti, quanti in ritardo e quanto vale quello tipico</caption>
+<thead><tr>
+<th scope="col">anno</th>
+<th scope="col" class="num">SAL</th>
+<th scope="col" class="num">in ritardo</th>
+<th scope="col" class="num">quota</th>
+<th scope="col" class="num">importo mediano del SAL</th>
+<th scope="col" class="num">certificati</th>
+</tr></thead><tbody>
+<tr><th scope="row">2026</th><td class="num">739</td><td class="num">2</td><td class="num">0,3 %</td><td class="num">13.775 €</td><td class="num">304</td></tr>
+<tr><th scope="row">2025</th><td class="num">152.323</td><td class="num">3.034</td><td class="num">2,0 %</td><td class="num">23.200 €</td><td class="num">67.935</td></tr>
+<tr><th scope="row">2024</th><td class="num">159.275</td><td class="num">3.983</td><td class="num">2,5 %</td><td class="num">62.095 €</td><td class="num">78.772</td></tr>
+<tr><th scope="row">2023</th><td class="num">122.531</td><td class="num">2.691</td><td class="num">2,2 %</td><td class="num">193.368 €</td><td class="num">65.790</td></tr>
+<tr><th scope="row">2022</th><td class="num">84.051</td><td class="num">2.102</td><td class="num">2,5 %</td><td class="num">222.803 €</td><td class="num">47.322</td></tr>
+<tr><th scope="row">2021</th><td class="num">68.442</td><td class="num">1.715</td><td class="num">2,5 %</td><td class="num">251.218 €</td><td class="num">40.075</td></tr>
+<tr><th scope="row">2020</th><td class="num">63.871</td><td class="num">1.097</td><td class="num">1,7 %</td><td class="num">198.998 €</td><td class="num">36.135</td></tr>
+<tr><th scope="row">2019</th><td class="num">67.131</td><td class="num">1.118</td><td class="num">1,7 %</td><td class="num">149.904 €</td><td class="num">36.029</td></tr>
+<tr><th scope="row">2018</th><td class="num">62.210</td><td class="num">1.046</td><td class="num">1,7 %</td><td class="num">142.722 €</td><td class="num">32.729</td></tr>
+<tr><th scope="row">2017</th><td class="num">57.908</td><td class="num">1.285</td><td class="num">2,2 %</td><td class="num">143.400 €</td><td class="num">30.671</td></tr>
+</tbody></table></div></details>
+<div class="nota"><b>Un SAL non è un pagamento</b>Lo stato di avanzamento dice quanti lavori sono stati eseguiti a quella data; il pagamento certificato è un'altra cosa e c'è solo per il 55,7 % dei SAL. E l'importo del SAL è cumulativo (a tutto il SAL): per questo si mostra la mediana e non la somma.</div>
+</div></section>
 <section id="vince" aria-labelledby="tit-vince"><div class="dentro">
-<p class="etichetta">03 · aggiudicatari</p>
+<p class="etichetta">04 · aggiudicatari</p>
 <h2 id="tit-vince">Chi vince gli appalti</h2>
 <div class="verdetto"><strong>Il <b>46,3 %</b> delle imprese ha vinto un solo CIG; le prime cento prendono il <b>13,8 %</b> dei contratti.</strong><span>522.311 imprese su 4.818.810 CIG aggiudicati. In testa MEDTRONIC ITALIA: 32.328 CIG vinti, importo mediano 95.400 euro.</span></div>
 <h3 class="etichetta">Le prime imprese per CIG vinti</h3>
@@ -423,7 +487,7 @@ footer a:hover{border-bottom-color:var(--accent-text);}
 <div class="nota"><b>Vincere molti CIG non è un illecito</b>Ci sono imprese che forniscono materiale sanitario o servizi e prendono migliaia di affidamenti piccoli: per questo accanto al numero c'è la mediana, che distingue molti contratti di piccolo importo da poche opere di grande dimensione.</div>
 </div></section>
 <section id="qualita" aria-labelledby="tit-qualita"><div class="dentro">
-<p class="etichetta">04 · qualità del dato</p>
+<p class="etichetta">05 · qualità del dato</p>
 <h2 id="tit-qualita">Quanto ci si può fidare della fonte</h2>
 <div class="verdetto verdetto-cautela"><strong>Nel file di dicembre 2026, il <b>3,9 %</b> delle righe è ripetuto: lo stesso CIG scritto più volte.</strong><span>E l'11,6 % dei CIG di quel mese era già comparso in un altro file: dal 2026 i file sono delta. Chi somma i mesi senza togliere i doppioni gonfia i numeri.</span></div>
 <div class="colonne">
@@ -450,7 +514,7 @@ footer a:hover{border-bottom-color:var(--accent-text);}
 <div class="nota"><b>Che cosa dicono queste misure</b>Riguardano la qualità della fonte, non l'andamento della spesa: dicono quanto pesare un dato quando lo si usa in un incrocio. I file mensili dei CIG, inoltre, non contengono il CUP: il collegamento con il progetto si trova nel dataset «cup», pubblicato a parte.</div>
 </div></section>
 <section id="flussi" aria-labelledby="tit-flussi"><div class="dentro">
-<p class="etichetta">05 · flussi</p>
+<p class="etichetta">06 · flussi</p>
 <h2 id="tit-flussi">Che cosa è nuovo, mese per mese</h2>
 <div class="verdetto"><strong>A novembre 2026 sono stati pubblicati <b>139.931 CIG</b> e <b>86.664 CUP</b> nuovi in tutta Italia.</strong><span>Flussi, non giacenze: quello che nasce nel mese. Gare aggiudicate: 51, per 1,6 M€. Il mese in corso (dicembre 2026) ha per ora 3.746 CIG: i file ANAC arrivano al 1° dicembre 2026.</span></div>
 <div class="grafico" role="img" aria-label="CUP generati in Italia nei dodici mesi: massimo 129.755 in giugno 2026.">
@@ -495,7 +559,7 @@ footer a:hover{border-bottom-color:var(--accent-text);}
 <div class="nota"><b>Il dataset delle aggiudicazioni arriva più tardi</b>Le aggiudicazioni di un mese compaiono nel dataset ANAC quando questo viene aggiornato: i mesi più recenti dell'anno in corso sono quindi incompleti. I CIG pubblicati, che arrivano dai file mensili, sono invece aggiornati di mese in mese.</div>
 </div></section>
 <section id="fonti" aria-labelledby="tit-fonti"><div class="dentro">
-<p class="etichetta">06 · stato delle fonti</p>
+<p class="etichetta">07 · stato delle fonti</p>
 <h2 id="tit-fonti">A che punto sono i dati</h2>
 <p class="etichetta">verde: disponibile · giallo: da sapere · rosso: non risponde</p>
 <div class="fonti">
@@ -509,7 +573,7 @@ footer a:hover{border-bottom-color:var(--accent-text);}
 </div></section>
 </main>
 <footer><div class="dentro">
-<p>Numeri calcolati da <code>flussi.py</code>, <code>qualita_anac.py</code>, <code>pnrr_missioni.py</code>, <code>appalti_comune.py</code>, <code>chi_vince.py</code> sulle fonti pubbliche, e passati da 31 controlli prima di essere pubblicati. Il <a href="https://github.com/pascope/followcup/tree/main/pipeline">codice e il metodo sono su GitHub</a>; le fonti con licenze e indirizzi nella <a href="https://github.com/pascope/followcup/blob/main/pipeline/MAPPA_FONTI.md">mappa delle fonti</a>; l'<a href="https://github.com/pascope/followcup/releases/tag/indice-cup-cig">indice CUP→CIG in CSV</a>.</p>
+<p>Numeri calcolati da <code>flussi.py</code>, <code>qualita_anac.py</code>, <code>pnrr_missioni.py</code>, <code>appalti_comune.py</code>, <code>chi_vince.py</code> sulle fonti pubbliche, e passati da 32 controlli prima di essere pubblicati. Il <a href="https://github.com/pascope/followcup/tree/main/pipeline">codice e il metodo sono su GitHub</a>; le fonti con licenze e indirizzi nella <a href="https://github.com/pascope/followcup/blob/main/pipeline/MAPPA_FONTI.md">mappa delle fonti</a>; l'<a href="https://github.com/pascope/followcup/releases/tag/indice-cup-cig">indice CUP→CIG in CSV</a>.</p>
 <p>Dati dei rispettivi titolari: ANAC CC BY 4.0 · Presidenza del Consiglio dei ministri (Italia Domani) CC BY 4.0 · ISTAT CC BY 3.0 IT · OpenCUP CC BY. Pagina generata il 20/12/2026.</p>
 </div></footer>
 </body></html>

@@ -81,6 +81,7 @@ if (-not (Esegui "qualita del dato ANAC" @("qualita_anac.py", "--mese", $Mese)))
 if (-not (Esegui "PNRR per missione" @("pnrr_missioni.py", "--mese", $Mese))) { exit 1 }
 if (-not (Esegui "appalti comune per comune" @("appalti_comune.py", "--mese", $Mese))) { exit 1 }
 if (-not (Esegui "chi vince gli appalti" @("chi_vince.py", "--mese", $Mese))) { exit 1 }
+if (-not (Esegui "avanzamento e ritardi dei lavori" @("avanzamento.py", "--mese", $Mese))) { exit 1 }
 
 # 4. si mette da parte: il repository privato ha il gancio che rifà la suite dei test
 if (-not $SoloProva) {
