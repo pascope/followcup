@@ -1,0 +1,331 @@
+{
+ "mese": "2026-12",
+ "generato_il": "2026-12-20",
+ "fonti": {
+  "finanziamento": "ANAC — Banca Dati Nazionale dei Contratti Pubblici, dataset «fonti di finanziamento»: per CIG le voci con cui l'opera è coperta (tredici voci, dal bilancio dell'ente ai capitali privati)"
+ },
+ "nota": "gli importi oltre il miliardo sono esclusi e si mostrano quote e mediane: i totali sono ordini di grandezza; le righe che non dichiarano nessuna fonte si contano a parte; l'anno viene dall'archivio dei bandi (mese del file ANAC del CIG), non da questo dataset che non ha date",
+ "righe": 2449736,
+ "cig": 2436528,
+ "senza_fonte": 72193,
+ "quota_senza_fonte": 2.9,
+ "valori_oltre_il_miliardo": 5862,
+ "righe_con_fonte": 2377543,
+ "totale": 4442552965487.0,
+ "mediana_opera": 121390.0,
+ "numero_fonti": {
+  "una": 2286971,
+  "due": 79417,
+  "tre": 9698,
+  "quattro_o_piu": 1457,
+  "quota_una": 96.2,
+  "media": 1.04
+ },
+ "famiglie": [
+  {
+   "chiave": "ente",
+   "nome": "l'ente che appalta",
+   "nota": "soldi propri del comune o dell'ente che bandisce la gara",
+   "importo": 1668060313693.0,
+   "quota": 37.5,
+   "righe": 1571073,
+   "quota_righe": 66.1
+  },
+  {
+   "chiave": "stato",
+   "nome": "lo Stato",
+   "nota": "bilancio dell'amministrazione competente",
+   "importo": 1554774078144.0,
+   "quota": 35.0,
+   "righe": 287314,
+   "quota_righe": 12.1
+  },
+  {
+   "chiave": "vincolate",
+   "nome": "risorse vincolate",
+   "nota": "fondi comunitari e trasferimenti vincolati, PNRR compreso",
+   "importo": 582109031460.0,
+   "quota": 13.1,
+   "righe": 418938,
+   "quota_righe": 17.6
+  },
+  {
+   "chiave": "altro",
+   "nome": "altro",
+   "nota": "voce «altro» e permuta di immobili",
+   "importo": 562119710527.0,
+   "quota": 12.7,
+   "righe": 148898,
+   "quota_righe": 6.3
+  },
+  {
+   "chiave": "privati",
+   "nome": "i privati",
+   "nota": "capitali privati, entrate vincolate private, ricavi della gestione",
+   "importo": 42548683182.0,
+   "quota": 1.0,
+   "righe": 15648,
+   "quota_righe": 0.7
+  },
+  {
+   "chiave": "debito",
+   "nome": "mutuo",
+   "nota": "l'opera si paga a debito",
+   "importo": 32941148481.0,
+   "quota": 0.7,
+   "righe": 39018,
+   "quota_righe": 1.6
+  }
+ ],
+ "composizione": [
+  {
+   "chiave": "fondi_di_bilancio_della_stazione_appaltante",
+   "nome": "bilancio dell'ente che appalta",
+   "famiglia": "ente",
+   "importo": 1668060313693.0,
+   "quota": 37.5,
+   "righe": 1571073,
+   "quota_righe": 66.1,
+   "mediana": 100000.0
+  },
+  {
+   "chiave": "fondi_di_bilancio_dellamministrazione_competente",
+   "nome": "bilancio dell'amministrazione competente",
+   "famiglia": "stato",
+   "importo": 1554774078144.0,
+   "quota": 35.0,
+   "righe": 287314,
+   "quota_righe": 12.1,
+   "mediana": 120167.5
+  },
+  {
+   "chiave": "altro",
+   "nome": "altro",
+   "famiglia": "altro",
+   "importo": 561767032062.0,
+   "quota": 12.6,
+   "righe": 148281,
+   "quota_righe": 6.2,
+   "mediana": 139900.0
+  },
+  {
+   "chiave": "entrate_con_dest_vincolata_pubblica_comunitaria",
+   "nome": "risorse comunitarie",
+   "famiglia": "vincolate",
+   "importo": 218912777271.0,
+   "quota": 4.9,
+   "righe": 126171,
+   "quota_righe": 5.3,
+   "mediana": 167238.0
+  },
+  {
+   "chiave": "entrate_con_dest_vincolata_pubblica_nazionale_centrale",
+   "nome": "risorse vincolate dello Stato",
+   "famiglia": "vincolate",
+   "importo": 203591266189.0,
+   "quota": 4.6,
+   "righe": 127021,
+   "quota_righe": 5.3,
+   "mediana": 107744.0
+  },
+  {
+   "chiave": "entrate_con_dest_vincolata_pubblica_nazionale_regionale",
+   "nome": "risorse vincolate della regione",
+   "famiglia": "vincolate",
+   "importo": 123845710349.0,
+   "quota": 2.8,
+   "righe": 124329,
+   "quota_righe": 5.2,
+   "mediana": 211500.0
+  },
+  {
+   "chiave": "mutuo",
+   "nome": "mutuo (debito)",
+   "famiglia": "debito",
+   "importo": 32941148481.0,
+   "quota": 0.7,
+   "righe": 39018,
+   "quota_righe": 1.6,
+   "mediana": 260000.0
+  },
+  {
+   "chiave": "apporto_di_capitali_privati",
+   "nome": "capitali privati",
+   "famiglia": "privati",
+   "importo": 32494217203.0,
+   "quota": 0.7,
+   "righe": 6006,
+   "quota_righe": 0.3,
+   "mediana": 190412.5
+  },
+  {
+   "chiave": "entrate_con_dest_vincolata_pubblica_nazionale_altri",
+   "nome": "altre risorse vincolate pubbliche",
+   "famiglia": "vincolate",
+   "importo": 19128108236.0,
+   "quota": 0.4,
+   "righe": 16378,
+   "quota_righe": 0.7,
+   "mediana": 100000.0
+  },
+  {
+   "chiave": "entrate_con_dest_vincolata_pubblica_nazionale_locale",
+   "nome": "risorse vincolate del comune",
+   "famiglia": "vincolate",
+   "importo": 16631169415.0,
+   "quota": 0.4,
+   "righe": 25039,
+   "quota_righe": 1.1,
+   "mediana": 127500.0
+  },
+  {
+   "chiave": "entrate_con_dest_vincolata_privati",
+   "nome": "risorse vincolate private",
+   "famiglia": "privati",
+   "importo": 7054984075.0,
+   "quota": 0.2,
+   "righe": 8068,
+   "quota_righe": 0.3,
+   "mediana": 68625.0
+  },
+  {
+   "chiave": "sfruttamento_economico_e_funzionale_del_bene",
+   "nome": "ricavi dalla gestione dell'opera",
+   "famiglia": "privati",
+   "importo": 2999481904.0,
+   "quota": 0.1,
+   "righe": 1574,
+   "quota_righe": 0.1,
+   "mediana": 220112.5
+  },
+  {
+   "chiave": "trasferimento_di_immobili_ex_art53_c6_dlgs_n163_06_economia_su_stanziamenti_non_vincolati",
+   "nome": "permuta di immobili (art. 53)",
+   "famiglia": "altro",
+   "importo": 352678465.0,
+   "quota": 0.0,
+   "righe": 617,
+   "quota_righe": 0.0,
+   "mediana": 250000.0
+  }
+ ],
+ "privati": {
+  "righe": 15614,
+  "quota_righe": 0.7,
+  "importo": 42548683182.0,
+  "quota": 1.0
+ },
+ "per_anno": [
+  {
+   "anno": 2019,
+   "opere": 41518,
+   "totale": 38789391921.0,
+   "quote": {
+    "ente": 38.3,
+    "stato": 5.7,
+    "vincolate": 40.1,
+    "debito": 2.0,
+    "privati": 3.5,
+    "altro": 10.4
+   }
+  },
+  {
+   "anno": 2020,
+   "opere": 52887,
+   "totale": 43557915450.0,
+   "quote": {
+    "ente": 39.0,
+    "stato": 5.8,
+    "vincolate": 38.9,
+    "debito": 2.4,
+    "privati": 0.9,
+    "altro": 12.9
+   }
+  },
+  {
+   "anno": 2021,
+   "opere": 76764,
+   "totale": 70363912612.0,
+   "quote": {
+    "ente": 29.9,
+    "stato": 4.7,
+    "vincolate": 45.1,
+    "debito": 1.8,
+    "privati": 1.1,
+    "altro": 17.4
+   }
+  },
+  {
+   "anno": 2022,
+   "opere": 95679,
+   "totale": 122788648288.0,
+   "quote": {
+    "ente": 24.0,
+    "stato": 2.3,
+    "vincolate": 54.8,
+    "debito": 0.9,
+    "privati": 1.0,
+    "altro": 17.1
+   }
+  },
+  {
+   "anno": 2023,
+   "opere": 147346,
+   "totale": 192341228340.0,
+   "quote": {
+    "ente": 18.2,
+    "stato": 3.0,
+    "vincolate": 64.5,
+    "debito": 0.8,
+    "privati": 0.3,
+    "altro": 13.2
+   }
+  },
+  {
+   "anno": 2024,
+   "opere": 39625,
+   "totale": 85605389416.0,
+   "quote": {
+    "ente": 23.6,
+    "stato": 3.4,
+    "vincolate": 61.3,
+    "debito": 0.7,
+    "privati": 0.9,
+    "altro": 10.1
+   }
+  },
+  {
+   "anno": 2025,
+   "opere": 65083,
+   "totale": 106907398890.0,
+   "quote": {
+    "ente": 27.9,
+    "stato": 5.8,
+    "vincolate": 50.9,
+    "debito": 0.7,
+    "privati": 2.0,
+    "altro": 12.8
+   }
+  }
+ ],
+ "anni_scartati": [
+  2007,
+  2008,
+  2009,
+  2010,
+  2011,
+  2012,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2026
+ ],
+ "copertura_anni": {
+  "opere_con_anno": 521819,
+  "opere_senza_anno": 1855724,
+  "quota_con_anno": 21.9
+ }
+}

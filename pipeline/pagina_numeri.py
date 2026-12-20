@@ -54,6 +54,10 @@ def it(v, dec=0):
     return format(round(float(v), dec), ",." + str(dec) + "f").replace(",", "§").replace(".", ",").replace("§", ".")
 
 
+def miliardi(v):
+    return "n.d." if v is None else it(v / 1e9, 1) + " mld €"
+
+
 def milioni(v):
     return "n.d." if v is None else it(v / 1e6, 1) + " M€"
 
@@ -372,6 +376,14 @@ def numero(etichetta, valore, nota=""):
                '<em>%s</em>' % html.escape(nota) if nota else ""))
 
 
+def _quota_famiglia(famiglie, chiave):
+    """La quota di una famiglia di finanziamento, se c'è."""
+    for f in famiglie:
+        if f.get("chiave") == chiave:
+            return f.get("quota")
+    return None
+
+
 def verdetto(frase, sotto, tipo=""):
     """La tessera con la frase del numero. Con tipo="cautela" la barra in cima diventa sabbia:
     si usa quando la frase non è solo un numero ma un avviso su come leggerlo."""
@@ -397,6 +409,7 @@ def pagina(mese: str) -> str:
     appalti = carica(CFG.istantanee / mese / "appalti.json") or {}
     vince = carica(CFG.istantanee / mese / "chi_vince.json") or {}
     avanz = carica(CFG.istantanee / mese / "avanzamento.json") or {}
+    finanz = carica(CFG.istantanee / mese / "finanziamento.json") or {}
     sent = carica(CFG.istantanee / mese / "sentinelle.json") or {}
 
     serie = appalti.get("serie_nazionale") or []
@@ -443,6 +456,11 @@ def pagina(mese: str) -> str:
     if mese_voce:
         p.append('<a class="aggancio" href="#appalti"><span>CIG pubblicati</span><strong>%s</strong>'
                  '<em>nel mese di %s</em></a>' % (it(mese_voce["cig"]), etichetta_mese))
+    if finanz.get("famiglie"):
+        prima_famiglia = finanz["famiglie"][0]
+        p.append('<a class="aggancio" href="#finanzia"><span>chi paga le opere</span>'
+                 '<strong>%s</strong><em>%s: la quota più grande</em></a>'
+                 % (pc(prima_famiglia.get("quota")), html.escape(prima_famiglia["nome"])))
     if t_pnrr:
         p.append('<a class="aggancio" href="#pnrr"><span>PNRR finanziato</span><strong>%s</strong>'
                  '<em>milioni di euro, su %s progetti</em></a>'
@@ -526,6 +544,61 @@ def pagina(mese: str) -> str:
         p.append(sezione("appalti", "01 · appalti pubblici", "Quanto si spende, e come viene affidato",
                          "\n".join(corpo)))
 
+    # ---------------------------------------------------------------- chi paga le opere
+    if finanz.get("famiglie"):
+        fam = finanz["famiglie"]
+        nf_f = finanz.get("numero_fonti") or {}
+        pr_f = finanz.get("privati") or {}
+        co_f = finanz.get("copertura_anni") or {}
+        corpo = [verdetto(
+            "L'ente che appalta mette il <b>%s</b> dei soldi, lo Stato il <b>%s</b>; i privati "
+            "l'<b>%s</b>." % (pc(fam[0].get("quota")), pc(_quota_famiglia(fam, "stato")),
+                              pc(pr_f.get("quota"))),
+            "Su %s opere con un finanziamento dichiarato (%s in tutto, ordine di grandezza): "
+            "l'opera tipica vale %s euro e nel %s dei casi ha <b>una sola</b> fonte."
+            % (it(finanz.get("righe_con_fonte")), miliardi(finanz.get("totale")),
+               it(finanz.get("mediana_opera")), pc(nf_f.get("quota_una"))))]
+        corpo.append('<div class="colonne">')
+        corpo.append(numero("opere con una fonte", it(nf_f.get("una")), "una sola voce di copertura"))
+        corpo.append(numero("una sola fonte", pc(nf_f.get("quota_una")), "delle opere con finanziamento"))
+        corpo.append(numero("fonti per opera", it(nf_f.get("media"), 2), "in media"))
+        corpo.append(numero("senza nessuna fonte", it(finanz.get("senza_fonte")),
+                            "%s delle righe" % pc(finanz.get("quota_senza_fonte"))))
+        corpo.append("</div>")
+        corpo.append('<h3 class="etichetta">Chi mette i soldi, per famiglia</h3>')
+        corpo.append(barre([(f["nome"], round(f.get("quota") or 0, 1), pc(f.get("quota")),
+                             "%s · %s opere" % (miliardi(f.get("importo")), it(f.get("righe"))))
+                            for f in fam], massimo=100))
+        righe = [[v["nome"], miliardi(v["importo"]), pc(v.get("quota")), it(v.get("righe")),
+                  it(v.get("mediana")) + " €" if v.get("mediana") is not None else "n.d."]
+                 for v in (finanz.get("composizione") or [])]
+        corpo.append(chiuso("Le tredici voci del dataset, in ordine di importo",
+                            tabella(["voce di finanziamento", "importo", "quota", "opere",
+                                     "importo mediano"], righe, numeriche=(1, 2, 3, 4),
+                                    didascalia="Voci di copertura finanziaria delle opere "
+                                              "pubbliche, per importo dichiarato")))
+        if finanz.get("per_anno"):
+            righe = [[str(a["anno"]), it(a["opere"]), miliardi(a["totale"]),
+                      pc((a.get("quote") or {}).get("ente")), pc((a.get("quote") or {}).get("stato")),
+                      pc((a.get("quote") or {}).get("vincolate")),
+                      pc((a.get("quote") or {}).get("privati"))]
+                     for a in reversed(finanz["per_anno"])]
+            corpo.append(chiuso("Chi paga, anno per anno",
+                                tabella(["anno", "opere", "totale", "l'ente", "lo Stato",
+                                         "risorse vincolate", "i privati"], righe,
+                                        numeriche=(1, 2, 3, 4, 5, 6),
+                                        didascalia="Quota di ogni famiglia sul totale "
+                                                  "finanziato, per anno di pubblicazione della "
+                                                  "gara")))
+        corpo.append('<div class="nota"><b>Che cosa si vede e che cosa no</b>Le «risorse vincolate» '
+                     'sono la famiglia da cui passano i fondi comunitari e il PNRR: il dataset non '
+                     'ha una colonna «PNRR», quindi il finanziamento europeo si legge lì. La lettura '
+                     'per anno copre solo le opere presenti anche nell\'archivio dei bandi (%s: '
+                     'l\'anno è quello di pubblicazione della gara).</div>'
+                     % pc(co_f.get("quota_con_anno")))
+        p.append(sezione("finanzia", "02 · chi paga le opere",
+                         "Di chi sono i soldi che pagano le opere", "\n".join(corpo)))
+
     # ---------------------------------------------------------------- PNRR
     if pnrr.get("missioni"):
         corpo = [verdetto(
@@ -558,7 +631,7 @@ def pagina(mese: str) -> str:
                      'stato chiuso.</div>'
                      % (html.escape(pnrr["fonti"].get("estrazione_progetti") or "n.d."),
                         html.escape(pnrr["fonti"].get("estrazione_pagamenti") or "n.d.")))
-        p.append(sezione("pnrr", "02 · PNRR", "Finanziato, pagato, e a che punto", "\n".join(corpo)))
+        p.append(sezione("pnrr", "03 · PNRR", "Finanziato, pagato, e a che punto", "\n".join(corpo)))
 
     # ---------------------------------------------------------------- avanzamento dei lavori
     if avanz.get("sal"):
@@ -609,7 +682,7 @@ def pagina(mese: str) -> str:
                      'è un\'altra cosa e c\'è solo per il %s dei SAL. E l\'importo del SAL è '
                      'cumulativo (a tutto il SAL): per questo si mostra la mediana e non la '
                      'somma.</div>' % pc(c_av.get("quota")))
-        p.append(sezione("avanzamento", "03 · avanzamento dei lavori",
+        p.append(sezione("avanzamento", "04 · avanzamento dei lavori",
                          "I lavori procedono, e di quanto sono in ritardo", "\n".join(corpo)))
 
     # ---------------------------------------------------------------- chi vince
@@ -646,7 +719,7 @@ def pagina(mese: str) -> str:
                      'forniscono materiale sanitario o servizi e prendono migliaia di affidamenti '
                      'piccoli: per questo accanto al numero c\'è la mediana, che distingue molti '
                      'contratti di piccolo importo da poche opere di grande dimensione.</div>')
-        p.append(sezione("vince", "04 · aggiudicatari", "Chi vince gli appalti", "\n".join(corpo)))
+        p.append(sezione("vince", "05 · aggiudicatari", "Chi vince gli appalti", "\n".join(corpo)))
 
     # ---------------------------------------------------------------- qualità del dato
     if qualita.get("mesi"):
@@ -685,7 +758,7 @@ def pagina(mese: str) -> str:
                      'lo si usa in un incrocio. I file mensili dei CIG, inoltre, non contengono il '
                      'CUP: il collegamento con il progetto si trova nel dataset «cup», pubblicato a '
                      'parte.</div>')
-        p.append(sezione("qualita", "05 · qualità del dato", "Quanto ci si può fidare della fonte",
+        p.append(sezione("qualita", "06 · qualità del dato", "Quanto ci si può fidare della fonte",
                          "\n".join(corpo)))
 
     # ---------------------------------------------------------------- flussi
@@ -725,7 +798,7 @@ def pagina(mese: str) -> str:
                      'aggiornato: i mesi più recenti dell\'anno in corso sono quindi incompleti. I '
                      'CIG pubblicati, che arrivano dai file mensili, sono invece aggiornati di mese '
                      'in mese.</div>')
-        p.append(sezione("flussi", "06 · flussi", "Che cosa è nuovo, mese per mese", "\n".join(corpo)))
+        p.append(sezione("flussi", "07 · flussi", "Che cosa è nuovo, mese per mese", "\n".join(corpo)))
 
     # ---------------------------------------------------------------- stato delle fonti
     if sent:
@@ -767,7 +840,7 @@ def pagina(mese: str) -> str:
                      'banche dati italiane non consentono il download dai centri di elaborazione '
                      'dati. Per questo il rinnovo gira da una rete normale, non in cloud. I limiti '
                      'dei dati sono dichiarati qui, accanto ai numeri che riguardano.</div>')
-        p.append(sezione("fonti", "07 · stato delle fonti", "A che punto sono i dati", "\n".join(corpo)))
+        p.append(sezione("fonti", "08 · stato delle fonti", "A che punto sono i dati", "\n".join(corpo)))
 
     p.append("</main>")
     p.append('<footer><div class="dentro">')

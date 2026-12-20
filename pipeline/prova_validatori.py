@@ -405,6 +405,46 @@ def main() -> int:
                  livello(esiti, "avanzamento_coerente"), V.ROSSO))
         tutti.append(bene)
 
+    # 26. finanziamento: le quote delle famiglie non sommano a 100
+    with tempfile.TemporaryDirectory() as tmp:
+        cartella = Path(tmp)
+        (cartella / MESE).mkdir(parents=True, exist_ok=True)
+        (cartella / MESE / "finanziamento.json").write_text(json.dumps(
+            {"mese": MESE, "righe": 100, "righe_con_fonte": 100, "senza_fonte": 0,
+             "cig": 100, "totale": 1000.0,
+             "famiglie": [{"chiave": "ente", "nome": "l'ente che appalta", "importo": 900.0,
+                           "quota": 90.0, "righe": 100},
+                          {"chiave": "privati", "nome": "i privati", "importo": 100.0,
+                           "quota": 5.0, "righe": 1}],
+             "composizione": [], "privati": {"righe": 1, "quota_righe": 1.0},
+             "numero_fonti": {"una": 100, "due": 0, "tre": 0, "quattro_o_piu": 0},
+             "per_anno": []}), encoding="utf-8")
+        esiti = esegui(cartella)
+        bene = livello(esiti, "finanziamento_coerente") == V.ROSSO
+        print("   [%-7s] %-42s finanziamento_coerente: %s (atteso %s)"
+              % ("ok" if bene else "FALLITO", "quote delle famiglie che non fanno 100",
+                 livello(esiti, "finanziamento_coerente"), V.ROSSO))
+        tutti.append(bene)
+
+    # 27. finanziamento: righe con e senza fonte che non fanno il totale delle righe
+    with tempfile.TemporaryDirectory() as tmp:
+        cartella = Path(tmp)
+        (cartella / MESE).mkdir(parents=True, exist_ok=True)
+        (cartella / MESE / "finanziamento.json").write_text(json.dumps(
+            {"mese": MESE, "righe": 100, "righe_con_fonte": 60, "senza_fonte": 10,
+             "cig": 60, "totale": 1000.0,
+             "famiglie": [{"chiave": "ente", "nome": "l'ente che appalta", "importo": 1000.0,
+                           "quota": 100.0, "righe": 60}],
+             "composizione": [], "privati": {"righe": 1, "quota_righe": 1.7},
+             "numero_fonti": {"una": 60, "due": 0, "tre": 0, "quattro_o_piu": 0},
+             "per_anno": []}), encoding="utf-8")
+        esiti = esegui(cartella)
+        bene = livello(esiti, "finanziamento_coerente") == V.ROSSO
+        print("   [%-7s] %-42s finanziamento_coerente: %s (atteso %s)"
+              % ("ok" if bene else "FALLITO", "righe con e senza fonte che non tornano",
+                 livello(esiti, "finanziamento_coerente"), V.ROSSO))
+        tutti.append(bene)
+
     print()
     print("%d prove su %d passate" % (sum(1 for x in tutti if x), len(tutti)))
     return 0 if all(tutti) else 1

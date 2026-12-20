@@ -212,9 +212,10 @@ footer a:hover{border-bottom-color:var(--accent-text);}
 <header class="hero"><div class="dentro">
 <p class="occhiello">I numeri, mese per mese</p>
 <h1>Quello che i dati aperti dicono.<span class="riga-2">numeri di novembre 2026, aggiornati al 1° dicembre 2026</span></h1>
-<p class="sotto">Appalti, PNRR, aggiudicatari: tutto da fonti pubbliche, lette dai nostri script e passate da 32 controlli prima di essere pubblicate. Ogni numero ha accanto che cosa vuol dire e che cosa no.</p>
+<p class="sotto">Appalti, PNRR, aggiudicatari: tutto da fonti pubbliche, lette dai nostri script e passate da 33 controlli prima di essere pubblicate. Ogni numero ha accanto che cosa vuol dire e che cosa no.</p>
 <nav class="agganci" aria-label="Le sezioni della pagina">
 <a class="aggancio" href="#appalti"><span>CIG pubblicati</span><strong>139.931</strong><em>nel mese di novembre 2026</em></a>
+<a class="aggancio" href="#finanzia"><span>chi paga le opere</span><strong>37,5 %</strong><em>l&#x27;ente che appalta: la quota più grande</em></a>
 <a class="aggancio" href="#pnrr"><span>PNRR finanziato</span><strong>168.978,2</strong><em>milioni di euro, su 285.994 progetti</em></a>
 <a class="aggancio" href="#avanzamento"><span>lavori in ritardo</span><strong>2,6 %</strong><em>degli stati di avanzamento, su 343.824 CIG</em></a>
 <a class="aggancio" href="#vince"><span>imprese aggiudicatarie</span><strong>522.311</strong><em>su 4.818.810 CIG</em></a>
@@ -329,8 +330,71 @@ footer a:hover{border-bottom-color:var(--accent-text);}
 </tbody></table></div></details>
 <div class="nota"><b>Perché la mediana e non il totale</b>Nella banca dati ANAC ci sono importi impossibili: in un solo mese 833 bandi sopra il miliardo di euro, con valori ripetuti a milioni. Le somme risultano alterate, mentre la mediana non cambia: la classifica dei comuni va per numero di bandi, non per importo.</div>
 </div></section>
+<section id="finanzia" aria-labelledby="tit-finanzia"><div class="dentro">
+<p class="etichetta">02 · chi paga le opere</p>
+<h2 id="tit-finanzia">Di chi sono i soldi che pagano le opere</h2>
+<div class="verdetto"><strong>L'ente che appalta mette il <b>37,5 %</b> dei soldi, lo Stato il <b>35,0 %</b>; i privati l'<b>1,0 %</b>.</strong><span>Su 2.377.543 opere con un finanziamento dichiarato (4.442,6 mld € in tutto, ordine di grandezza): l'opera tipica vale 121.390 euro e nel 96,2 % dei casi ha <b>una sola</b> fonte.</span></div>
+<div class="colonne">
+<div class="numero"><span>opere con una fonte</span><strong>2.286.971</strong><em>una sola voce di copertura</em></div>
+<div class="numero"><span>una sola fonte</span><strong>96,2 %</strong><em>delle opere con finanziamento</em></div>
+<div class="numero"><span>fonti per opera</span><strong>1,04</strong><em>in media</em></div>
+<div class="numero"><span>senza nessuna fonte</span><strong>72.193</strong><em>2,9 % delle righe</em></div>
+</div>
+<h3 class="etichetta">Chi mette i soldi, per famiglia</h3>
+<div class="barre">
+<div class="barra"><div class="nome">l&#x27;ente che appalta</div><div class="pista"><div class="pieno" style="width:37.5%"></div></div><div class="val">37,5 %<small>1.668,1 mld € · 1.571.073 opere</small></div></div>
+<div class="barra"><div class="nome">lo Stato</div><div class="pista"><div class="pieno" style="width:35.0%"></div></div><div class="val">35,0 %<small>1.554,8 mld € · 287.314 opere</small></div></div>
+<div class="barra"><div class="nome">risorse vincolate</div><div class="pista"><div class="pieno" style="width:13.1%"></div></div><div class="val">13,1 %<small>582,1 mld € · 418.938 opere</small></div></div>
+<div class="barra"><div class="nome">altro</div><div class="pista"><div class="pieno" style="width:12.7%"></div></div><div class="val">12,7 %<small>562,1 mld € · 148.898 opere</small></div></div>
+<div class="barra"><div class="nome">i privati</div><div class="pista"><div class="pieno" style="width:2.0%"></div></div><div class="val">1,0 %<small>42,5 mld € · 15.648 opere</small></div></div>
+<div class="barra"><div class="nome">mutuo</div><div class="pista"><div class="pieno" style="width:2.0%"></div></div><div class="val">0,7 %<small>32,9 mld € · 39.018 opere</small></div></div>
+</div>
+<details><summary>Le tredici voci del dataset, in ordine di importo</summary><div class="corpo" tabindex="0" role="group" aria-label="tabella, scorre in orizzontale"><table>
+<caption class="visually-hidden">Voci di copertura finanziaria delle opere pubbliche, per importo dichiarato</caption>
+<thead><tr>
+<th scope="col">voce di finanziamento</th>
+<th scope="col" class="num">importo</th>
+<th scope="col" class="num">quota</th>
+<th scope="col" class="num">opere</th>
+<th scope="col" class="num">importo mediano</th>
+</tr></thead><tbody>
+<tr><th scope="row">bilancio dell'ente che appalta</th><td class="num">1.668,1 mld €</td><td class="num">37,5 %</td><td class="num">1.571.073</td><td class="num">100.000 €</td></tr>
+<tr><th scope="row">bilancio dell'amministrazione competente</th><td class="num">1.554,8 mld €</td><td class="num">35,0 %</td><td class="num">287.314</td><td class="num">120.168 €</td></tr>
+<tr><th scope="row">altro</th><td class="num">561,8 mld €</td><td class="num">12,6 %</td><td class="num">148.281</td><td class="num">139.900 €</td></tr>
+<tr><th scope="row">risorse comunitarie</th><td class="num">218,9 mld €</td><td class="num">4,9 %</td><td class="num">126.171</td><td class="num">167.238 €</td></tr>
+<tr><th scope="row">risorse vincolate dello Stato</th><td class="num">203,6 mld €</td><td class="num">4,6 %</td><td class="num">127.021</td><td class="num">107.744 €</td></tr>
+<tr><th scope="row">risorse vincolate della regione</th><td class="num">123,8 mld €</td><td class="num">2,8 %</td><td class="num">124.329</td><td class="num">211.500 €</td></tr>
+<tr><th scope="row">mutuo (debito)</th><td class="num">32,9 mld €</td><td class="num">0,7 %</td><td class="num">39.018</td><td class="num">260.000 €</td></tr>
+<tr><th scope="row">capitali privati</th><td class="num">32,5 mld €</td><td class="num">0,7 %</td><td class="num">6.006</td><td class="num">190.412 €</td></tr>
+<tr><th scope="row">altre risorse vincolate pubbliche</th><td class="num">19,1 mld €</td><td class="num">0,4 %</td><td class="num">16.378</td><td class="num">100.000 €</td></tr>
+<tr><th scope="row">risorse vincolate del comune</th><td class="num">16,6 mld €</td><td class="num">0,4 %</td><td class="num">25.039</td><td class="num">127.500 €</td></tr>
+<tr><th scope="row">risorse vincolate private</th><td class="num">7,1 mld €</td><td class="num">0,2 %</td><td class="num">8.068</td><td class="num">68.625 €</td></tr>
+<tr><th scope="row">ricavi dalla gestione dell'opera</th><td class="num">3,0 mld €</td><td class="num">0,1 %</td><td class="num">1.574</td><td class="num">220.112 €</td></tr>
+<tr><th scope="row">permuta di immobili (art. 53)</th><td class="num">0,4 mld €</td><td class="num">0,0 %</td><td class="num">617</td><td class="num">250.000 €</td></tr>
+</tbody></table></div></details>
+<details><summary>Chi paga, anno per anno</summary><div class="corpo" tabindex="0" role="group" aria-label="tabella, scorre in orizzontale"><table>
+<caption class="visually-hidden">Quota di ogni famiglia sul totale finanziato, per anno di pubblicazione della gara</caption>
+<thead><tr>
+<th scope="col">anno</th>
+<th scope="col" class="num">opere</th>
+<th scope="col" class="num">totale</th>
+<th scope="col" class="num">l&#x27;ente</th>
+<th scope="col" class="num">lo Stato</th>
+<th scope="col" class="num">risorse vincolate</th>
+<th scope="col" class="num">i privati</th>
+</tr></thead><tbody>
+<tr><th scope="row">2025</th><td class="num">65.083</td><td class="num">106,9 mld €</td><td class="num">27,9 %</td><td class="num">5,8 %</td><td class="num">50,9 %</td><td class="num">2,0 %</td></tr>
+<tr><th scope="row">2024</th><td class="num">39.625</td><td class="num">85,6 mld €</td><td class="num">23,6 %</td><td class="num">3,4 %</td><td class="num">61,3 %</td><td class="num">0,9 %</td></tr>
+<tr><th scope="row">2023</th><td class="num">147.346</td><td class="num">192,3 mld €</td><td class="num">18,2 %</td><td class="num">3,0 %</td><td class="num">64,5 %</td><td class="num">0,3 %</td></tr>
+<tr><th scope="row">2022</th><td class="num">95.679</td><td class="num">122,8 mld €</td><td class="num">24,0 %</td><td class="num">2,3 %</td><td class="num">54,8 %</td><td class="num">1,0 %</td></tr>
+<tr><th scope="row">2021</th><td class="num">76.764</td><td class="num">70,4 mld €</td><td class="num">29,9 %</td><td class="num">4,7 %</td><td class="num">45,1 %</td><td class="num">1,1 %</td></tr>
+<tr><th scope="row">2020</th><td class="num">52.887</td><td class="num">43,6 mld €</td><td class="num">39,0 %</td><td class="num">5,8 %</td><td class="num">38,9 %</td><td class="num">0,9 %</td></tr>
+<tr><th scope="row">2019</th><td class="num">41.518</td><td class="num">38,8 mld €</td><td class="num">38,3 %</td><td class="num">5,7 %</td><td class="num">40,1 %</td><td class="num">3,5 %</td></tr>
+</tbody></table></div></details>
+<div class="nota"><b>Che cosa si vede e che cosa no</b>Le «risorse vincolate» sono la famiglia da cui passano i fondi comunitari e il PNRR: il dataset non ha una colonna «PNRR», quindi il finanziamento europeo si legge lì. La lettura per anno copre solo le opere presenti anche nell'archivio dei bandi (21,9 %: l'anno è quello di pubblicazione della gara).</div>
+</div></section>
 <section id="pnrr" aria-labelledby="tit-pnrr"><div class="dentro">
-<p class="etichetta">02 · PNRR</p>
+<p class="etichetta">03 · PNRR</p>
 <h2 id="tit-pnrr">Finanziato, pagato, e a che punto</h2>
 <div class="verdetto"><strong>Su <b>168.978,2 M€</b> finanziati dal PNRR ne sono pagati <b>105.017,2 M€</b>: il <b>62,1 %</b>.</strong><span>285.994 progetti in 7 missioni. 96.463 hanno già passato la data di fine prevista senza una data effettiva.</span></div>
 <div class="colonne">
@@ -370,7 +434,7 @@ footer a:hover{border-bottom-color:var(--accent-text);}
 <div class="nota"><b>Attenzione alla data dell'anagrafica</b>I progetti sono del file con estrazione 13/06/2026; i pagamenti di un altro rilascio (16/11/2026). Un progetto la cui fine prevista cade dopo quella data risulta «scaduto» anche se nel frattempo è stato chiuso.</div>
 </div></section>
 <section id="avanzamento" aria-labelledby="tit-avanzamento"><div class="dentro">
-<p class="etichetta">03 · avanzamento dei lavori</p>
+<p class="etichetta">04 · avanzamento dei lavori</p>
 <h2 id="tit-avanzamento">I lavori procedono, e di quanto sono in ritardo</h2>
 <div class="verdetto"><strong>Il <b>2,6 %</b> degli stati di avanzamento è <b>in ritardo</b>: 32.813 su 1.274.556.</strong><span>Su 343.824 CIG con almeno un SAL, dal 2000. Quando un ritardo c'è, la metà dei casi sta entro 60 giorni; 1.532 ritardi superano l'anno.</span></div>
 <div class="colonne">
@@ -430,7 +494,7 @@ footer a:hover{border-bottom-color:var(--accent-text);}
 <div class="nota"><b>Un SAL non è un pagamento</b>Lo stato di avanzamento dice quanti lavori sono stati eseguiti a quella data; il pagamento certificato è un'altra cosa e c'è solo per il 55,7 % dei SAL. E l'importo del SAL è cumulativo (a tutto il SAL): per questo si mostra la mediana e non la somma.</div>
 </div></section>
 <section id="vince" aria-labelledby="tit-vince"><div class="dentro">
-<p class="etichetta">04 · aggiudicatari</p>
+<p class="etichetta">05 · aggiudicatari</p>
 <h2 id="tit-vince">Chi vince gli appalti</h2>
 <div class="verdetto"><strong>Il <b>46,3 %</b> delle imprese ha vinto un solo CIG; le prime cento prendono il <b>13,8 %</b> dei contratti.</strong><span>522.311 imprese su 4.818.810 CIG aggiudicati. In testa MEDTRONIC ITALIA: 32.328 CIG vinti, importo mediano 95.400 euro.</span></div>
 <h3 class="etichetta">Le prime imprese per CIG vinti</h3>
@@ -487,7 +551,7 @@ footer a:hover{border-bottom-color:var(--accent-text);}
 <div class="nota"><b>Vincere molti CIG non è un illecito</b>Ci sono imprese che forniscono materiale sanitario o servizi e prendono migliaia di affidamenti piccoli: per questo accanto al numero c'è la mediana, che distingue molti contratti di piccolo importo da poche opere di grande dimensione.</div>
 </div></section>
 <section id="qualita" aria-labelledby="tit-qualita"><div class="dentro">
-<p class="etichetta">05 · qualità del dato</p>
+<p class="etichetta">06 · qualità del dato</p>
 <h2 id="tit-qualita">Quanto ci si può fidare della fonte</h2>
 <div class="verdetto verdetto-cautela"><strong>Nel file di dicembre 2026, il <b>3,9 %</b> delle righe è ripetuto: lo stesso CIG scritto più volte.</strong><span>E l'11,6 % dei CIG di quel mese era già comparso in un altro file: dal 2026 i file sono delta. Chi somma i mesi senza togliere i doppioni gonfia i numeri.</span></div>
 <div class="colonne">
@@ -514,7 +578,7 @@ footer a:hover{border-bottom-color:var(--accent-text);}
 <div class="nota"><b>Che cosa dicono queste misure</b>Riguardano la qualità della fonte, non l'andamento della spesa: dicono quanto pesare un dato quando lo si usa in un incrocio. I file mensili dei CIG, inoltre, non contengono il CUP: il collegamento con il progetto si trova nel dataset «cup», pubblicato a parte.</div>
 </div></section>
 <section id="flussi" aria-labelledby="tit-flussi"><div class="dentro">
-<p class="etichetta">06 · flussi</p>
+<p class="etichetta">07 · flussi</p>
 <h2 id="tit-flussi">Che cosa è nuovo, mese per mese</h2>
 <div class="verdetto"><strong>A novembre 2026 sono stati pubblicati <b>139.931 CIG</b> e <b>86.664 CUP</b> nuovi in tutta Italia.</strong><span>Flussi, non giacenze: quello che nasce nel mese. Gare aggiudicate: 51, per 1,6 M€. Il mese in corso (dicembre 2026) ha per ora 3.746 CIG: i file ANAC arrivano al 1° dicembre 2026.</span></div>
 <div class="grafico" role="img" aria-label="CUP generati in Italia nei dodici mesi: massimo 129.755 in giugno 2026.">
@@ -559,7 +623,7 @@ footer a:hover{border-bottom-color:var(--accent-text);}
 <div class="nota"><b>Il dataset delle aggiudicazioni arriva più tardi</b>Le aggiudicazioni di un mese compaiono nel dataset ANAC quando questo viene aggiornato: i mesi più recenti dell'anno in corso sono quindi incompleti. I CIG pubblicati, che arrivano dai file mensili, sono invece aggiornati di mese in mese.</div>
 </div></section>
 <section id="fonti" aria-labelledby="tit-fonti"><div class="dentro">
-<p class="etichetta">07 · stato delle fonti</p>
+<p class="etichetta">08 · stato delle fonti</p>
 <h2 id="tit-fonti">A che punto sono i dati</h2>
 <p class="etichetta">verde: disponibile · giallo: da sapere · rosso: non risponde</p>
 <div class="fonti">
@@ -573,7 +637,7 @@ footer a:hover{border-bottom-color:var(--accent-text);}
 </div></section>
 </main>
 <footer><div class="dentro">
-<p>Numeri calcolati da <code>flussi.py</code>, <code>qualita_anac.py</code>, <code>pnrr_missioni.py</code>, <code>appalti_comune.py</code>, <code>chi_vince.py</code> sulle fonti pubbliche, e passati da 32 controlli prima di essere pubblicati. Il <a href="https://github.com/pascope/followcup/tree/main/pipeline">codice e il metodo sono su GitHub</a>; le fonti con licenze e indirizzi nella <a href="https://github.com/pascope/followcup/blob/main/pipeline/MAPPA_FONTI.md">mappa delle fonti</a>; l'<a href="https://github.com/pascope/followcup/releases/tag/indice-cup-cig">indice CUP→CIG in CSV</a>.</p>
+<p>Numeri calcolati da <code>flussi.py</code>, <code>qualita_anac.py</code>, <code>pnrr_missioni.py</code>, <code>appalti_comune.py</code>, <code>chi_vince.py</code> sulle fonti pubbliche, e passati da 33 controlli prima di essere pubblicati. Il <a href="https://github.com/pascope/followcup/tree/main/pipeline">codice e il metodo sono su GitHub</a>; le fonti con licenze e indirizzi nella <a href="https://github.com/pascope/followcup/blob/main/pipeline/MAPPA_FONTI.md">mappa delle fonti</a>; l'<a href="https://github.com/pascope/followcup/releases/tag/indice-cup-cig">indice CUP→CIG in CSV</a>.</p>
 <p>Dati dei rispettivi titolari: ANAC CC BY 4.0 · Presidenza del Consiglio dei ministri (Italia Domani) CC BY 4.0 · ISTAT CC BY 3.0 IT · OpenCUP CC BY. Pagina generata il 20/12/2026.</p>
 </div></footer>
 </body></html>

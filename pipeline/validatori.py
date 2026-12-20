@@ -567,6 +567,40 @@ def controlla_generiche(mese: str) -> list:
                           % (it(totale), it(avanz.get("cig")), it(s.get("in_ritardo")),
                              it(s.get("quota_ritardo"), 1))))
 
+    finanz = leggi_json(ISTANTANEE / mese / "finanziamento.json")
+    if finanz:
+        rotte = []
+        with_fonte = finanz.get("righe_con_fonte") or 0
+        if (finanz.get("senza_fonte") or 0) + with_fonte != (finanz.get("righe") or 0):
+            rotte.append("senza fonte (%s) + con fonte (%s) non fa le righe (%s)"
+                         % (it(finanz.get("senza_fonte")), it(with_fonte), it(finanz.get("righe"))))
+        somma_famiglie = sum((f.get("importo") or 0) for f in finanz.get("famiglie") or [])
+        totale = finanz.get("totale") or 0
+        if totale and abs(somma_famiglie - totale) > max(1.0, totale * 1e-6):
+            rotte.append("le famiglie sommano %s, il totale dichiarato è %s"
+                         % (it(somma_famiglie), it(totale)))
+        quote = sum((f.get("quota") or 0) for f in finanz.get("famiglie") or [])
+        if finanz.get("famiglie") and not (99.0 <= quote <= 101.0):
+            rotte.append("le quote delle famiglie sommano %s%% invece di 100" % it(quote, 1))
+        nf = finanz.get("numero_fonti") or {}
+        if sum((nf.get(k) or 0) for k in ("una", "due", "tre", "quattro_o_piu")) != with_fonte:
+            rotte.append("le opere per numero di fonti non sommano alle righe con fonte")
+        if (finanz.get("privati") or {}).get("righe", 0) > with_fonte:
+            rotte.append("opere con privati (%s) oltre le righe con fonte (%s)"
+                         % (it((finanz.get("privati") or {}).get("righe")), it(with_fonte)))
+        for riga_voce in finanz.get("composizione") or []:
+            q = riga_voce.get("quota")
+            if q is not None and not (0 <= q <= 100):
+                rotte.append("%s: quota %s%%" % (riga_voce.get("nome"), it(q, 1)))
+        for a in finanz.get("per_anno") or []:
+            for chiave, q in (a.get("quote") or {}).items():
+                if q is not None and not (0 <= q <= 100):
+                    rotte.append("%s: %s = %s%%" % (a.get("anno"), chiave, it(q, 1)))
+        esiti.append(voce("finanziamento_coerente", ROSSO if rotte else OK,
+                          "; ".join(rotte[:4]) if rotte else
+                          "%s CIG, %s famiglie che sommano al totale, quote in scala"
+                          % (it(finanz.get("cig")), len(finanz.get("famiglie") or []))))
+
     stato = PIPE / "STATO_FONTI.md"
     if stato.exists():
         testo = stato.read_text(encoding="utf-8")

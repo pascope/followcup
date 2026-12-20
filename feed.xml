@@ -6,7 +6,7 @@
     <atom:link href="https://pascope.github.io/followcup/feed.xml" rel="self" type="application/rss+xml" />
     <description>Appalti pubblici, PNRR e aggiudicatari letti dalle fonti pubbliche italiane (ANAC, Italia Domani, ISTAT, OpenCUP): un avviso al mese, con i numeri del mese chiuso e il metodo per ricontrollarli.</description>
     <language>it-IT</language>
-    <lastBuildDate>Sun, 20 Dec 2026 11:38:44 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 11:48:06 +0000</lastBuildDate>
     <generator>FollowCUP — pipeline dei numeri</generator>
     <copyright>Dati dei rispettivi titolari: ANAC CC BY 4.0, Italia Domani CC BY 4.0, ISTAT CC BY 3.0 IT, OpenCUP CC BY. Codice: https://github.com/pascope/followcup</copyright>
     <item>
