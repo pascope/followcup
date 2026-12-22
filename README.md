@@ -11,8 +11,8 @@ Progetto) come chiave di lettura: OpenCUP/PNRR, gare ANAC, monitoraggio MOP (Rag
 Stato), SILOS (Camera dei Deputati) e Italia Domani/ReGiS. Dal confronto incrociato nasce un verdetto: i
 controlli previsti trovano contraddizioni, o no?
 
-**A chi serve.** A chi controlla la spesa pubblica dall'esterno — giornalisti, ricercatori, consiglieri
-comunali, cittadini che vogliono capire un'opera del proprio territorio — e a chi ci lavora dentro e vuole
+**A chi serve.** A chi controlla la spesa pubblica dall'esterno giornalisti, ricercatori, consiglieri
+comunali, cittadini che vogliono capire un'opera del proprio territorio e a chi ci lavora dentro e vuole
 vedere in fretta se i dati che ha davanti dicono la stessa cosa.
 
 ## In English (short)
