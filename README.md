@@ -27,7 +27,7 @@ that rebuilds the numbers straight from the public sources and publishes them on
 [numbers page](https://pascope.github.io/followcup/numeri.html). Monthly updates are also available as a
 feed: [`feed.xml`](https://pascope.github.io/followcup/feed.xml).
 
-Everything runs locally in Python — no server, no cloud — and the data stays under each owner's open
+Everything runs locally in Python no server, no cloud and the data stays under each owner's open
 licence (ANAC CC BY 4.0, Italia Domani CC BY 4.0, ISTAT CC BY 3.0 IT, OpenCUP CC BY). Code: MIT. The rest
 of this document is in Italian.
 
@@ -61,7 +61,7 @@ Non richiede installazione: basta aprire il link qui sopra.
    OpenCUP, cosa dicono le gare ANAC, cosa dicono MOP, SILOS, ReGiS, OpenCoesione.
 3. Dal confronto nasce un **verdetto** (vedi sotto).
 4. Il progetto è **collocato su una mappa** — al centro del comune, non al cantiere (vedi «Come si legge il
-   dato») — insieme al link per scaricare il dossier completo (testo, PDF, Word).
+   dato»)insieme al link per scaricare il dossier completo (testo, PDF, Word).
 
 ## Le fonti confrontate
 
@@ -179,7 +179,7 @@ numeri di testa (CIG pubblicati, bando tipico, quanti affidamenti diretti). Lo g
 
 Due cose imparate leggendo i dati: **gli importi ANAC non sono affidabili** (in un mese 833 bandi
 sopra il miliardo, valori ripetuti a milioni: per questo si mostra la mediana e non la somma), e
-**i file mensili non contengono il CUP** — il legame CUP→CIG si fa solo dal dataset «cup».
+**i file mensili non contengono il CUP** il legame CUP→CIG si fa solo dal dataset «cup».
 
 - `pipeline/validatori.py` con `prova_validatori.py` — **34 controlli** (30 sull'istantanea
   completa, quattro per quando un pezzo manca) e **29 prove**: un controllo rosso blocca la
@@ -196,7 +196,7 @@ sopra il miliardo, valori ripetuti a milioni: per questo si mostra la mediana e 
   `pipeline-windows` su `windows-latest` a ogni push.
 
 Che cosa **non** sta qui: i numeri delle misure del Ministero dell'interno (perimetri, bollettini,
-segnali) — sono il lavoro dell'ufficio e vivono nel repository privato. Qui c'è la macchina.
+segnali) sono il lavoro dell'ufficio e vivono nel repository privato. Qui c'è la macchina.
 
 ## Vuoi contribuire, o rifarlo a casa tua
 
