@@ -6,9 +6,9 @@
 
 **Demo online:** https://pascope.github.io/followcup/
 
-FollowCUP confronta le fonti ufficiali italiane sulla spesa pubblica, usando il **CUP** (Codice Unico di Progetto) come chiave di lettura: OpenCUP/PNRR, gare ANAC, monitoraggio MOP (Ragioneria Generale dello Stato), SILOS (Camera dei Deputati) e Italia Domani/ReGiS. Dal confronto incrociato nasce un verdetto: le fonti raccontano la stessa storia, o no?
+FollowCUP confronta le fonti ufficiali italiane sulla spesa pubblica usando il **CUP** (Codice Unico di Progetto) come chiave di lettura. L'obiettivo è semplice: capire se i dati raccontano la stessa storia o se qualcosa va verificato.
 
-Questo repository contiene solo la **demo statica**, pensata per GitHub Pages: niente server dal vivo, solo 3 casi reali già verificati e precaricati (uno per ciascun esito possibile). Non richiede installazione, basta aprire il link sopra.
+Qui trovi solo la **demo statica** per GitHub Pages: 3 casi reali già verificati, uno per ciascun esito possibile. Non serve installare nulla, apri il link qui sopra e prova.
 
 ![Schermata iniziale di FollowCUP](screenshot-hero.png)
 
@@ -18,18 +18,18 @@ Questo repository contiene solo la **demo statica**, pensata per GitHub Pages: n
 
 ## Come funziona
 
-1. **Inserisci un CUP** (o scegli uno dei 3 casi reali già pronti nella demo).
-2. FollowCUP interroga ogni fonte singolarmente e mostra il risultato **fonte per fonte**, senza nasconderlo dentro un unico numero.
-3. Dal confronto tra le fonti nasce un **verdetto**: coerenti, da verificare, o dati insufficienti.
-4. Quando la fonte lo dichiara, il progetto viene anche **collocato su una mappa** (indicativa, non in scala), insieme al link per scaricare il dossier completo (testo, PDF, Word).
+1. **Scegli un caso reale** tra i 3 già pronti nella demo.
+2. FollowCUP mostra il risultato **fonte per fonte**, senza nascondere i dati in un unico numero.
+3. Dal confronto nasce un **verdetto**: coerente, da verificare o dati insufficienti.
+4. Quando la fonte dispone della localizzazione, il progetto appare su una **mappa indicativa**, con i link per scaricare il dossier in testo, PDF e Word.
 
 ## Le fonti confrontate
 
-- **OpenCUP / PNRR** — anagrafica ufficiale dei progetti con Codice Unico di Progetto.
-- **ANAC** — gare e appalti pubblici.
-- **MOP (Ragioneria Generale dello Stato)** — monitoraggio delle opere pubbliche.
-- **SILOS (Camera dei Deputati, Servizio Studi)** — opere e lotti strategici monitorati.
-- **Italia Domani / ReGiS** — monitoraggio dedicato ai progetti PNRR.
+- **OpenCUP / PNRR**: anagrafica ufficiale dei progetti con Codice Unico di Progetto.
+- **ANAC**: gare e appalti pubblici.
+- **MOP (Ragioneria Generale dello Stato)**: monitoraggio delle opere pubbliche.
+- **SILOS (Camera dei Deputati, Servizio Studi)**: opere e lotti strategici monitorati.
+- **Italia Domani / ReGiS**: monitoraggio dedicato ai progetti PNRR.
 
 ## Come leggere il verdetto
 
@@ -39,29 +39,29 @@ Tre esiti possibili:
 - **Attenzione**: qualcosa non torna del tutto, da controllare (non necessariamente un errore).
 - **Parziale**: dati insufficienti in alcune fonti per un giudizio completo.
 
-Il metodo esatto (soglie, regole fonte per fonte) è spiegato nella pagina stessa, sotto "I criteri esatti".
+Nella pagina trovi anche **i criteri esatti**, con le soglie e le regole usate per ogni fonte.
 
 ## Principio guida: mai dati inventati
 
-Ogni numero mostrato riporta la fonte originale, con titolare, dataset e licenza. I dati della demo sono uno scatto fisso (snapshot), generato una sola volta da un'istanza locale del tool completo: non si aggiornano da soli, e non viene dichiarata una data di aggiornamento che non sarebbe verificabile. Il tool completo (non incluso in questo repository) lavora invece su dataset bulk scaricati e indicizzati in locale, senza chiamate in tempo reale alle banche dati esterne.
+Ogni numero mostrato riporta la fonte originale, con titolare, dataset e licenza. I dati della demo sono una **fotografia fissa**: vengono generati una volta dal tool completo in locale e non si aggiornano da soli. Non mostriamo una data di aggiornamento se non possiamo verificarla. Il tool completo, non incluso in questo repository, usa dataset scaricati e indicizzati in locale, senza chiamare le banche dati in tempo reale.
 
 ## Dettagli tecnici
 
-Per chi è curioso di come è fatta questa demo:
+Per chi vuole dare un'occhiata più da vicino:
 
-- **Nessun framework, nessuno step di build**: un singolo file HTML con CSS e JavaScript inline, pensato per girare così com'è su GitHub Pages.
-- **Nessun server dietro**: ad ogni apertura la pagina prova a contattare un backend dal vivo (`/api/health`); se non risponde (come qui, dove non esiste), passa in automatico a leggere i 3 casi precaricati in `demo-data/` — stesso codice, stessa interfaccia, solo la fonte dei dati cambia.
-- **`demo-data/`** contiene, per ogni CUP demo, un `watchdog.json` (il confronto fonte per fonte e il verdetto) più il dossier scaricabile in tre formati (`.txt`, `.pdf`, `.docx`), generati una sola volta da un'istanza locale del tool completo.
-- **Il tool completo** (non incluso in questo repository: backend Python/FastAPI + dataset bulk delle fonti indicizzati in locale) resta privato — qui c'è solo la vetrina statica.
-- Il workflow GitHub Actions in `.github/workflows/` valida automaticamente, ad ogni push, che i JSON della demo siano ben formati e che ogni caso abbia tutti i file dossier.
+- **Nessun framework e nessun passaggio di build**: un singolo file HTML con CSS e JavaScript inline, pronto per GitHub Pages.
+- **Nessun server dietro**: all'apertura la pagina prova a contattare un backend dal vivo (`/api/health`). Se non risponde, come su GitHub Pages, passa automaticamente ai 3 casi precaricati in `demo-data/`. Stesso codice e stessa interfaccia, cambia solo la fonte dei dati.
+- **`demo-data/`** contiene, per ogni CUP demo, un `watchdog.json` con il confronto fonte per fonte e il verdetto, più il dossier scaricabile in `.txt`, `.pdf` e `.docx`. I file sono generati una volta dal tool completo in locale.
+- **Il tool completo** usa un backend Python/FastAPI e dataset delle fonti indicizzati in locale. Non è incluso in questo repository: qui trovi solo la demo statica.
+- Il workflow GitHub Actions in `.github/workflows/` controlla a ogni push che i JSON siano validi e che ogni caso abbia tutti i file dossier.
 
 ## Cos'è e cosa non è
 
-Questo è un progetto personale, non un servizio ufficiale di nessuna pubblica amministrazione. I dati mostrati provengono da fonti pubbliche open data; le relative licenze e attribuzioni sono indicate in fondo alla pagina.
+FollowCUP è un progetto personale, non un servizio ufficiale di una pubblica amministrazione. I dati provengono da fonti pubbliche open data e le licenze con le attribuzioni sono indicate in fondo alla pagina.
 
 ## Licenza
 
-Il codice di questa demo è distribuito con licenza [MIT](LICENSE). I dati nella cartella `demo-data/` restano soggetti alle licenze delle rispettive fonti originali (indicate in pagina).
+Il codice di questa demo è distribuito con licenza [MIT](LICENSE). I dati in `demo-data/` mantengono le licenze delle fonti originali, indicate nella pagina.
 
 ## Autore
 
